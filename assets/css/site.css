@@ -471,6 +471,8 @@ a.cartao-texto:hover { transform: translateY(-4px); box-shadow: var(--sombra-2);
 .rodape a { text-decoration: none; }
 .rodape a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--latao-300); text-underline-offset: .3em; }
 .rodape-fim { display: flex; flex-wrap: wrap; gap: .4rem 2rem; justify-content: space-between; padding-block: 1.3rem 2rem; border-top: 1px solid rgb(169 205 205 / .18); font-size: .93rem; }
+.rodape-restrito { color: inherit; opacity: .7; }
+.rodape-restrito:hover { opacity: 1; }
 @media (min-width: 56rem) { .rodape-miolo { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr); gap: 3rem; } }
 
 /* ---------- Cabeça das páginas internas ---------- */
