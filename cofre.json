@@ -1,0 +1,11 @@
+{
+ "versao": 1,
+ "kdf": {
+  "nome": "PBKDF2",
+  "hash": "SHA-256",
+  "iteracoes": 2000000,
+  "sal": "rm0DxUTnVmm44QAvc6I2Jw=="
+ },
+ "iv": "TJXz4lFbmSX3xS0L",
+ "chave": "MAyRhfyV7dwH7/M9KGLXxBAywy73SOgfV2/fnPYxvgInd5ZF50Xiq8//Q0RJsgnA"
+}
