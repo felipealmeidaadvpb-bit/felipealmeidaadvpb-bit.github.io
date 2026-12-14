@@ -78,7 +78,7 @@
     aplicar();
   }
 
-  // Compartilhar julgados, precedentes e novidades por WhatsApp e por e-mail.
+  // Compartilhar julgados, precedentes e novidades por WhatsApp, e-mail, Facebook, Instagram, X e Threads.
   // A mensagem leva a autoria e o link da fonte original e, ao fim, a identificação deste site.
   (function () {
     var texto = function (el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
@@ -103,7 +103,11 @@
 
     var ICONES = {
       whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.2 19z"/><path d="M9.3 8.6c-.4 3 2.3 5.9 5.3 6l1-1.5-1.8-1-1 .7c-.8-.4-1.5-1.1-1.9-1.9l.7-1-1-1.8z"/></svg>',
-      email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>'
+      email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>',
+      facebook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 21v-8h2.6l.4-3H14V8.4c0-.9.4-1.4 1.5-1.4H17V4.2c-.5-.1-1.3-.2-2.2-.2C12.5 4 11 5.4 11 7.9V10H8.5v3H11v8"/></svg>',
+      instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.1" cy="6.9" r=".6" fill="currentColor"/></svg>',
+      x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/></svg>',
+      threads: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.3"/><path d="M15.3 8.7v4.6a2.3 2.3 0 0 0 4.6 0V12a7.9 7.9 0 1 0-3.2 6.3"/></svg>'
     };
 
     function identificar(el, prefixo, chave) {
@@ -123,6 +127,36 @@
       }).filter(function (l, i, a) { return l !== "" || (i > 0 && a[i - 1] !== ""); }).join(quebra);
     }
 
+    // Aviso breve ao pé da tela (texto copiado para colar na rede social)
+    var aviso;
+    function avisar(mensagem) {
+      if (!aviso) {
+        aviso = document.createElement("p");
+        aviso.className = "partilha-aviso";
+        aviso.setAttribute("role", "status");
+        document.body.appendChild(aviso);
+      }
+      aviso.textContent = mensagem;
+      aviso.classList.add("visivel");
+      clearTimeout(aviso.relogio);
+      aviso.relogio = setTimeout(function () { aviso.classList.remove("visivel"); }, 6000);
+    }
+    function copiar(conteudo, rede) {
+      var certo = function () { avisar("Texto copiado. Cole na sua publicação no " + rede + "."); };
+      var antigo = function () {
+        var campo = document.createElement("textarea");
+        campo.value = conteudo;
+        campo.setAttribute("readonly", "");
+        campo.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(campo);
+        campo.select();
+        try { if (document.execCommand("copy")) certo(); } catch (e) { /* sem cópia: o link continua valendo */ }
+        campo.remove();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(conteudo).then(certo, antigo);
+      else antigo();
+    }
+
     function barra(item) {
       var assinatura = "Compartilhado a partir do site de " + NOME + (RAMO ? " (" + RAMO + ")" : "") + ".";
       var linhas = item.linhas.concat(["", "—", assinatura, "Veja no site: " + item.link]);
@@ -135,22 +169,34 @@
         correio = "mailto:?subject=" + encodeURIComponent(item.assunto) + "&body=" + encodeURIComponent(montar(linhas, limites[i], false, "\r\n"));
         if (correio.length <= 1900) break;
       }
+      // X: 280 caracteres, e cada link conta 23. Threads: 500 caracteres.
+      var fonteX = "\n" + item.rotuloFonte + ": ", viaX = "\nVia site de " + NOME + ":";
+      var textoX = corta(item.curto, 280 - 2 * 23 - fonteX.length - viaX.length - 4) + fonteX + item.fonte + viaX;
+      var xis = "https://x.com/intent/tweet?text=" + encodeURIComponent(textoX) + "&url=" + encodeURIComponent(item.link);
+      var fimThreads = "\n" + item.rotuloFonte + ": " + item.fonte + "\n\n" + assinatura;
+      var threads = "https://www.threads.com/intent/post?text=" +
+        encodeURIComponent(corta(item.curto, 500 - fimThreads.length - item.link.length - 6) + fimThreads) + "&url=" + encodeURIComponent(item.link);
+      var face = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(item.link);
+      var inteiro = montar(linhas, 600, false, "\n");
+
       var caixa = document.createElement("p");
       caixa.className = "partilha";
       var rotulo = document.createElement("span");
       rotulo.className = "partilha-rotulo";
       rotulo.textContent = "Compartilhar";
       caixa.appendChild(rotulo);
-      [["whatsapp", "WhatsApp", zap, true], ["email", "E-mail", correio, false]].forEach(function (b) {
+      // [chave, nome, endereço, abre em nova aba, copia o texto para colar]
+      [["whatsapp", "WhatsApp", zap, true, false], ["email", "e-mail", correio, false, false],
+       ["facebook", "Facebook", face, true, true], ["instagram", "Instagram", "https://www.instagram.com/", true, true],
+       ["x", "X", xis, true, false], ["threads", "Threads", threads, true, false]].forEach(function (b) {
         var a = document.createElement("a");
         a.className = "partilha-botao " + b[0];
         a.href = b[2];
         if (b[3]) { a.target = "_blank"; a.rel = "noopener"; }
         a.innerHTML = ICONES[b[0]];
-        var nome = document.createElement("span");
-        nome.textContent = b[1];
-        a.appendChild(nome);
-        a.setAttribute("aria-label", "Compartilhar por " + b[1] + ": " + item.titulo);
+        a.title = (b[0] === "email" ? "Enviar por " : "Compartilhar no ") + b[1] + (b[4] ? " (o texto é copiado para você colar)" : "");
+        a.setAttribute("aria-label", a.title + ": " + item.titulo);
+        if (b[4]) a.addEventListener("click", function () { copiar(inteiro, b[1]); });
         caixa.appendChild(a);
       });
       return caixa;
@@ -169,6 +215,7 @@
       c.appendChild(barra({
         titulo: rotulo,
         assunto: rotulo + (tema ? ": " + semPonto(tema) : ""),
+        curto: rotulo + (tema ? ": " + semPonto(tema) : ""), fonte: fonte.href, rotuloFonte: "Fonte oficial",
         link: RAIZ + "jurisprudencia/" + (id ? "#" + id : ""),
         linhas: [{ t: tema, forte: true }, rotulo, texto(c.querySelector(".jur-ficha")), "",
           { t: texto(c.querySelector(".jur-resumo")), resumo: true }, "", "Fonte oficial: " + fonte.href]
@@ -191,6 +238,7 @@
         n.appendChild(barra({
           titulo: rotulo,
           assunto: rotulo + (tema ? ": " + semPonto(tema) : ""),
+          curto: rotulo + (tema ? ": " + semPonto(tema) : ""), fonte: fonte.href, rotuloFonte: "Fonte oficial",
           link: RAIZ + "jurisprudencia/" + (id ? "#" + id : "#precedentes"),
           linhas: [{ t: rotulo, forte: true }, tema, quando, "", "Fonte oficial: " + fonte.href]
         }));
@@ -210,6 +258,7 @@
       n.querySelector("div").appendChild(barra({
         titulo: texto(titulo),
         assunto: texto(titulo) + (veiculo ? " (" + veiculo + ")" : ""),
+        curto: texto(titulo) + (veiculo ? " (" + veiculo + ")" : ""), fonte: titulo.href, rotuloFonte: "Publicação original",
         link: RAIZ + (id ? "#" + id : "#novidades"),
         linhas: [{ t: texto(titulo), forte: true }, autoria ? autoria + "." : "", "Publicação original: " + titulo.href, "",
           comentario ? { t: "Comentário de " + NOME + ": " + comentario, resumo: true } : ""]
