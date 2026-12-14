@@ -507,3 +507,25 @@ a.cartao-texto:hover { transform: translateY(-4px); box-shadow: var(--sombra-2);
   .js [data-surge] { opacity: 1; transform: none; transition: none; }
   .btn, .cartao-area, .cartao-jur, .cartao-tema, .cartao-texto, .livro-capa { transition: none; }
 }
+
+/* ---------- Compartilhar (WhatsApp e e-mail) ---------- */
+.partilha { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .9rem; }
+.partilha-rotulo { margin-right: .15rem; font-size: .9rem; color: var(--nevoa); }
+.partilha-botao {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 2.25rem; padding: .3rem .8rem;
+  border: 1px solid rgb(14 58 70 / .28); border-radius: 999px;
+  font-size: .92rem; font-weight: 600; line-height: 1; color: var(--agua-700); text-decoration: none; white-space: nowrap;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.partilha-botao svg { width: 1.05rem; height: 1.05rem; flex: none; }
+.partilha-botao span { font-size: inherit; line-height: inherit; color: inherit; }
+.partilha-botao:hover { border-color: var(--agua-700); background: var(--agua-700); color: #fff; text-decoration: none; }
+.cartao-jur .partilha { padding-top: .85rem; border-top: 1px solid var(--lamina); }
+.norma .partilha { grid-column: 1 / -1; margin-top: .35rem; }
+.norma .partilha-botao { min-height: 2rem; padding: .2rem .7rem; font-size: .88rem; }
+.nova .partilha { margin-top: .7rem; }
+.cartao-jur, .norma, .nova { scroll-margin-top: 6rem; }
+.destaque { outline: 2px solid var(--latao-600); outline-offset: 4px; border-radius: var(--raio); }
+@media (prefers-reduced-motion: reduce) { .partilha-botao { transition: none; } }
+@media print { .partilha { display: none; } }
+@media (max-width: 39.99rem) { .partilha-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }

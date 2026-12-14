@@ -77,4 +77,161 @@
     if (busca) busca.addEventListener("input", function () { estado.texto = semAcento(busca.value.trim()); aplicar(); });
     aplicar();
   }
+
+  // Compartilhar julgados, precedentes e novidades por WhatsApp e por e-mail.
+  // A mensagem leva a autoria e o link da fonte original e, ao fim, a identificação deste site.
+  (function () {
+    var texto = function (el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+    var semPonto = function (s) { return s.replace(/[.\s]+$/, ""); };
+    var corta = function (s, n) {
+      if (n <= 0) return "";
+      if (s.length <= n) return s;
+      var c = s.slice(0, n), fim = c.lastIndexOf(" ");
+      return (fim > n * 0.6 ? c.slice(0, fim) : c).replace(/[\s,;:.]+$/, "") + "…";
+    };
+    var ancora = function (s) {
+      return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "");
+    };
+
+    var roteiro = document.currentScript && document.currentScript.src;
+    var RAIZ = roteiro ? new URL("../../", roteiro).href : location.origin + "/";
+    var NOME = texto(document.querySelector(".rodape .marca-site span")) || texto(document.querySelector(".marca-site span"));
+    var RAMO = semPonto(texto(document.querySelector(".rodape .rodape-nota")));
+    var naJur = !!document.querySelector("[data-lista-jur]");
+    var usados = {};
+
+    var ICONES = {
+      whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.2 19z"/><path d="M9.3 8.6c-.4 3 2.3 5.9 5.3 6l1-1.5-1.8-1-1 .7c-.8-.4-1.5-1.1-1.9-1.9l.7-1-1-1.8z"/></svg>',
+      email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>'
+    };
+
+    function identificar(el, prefixo, chave) {
+      var id = prefixo + "-" + ancora(chave);
+      if (usados[id]) return "";
+      usados[id] = true;
+      if (!el.id) el.id = id;
+      return el.id;
+    }
+
+    // linhas: [{ t: texto, forte: título, resumo: pode ser encurtado }]; "" separa parágrafos
+    function montar(linhas, limite, zap, quebra) {
+      return linhas.map(function (l) {
+        if (typeof l === "string") return l;
+        var t = l.resumo ? corta(l.t, limite) : l.t;
+        return l.forte && zap && t ? "*" + t + "*" : t;
+      }).filter(function (l, i, a) { return l !== "" || (i > 0 && a[i - 1] !== ""); }).join(quebra);
+    }
+
+    function barra(item) {
+      var assinatura = "Compartilhado a partir do site de " + NOME + (RAMO ? " (" + RAMO + ")" : "") + ".";
+      var linhas = item.linhas.concat(["", "—", assinatura, "Veja no site: " + item.link]);
+      var limites = [600, 400, 250, 120, 0], zap = "", correio = "", i;
+      for (i = 0; i < limites.length; i++) {
+        zap = "https://wa.me/?text=" + encodeURIComponent(montar(linhas, limites[i], true, "\n"));
+        if (zap.length <= 3500) break;
+      }
+      for (i = 0; i < limites.length; i++) {
+        correio = "mailto:?subject=" + encodeURIComponent(item.assunto) + "&body=" + encodeURIComponent(montar(linhas, limites[i], false, "\r\n"));
+        if (correio.length <= 1900) break;
+      }
+      var caixa = document.createElement("p");
+      caixa.className = "partilha";
+      var rotulo = document.createElement("span");
+      rotulo.className = "partilha-rotulo";
+      rotulo.textContent = "Compartilhar";
+      caixa.appendChild(rotulo);
+      [["whatsapp", "WhatsApp", zap, true], ["email", "E-mail", correio, false]].forEach(function (b) {
+        var a = document.createElement("a");
+        a.className = "partilha-botao " + b[0];
+        a.href = b[2];
+        if (b[3]) { a.target = "_blank"; a.rel = "noopener"; }
+        a.innerHTML = ICONES[b[0]];
+        var nome = document.createElement("span");
+        nome.textContent = b[1];
+        a.appendChild(nome);
+        a.setAttribute("aria-label", "Compartilhar por " + b[1] + ": " + item.titulo);
+        caixa.appendChild(a);
+      });
+      return caixa;
+    }
+
+    // Julgados (página inicial e página de jurisprudência)
+    document.querySelectorAll(".cartao-jur").forEach(function (c) {
+      var fonte = c.querySelector(".jur-fonte");
+      if (!fonte) return;
+      var tribunal = c.dataset.tribunal || texto(c.querySelector(".etiqueta"));
+      var numero = texto(c.querySelector(".jur-numero"));
+      var tema = texto(c.querySelector("h3"));
+      var id = ancora(numero) ? "julgado-" + ancora(numero) : "";
+      if (naJur) id = identificar(c, "julgado", numero);
+      var rotulo = [tribunal, numero].filter(Boolean).join(" — ");
+      c.appendChild(barra({
+        titulo: rotulo,
+        assunto: rotulo + (tema ? ": " + semPonto(tema) : ""),
+        link: RAIZ + "jurisprudencia/" + (id ? "#" + id : ""),
+        linhas: [{ t: tema, forte: true }, rotulo, texto(c.querySelector(".jur-ficha")), "",
+          { t: texto(c.querySelector(".jur-resumo")), resumo: true }, "", "Fonte oficial: " + fonte.href]
+      }));
+    });
+
+    // Precedentes de referência
+    document.querySelectorAll(".precedentes .tema-bloco").forEach(function (bloco) {
+      var tribunal = texto(bloco.querySelector(".etiqueta"));
+      bloco.querySelectorAll(".norma").forEach(function (n) {
+        var fonte = n.querySelector("a[href]");
+        if (!fonte) return;
+        var numero = texto(n.querySelector("b"));
+        var quando = texto(n.querySelector(".quando"));
+        var descricao = n.querySelector("span");
+        var tema = texto(descricao);
+        if (quando && tema.slice(-quando.length) === quando) tema = tema.slice(0, -quando.length).trim();
+        var id = identificar(n, "precedente", tribunal + " " + numero);
+        var rotulo = [tribunal, numero].filter(Boolean).join(" — ");
+        n.appendChild(barra({
+          titulo: rotulo,
+          assunto: rotulo + (tema ? ": " + semPonto(tema) : ""),
+          link: RAIZ + "jurisprudencia/" + (id ? "#" + id : "#precedentes"),
+          linhas: [{ t: rotulo, forte: true }, tema, quando, "", "Fonte oficial: " + fonte.href]
+        }));
+      });
+    });
+
+    // Novidades
+    document.querySelectorAll(".nova").forEach(function (n) {
+      var titulo = n.querySelector("h3 a[href]");
+      if (!titulo) return;
+      var meta = n.querySelector(".meta");
+      var veiculo = texto(meta && meta.querySelector("b"));
+      var data = meta ? texto(meta).slice(veiculo.length).trim() : "";
+      var comentario = texto(n.querySelector("div > p"));
+      var id = identificar(n, "novidade", texto(titulo));
+      var autoria = [veiculo ? "Fonte: " + veiculo : "", data].filter(Boolean).join(", ");
+      n.querySelector("div").appendChild(barra({
+        titulo: texto(titulo),
+        assunto: texto(titulo) + (veiculo ? " (" + veiculo + ")" : ""),
+        link: RAIZ + (id ? "#" + id : "#novidades"),
+        linhas: [{ t: texto(titulo), forte: true }, autoria ? autoria + "." : "", "Publicação original: " + titulo.href, "",
+          comentario ? { t: "Comentário de " + NOME + ": " + comentario, resumo: true } : ""]
+      }));
+    });
+
+    // Quem chega por um link compartilhado é levado ao item, que fica em destaque por instantes
+    function irAoItem() {
+      var id = decodeURIComponent(location.hash.slice(1));
+      if (!/^(julgado|precedente|novidade)-/.test(id)) return;
+      var alvo = document.getElementById(id);
+      if (!alvo) return;
+      alvo.hidden = false;
+      alvo.classList.add("visivel", "destaque");
+      // repete depois que as fontes e as imagens assentam, porque a altura da página muda
+      var levar = function () { alvo.scrollIntoView({ block: "start", behavior: "instant" }); };
+      levar();
+      if (document.readyState !== "complete") window.addEventListener("load", levar, { once: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(levar);
+      setTimeout(function () { alvo.classList.remove("destaque"); }, 5000);
+    }
+    irAoItem();
+    window.addEventListener("hashchange", irAoItem);
+  })();
 })();
