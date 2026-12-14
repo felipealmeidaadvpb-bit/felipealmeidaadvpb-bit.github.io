@@ -815,7 +815,7 @@ function vistaConteudo() {
   const apresentacao = h("textarea", { rows: 9 }); apresentacao.value = (p.apresentacao || []).join("\n\n");
   const email = h("input", { type: "email", value: p.email || "", required: true });
   const cidade = h("input", { type: "text", value: p.cidade || "" });
-  const instagram = h("input", { type: "text", value: p.instagram || "", placeholder: "nome de usuário, sem o @" });
+  const instagram = h("input", { type: "text", value: p.instagram === undefined ? Gerador.INSTAGRAM_PADRAO : p.instagram, placeholder: "nome de usuário, sem o @" });
   const medicao = h("input", { type: "text", value: p.medicao || "", placeholder: "código da conta" });
   const areas = h("div", { style: "display:grid;gap:.8rem" });
   const linhaArea = a => {

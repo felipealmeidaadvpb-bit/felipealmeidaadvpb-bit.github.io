@@ -6,6 +6,8 @@
 "use strict";
 
 const ENDERECO_PADRAO = "https://felipealmeidaadvpb-bit.github.io/";
+/* Perfil do Instagram usado enquanto o campo não for preenchido na área restrita (deixado em branco lá, o link some). */
+const INSTAGRAM_PADRAO = "feliperangeldealmeida";
 const MESES = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
 const MATERIAS = {
   "concessoes-ppp": "Concessões e PPPs",
@@ -142,8 +144,19 @@ function gerar(dados, opcoes) {
   const OAB = pega(PERFIL, "oab", "");
   const EMAIL = pega(PERFIL, "email", "");
   /* Só entram no HTML depois de conferidos: nome de usuário do Instagram e código da conta de medição (GoatCounter). */
-  const INSTAGRAM = /^[A-Za-z0-9._]{1,30}$/.test(pega(PERFIL, "instagram", "")) ? PERFIL.instagram : "";
+  const INSTAGRAM_DITO = pega(PERFIL, "instagram", INSTAGRAM_PADRAO);
+  const INSTAGRAM = /^[A-Za-z0-9._]{1,30}$/.test(INSTAGRAM_DITO) ? INSTAGRAM_DITO : "";
   const MEDICAO = /^[a-z0-9-]{1,60}$/.test(pega(PERFIL, "medicao", "")) ? PERFIL.medicao : "";
+
+  /* Endereço da página própria de cada novidade: data e título, sem repetição. */
+  const PASTA_NOVA = new Map();
+  { const usadas = new Set();
+    for (const n of NOVAS) {
+      const base = slug(`${pega(n, "data", "")} ${pega(n, "titulo", "")}`).slice(0, 80).replace(/-+$/, "") || "novidade";
+      let nome = base, i = 2;
+      while (usadas.has(nome)) nome = `${base}-${i++}`;
+      usadas.add(nome); PASTA_NOVA.set(n, nome);
+    } }
 
   /* Endereço da página própria de cada julgado: tribunal e número, sem repetição. */
   const PASTA_JUR = new Map();
@@ -315,10 +328,12 @@ ${MEDICAO ? `<script data-goatcounter="https://${MEDICAO}.goatcounter.com/count"
 </a>`;
   }
 
-  function blocoNova(n) {
+  /* O título leva à página da novidade no site; a publicação original tem link próprio. */
+  function blocoNova(n, raiz) {
+    raiz = raiz || "";
     return `<li class="nova" data-surge>
   <p class="meta"><b>${E(pega(n, "fonte", ""))}</b><br>${dataBr(pega(n, "data", ""))}</p>
-  <div><h3><a href="${E(n.url)}" target="_blank" rel="noopener">${E(n.titulo)}</a></h3>${n.comentario ? `<p>${E(n.comentario)}</p>` : ""}</div>
+  <div><h3><a href="${raiz}novidades/${PASTA_NOVA.get(n)}/">${E(n.titulo)}</a></h3>${n.comentario ? `<p>${E(n.comentario)}</p>` : ""}<a class="nova-fonte" href="${E(n.url)}" target="_blank" rel="noopener">Ler a publicação original ${icone("seta")}</a></div>
 </li>`;
   }
 
@@ -422,10 +437,11 @@ ${MEDICAO ? `<script data-goatcounter="https://${MEDICAO}.goatcounter.com/count"
     }
 
     if (NOVAS.length) {
-      const novas = NOVAS.slice(0, 5).map(blocoNova).join("");
+      const novas = NOVAS.slice(0, 5).map(n => blocoNova(n)).join("");
+      const todas = `<a class="btn btn-linha" href="novidades/">Ver ${NOVAS.length === 1 ? "a novidade" : `as ${NOVAS.length} novidades`} ${icone("direita")}</a>`;
       partes.push(`<section class="secao faixa" id="novidades" aria-labelledby="t-novas">
   <div class="miolo">
-    ${cabecaSecao("Novidades", "Notícias da imprensa e dos órgãos do setor, com link para a publicação original.", "", "t-novas")}
+    ${cabecaSecao("Novidades", "Notícias da imprensa e dos órgãos do setor, com link para a publicação original.", todas, "t-novas")}
     <ul class="lista-novas">${novas}</ul>
   </div>
 </section>`);
@@ -558,6 +574,39 @@ ${MEDICAO ? `<script data-goatcounter="https://${MEDICAO}.goatcounter.com/count"
     return pagina(`${rotulo}: ${tema} | ${NOME}`, descricao, corpo, "../../", "jurisprudencia", `jurisprudencia/${PASTA_JUR.get(j)}/`);
   }
 
+  /* Arquivo de novidades: todas as publicadas, da mais recente para a mais antiga. */
+  function paginaNovas() {
+    const corpo = cabecaPagina("Novidades", "Notícias da imprensa e dos órgãos do setor sobre concessões, parcerias público-privadas, saneamento básico e contratações públicas, com link para a publicação original.") + `
+<main id="conteudo" class="corpo-pagina"><div class="miolo">
+  <h2 class="so-leitor">Todas as novidades</h2>
+  <ul class="lista-novas">${NOVAS.map(n => blocoNova(n, "../")).join("")}</ul>
+</div></main>`;
+    return pagina(`Novidades | ${NOME}`, "Notícias da imprensa e dos órgãos do setor sobre concessões, PPPs, saneamento básico e contratações públicas, com link para a publicação original.", corpo, "../", "novidades", "novidades/");
+  }
+
+  /* Página própria de cada novidade: tem título e descrição seus, para a busca e para a prévia nas redes. */
+  function paginaNova(n) {
+    const fonte = pega(n, "fonte", ""), quando = dataBr(pega(n, "data", ""));
+    const comentario = String(pega(n, "comentario", "") || "");
+    const base = comentario || `Notícia${fonte ? ` publicada por ${fonte}` : ""}${quando ? ` em ${quando}` : ""}, com link para a publicação original.`;
+    const descricao = base.length > 200 ? base.slice(0, 200).replace(/\s+\S*$/, "") + "…" : base;
+    const corpo = `<header class="cabeca-pagina cabeca-julgado">
+  <div class="miolo">
+    <p class="trilha"><a href="../../">Início</a><span aria-hidden="true">/</span><a href="../">Novidades</a></p>
+    <h1>${E(n.titulo)}</h1>
+    <p>${E([fonte, quando].filter(Boolean).join(", "))}</p>
+  </div>
+</header>
+<main id="conteudo" class="corpo-pagina"><div class="miolo">
+<article class="nova nova-inteira">
+  <p class="meta"><b>${E(fonte)}</b><br>${quando}</p>
+  <div>${comentario ? `<p>${E(comentario)}</p>` : ""}<a class="nova-fonte" href="${E(n.url)}" target="_blank" rel="noopener">Ler a publicação original ${icone("seta")}</a></div>
+</article>
+<p class="atalho"><a href="../">Ver todas as novidades</a></p>
+</div></main>`;
+    return pagina(`${n.titulo} | ${NOME}`, descricao, corpo, "../../", "novidades", `novidades/${PASTA_NOVA.get(n)}/`);
+  }
+
   function paginaPub() {
     const obras = OBRAS.map((o, i) => blocoObra(o, i % 2)).join("");
     const textos = TEXTOS.map((t, i) => cartaoTexto(t, "../", i % 2)).join("");
@@ -616,6 +665,10 @@ ${MEDICAO ? `<script data-goatcounter="https://${MEDICAO}.goatcounter.com/count"
   const paginas = { "index.html": inicio() };
   if (JUR.length || PREC.length) paginas["jurisprudencia/index.html"] = paginaJur();
   for (const j of JUR) paginas[`jurisprudencia/${PASTA_JUR.get(j)}/index.html`] = paginaJulgado(j);
+  if (NOVAS.length) {
+    paginas["novidades/index.html"] = paginaNovas();
+    for (const n of NOVAS) paginas[`novidades/${PASTA_NOVA.get(n)}/index.html`] = paginaNova(n);
+  }
   if (OBRAS.length || TEXTOS.length) {
     paginas["publicacoes/index.html"] = paginaPub();
     for (const t of TEXTOS) paginas[`publicacoes/${t.slug}/index.html`] = paginaTexto(t);
@@ -633,5 +686,5 @@ ${MEDICAO ? `<script data-goatcounter="https://${MEDICAO}.goatcounter.com/count"
   return { paginas, arquivos, resumo };
 }
 
-global.Gerador = { gerar, slug, dataBr, mdHtml, MATERIAS, TRIBUNAIS };
+global.Gerador = { gerar, slug, dataBr, mdHtml, MATERIAS, TRIBUNAIS, INSTAGRAM_PADRAO };
 })(window);

@@ -273,22 +273,27 @@
       });
     });
 
-    // Novidades
+    // Novidades (página inicial, arquivo e página própria de cada uma)
     document.querySelectorAll(".nova").forEach(function (n) {
-      var titulo = n.querySelector("h3 a[href]");
-      if (!titulo) return;
+      var propria = n.querySelector("h3 a[href]");
+      var original = n.querySelector(".nova-fonte") || propria;
+      var titulo = texto(propria) || texto(document.querySelector("h1"));
+      if (!original || !titulo) return;
       var meta = n.querySelector(".meta");
       var veiculo = texto(meta && meta.querySelector("b"));
       var data = meta ? texto(meta).slice(veiculo.length).trim() : "";
       var comentario = texto(n.querySelector("div > p"));
-      var id = identificar(n, "novidade", texto(titulo));
+      var id = n.classList.contains("nova-inteira") ? "" : identificar(n, "novidade", titulo);
+      // cada novidade tem página própria; sem ela, o link aponta para o item dentro da lista
+      var endereco = propria && propria !== original ? propria.href
+        : n.classList.contains("nova-inteira") ? location.href.split("#")[0] : RAIZ + (id ? "#" + id : "#novidades");
       var autoria = [veiculo ? "Fonte: " + veiculo : "", data].filter(Boolean).join(", ");
       n.querySelector("div").appendChild(barra({
-        titulo: texto(titulo),
-        assunto: texto(titulo) + (veiculo ? " (" + veiculo + ")" : ""),
-        curto: texto(titulo) + (veiculo ? " (" + veiculo + ")" : ""), fonte: titulo.href, rotuloFonte: "Publicação original",
-        link: RAIZ + (id ? "#" + id : "#novidades"),
-        linhas: [{ t: texto(titulo), forte: true }, autoria ? autoria + "." : "", "Publicação original: " + titulo.href, "",
+        titulo: titulo,
+        assunto: titulo + (veiculo ? " (" + veiculo + ")" : ""),
+        curto: titulo + (veiculo ? " (" + veiculo + ")" : ""), fonte: original.href, rotuloFonte: "Publicação original",
+        link: endereco,
+        linhas: [{ t: titulo, forte: true }, autoria ? autoria + "." : "", "Publicação original: " + original.href, "",
           comentario ? { t: "Comentário de " + NOME + ": " + comentario, resumo: true } : ""]
       }));
     });
