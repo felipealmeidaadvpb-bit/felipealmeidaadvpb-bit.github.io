@@ -49,6 +49,22 @@
     var vazio = document.querySelector("[data-vazio]");
     var busca = document.querySelector("[data-busca]");
     var estado = { tribunal: "todos", materia: "todas", texto: "" };
+    // A lista aparece aos poucos: 12 julgados por vez, com um botão para ver os seguintes
+    var PASSO = 12, limite = /^#julgado-/.test(location.hash) ? Infinity : PASSO;
+    var mais = document.createElement("p");
+    mais.className = "mais-julgados";
+    var botaoMais = document.createElement("button");
+    botaoMais.type = "button";
+    botaoMais.className = "btn btn-linha";
+    mais.appendChild(botaoMais);
+    lista.insertAdjacentElement("afterend", mais);
+    botaoMais.addEventListener("click", function () {
+      var antes = limite;
+      limite += PASSO;
+      aplicar();
+      var proximo = cartoes.filter(function (c) { return !c.hidden; })[antes];
+      if (proximo) { var a = proximo.querySelector("a"); if (a) a.focus({ preventScroll: true }); }
+    });
     var semAcento = function (s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
 
     function aplicar() {
@@ -57,10 +73,14 @@
         var ok = (estado.tribunal === "todos" || c.dataset.tribunal === estado.tribunal) &&
                  (estado.materia === "todas" || c.dataset.materia === estado.materia) &&
                  (!estado.texto || semAcento(c.textContent).indexOf(estado.texto) !== -1);
-        c.hidden = !ok;
         if (ok) visiveis++;
+        c.hidden = !ok || visiveis > limite;
+        if (!c.hidden) c.classList.add("visivel");
       });
-      if (contagem) contagem.textContent = visiveis === 1 ? "1 julgado" : visiveis + " julgados";
+      var total = visiveis === 1 ? "1 julgado" : visiveis + " julgados";
+      if (contagem) contagem.textContent = visiveis > limite ? "Mostrando " + limite + " de " + total : total;
+      mais.hidden = visiveis <= limite;
+      botaoMais.textContent = "Mostrar mais " + Math.min(PASSO, visiveis - limite) + " (restam " + (visiveis - limite) + ")";
       if (vazio) vazio.hidden = visiveis !== 0;
     }
 
@@ -68,13 +88,14 @@
       botao.addEventListener("click", function () {
         var grupo = botao.dataset.filtro;
         estado[grupo] = botao.dataset.valor;
+        limite = PASSO;
         document.querySelectorAll('[data-filtro="' + grupo + '"]').forEach(function (b) {
           b.setAttribute("aria-pressed", b === botao ? "true" : "false");
         });
         aplicar();
       });
     });
-    if (busca) busca.addEventListener("input", function () { estado.texto = semAcento(busca.value.trim()); aplicar(); });
+    if (busca) busca.addEventListener("input", function () { estado.texto = semAcento(busca.value.trim()); limite = PASSO; aplicar(); });
     aplicar();
   }
 
@@ -196,7 +217,11 @@
         a.innerHTML = ICONES[b[0]];
         a.title = (b[0] === "email" ? "Enviar por " : "Compartilhar no ") + b[1] + (b[4] ? " (o texto é copiado para você colar)" : "");
         a.setAttribute("aria-label", a.title + ": " + item.titulo);
-        if (b[4]) a.addEventListener("click", function () { copiar(inteiro, b[1]); });
+        a.addEventListener("click", function () {
+          if (b[4]) copiar(inteiro, b[1]);
+          // medição de visitas, quando ligada: registra por qual rede o item foi compartilhado
+          if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "compartilhar-" + b[0], title: item.titulo, event: true });
+        });
         caixa.appendChild(a);
       });
       return caixa;
@@ -208,15 +233,18 @@
       if (!fonte) return;
       var tribunal = c.dataset.tribunal || texto(c.querySelector(".etiqueta"));
       var numero = texto(c.querySelector(".jur-numero"));
-      var tema = texto(c.querySelector("h3"));
+      var propria = c.querySelector("h3 a[href]");
+      var tema = texto(c.querySelector("h3")) || texto(document.querySelector("h1"));
       var id = ancora(numero) ? "julgado-" + ancora(numero) : "";
       if (naJur) id = identificar(c, "julgado", numero);
+      // cada julgado tem página própria; sem ela, o link aponta para o item dentro da lista
+      var endereco = propria ? propria.href : c.classList.contains("julgado") ? location.href.split("#")[0] : RAIZ + "jurisprudencia/" + (id ? "#" + id : "");
       var rotulo = [tribunal, numero].filter(Boolean).join(" — ");
       c.appendChild(barra({
         titulo: rotulo,
         assunto: rotulo + (tema ? ": " + semPonto(tema) : ""),
         curto: rotulo + (tema ? ": " + semPonto(tema) : ""), fonte: fonte.href, rotuloFonte: "Fonte oficial",
-        link: RAIZ + "jurisprudencia/" + (id ? "#" + id : ""),
+        link: endereco,
         linhas: [{ t: tema, forte: true }, rotulo, texto(c.querySelector(".jur-ficha")), "",
           { t: texto(c.querySelector(".jur-resumo")), resumo: true }, "", "Fonte oficial: " + fonte.href]
       }));

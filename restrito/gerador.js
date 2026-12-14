@@ -35,6 +35,7 @@ const ICONES = {
   "moeda": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M14.5 9.3c-.5-1-1.4-1.5-2.6-1.5-1.5 0-2.6.8-2.6 2 0 2.9 5.4 1.5 5.4 4.4 0 1.2-1.1 2-2.7 2-1.3 0-2.3-.6-2.8-1.6M12 6v1.8M12 16.2V18\"/>",
   "lupa": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4.5 4.5\"/>",
   "folha": "<path d=\"M5 19c0-8 5-13 14-14 0 9-5 14-13 14\"/><path d=\"M5 19c2.5-4.5 6-7.5 10-9.5\"/>",
+  "instagram": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"3.9\"/><path d=\"M17.1 6.9h.01\"/>",
   "mapa": "<path d=\"M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z\"/><path d=\"M9 4v14M15 6v14\"/>",
 };
 
@@ -140,6 +141,19 @@ function gerar(dados, opcoes) {
   const NOME = pega(PERFIL, "nome", "");
   const OAB = pega(PERFIL, "oab", "");
   const EMAIL = pega(PERFIL, "email", "");
+  /* Só entram no HTML depois de conferidos: nome de usuário do Instagram e código da conta de medição (GoatCounter). */
+  const INSTAGRAM = /^[A-Za-z0-9._]{1,30}$/.test(pega(PERFIL, "instagram", "")) ? PERFIL.instagram : "";
+  const MEDICAO = /^[a-z0-9-]{1,60}$/.test(pega(PERFIL, "medicao", "")) ? PERFIL.medicao : "";
+
+  /* Endereço da página própria de cada julgado: tribunal e número, sem repetição. */
+  const PASTA_JUR = new Map();
+  { const usadas = new Set();
+    for (const j of JUR) {
+      const base = slug(`${pega(j, "tribunal", "")} ${pega(j, "classe_numero", "") || pega(j, "tema", "")}`).slice(0, 80).replace(/-+$/, "") || "julgado";
+      let nome = base, n = 2;
+      while (usadas.has(nome)) nome = `${base}-${n++}`;
+      usadas.add(nome); PASTA_JUR.set(j, nome);
+    } }
 
   // ------------------------------------------------------------ moldura
   function linksNav(raiz) {
@@ -223,7 +237,7 @@ ${corpo}
     <div>
       <h3>Contato</h3>
       <ul>
-        <li><a href="mailto:${E(EMAIL)}">${E(EMAIL)}</a></li>
+        <li><a href="mailto:${E(EMAIL)}">${E(EMAIL)}</a></li>${INSTAGRAM ? `\n        <li><a href="https://www.instagram.com/${INSTAGRAM}/" target="_blank" rel="noopener">Instagram: @${INSTAGRAM}</a></li>` : ""}
         <li>${E(pega(PERFIL, "cidade", ""))}</li>
       </ul>
     </div>
@@ -233,7 +247,7 @@ ${corpo}
     <span>Fotografias ilustrativas geradas com inteligência artificial.</span>${restrito}
   </div>
 </footer>
-<script src="${raiz}assets/js/site.js" defer></script>
+${MEDICAO ? `<script data-goatcounter="https://${MEDICAO}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n` : ""}<script src="${raiz}assets/js/site.js" defer></script>
 </body>
 </html>
 `;
@@ -248,10 +262,7 @@ ${corpo}
   }
 
   // ------------------------------------------------------------ blocos
-  function cartaoJur(j, curto, ordem) {
-    ordem = ordem || 0;
-    const trib = E(pega(j, "tribunal", ""));
-    const quando = j.data_julgamento || j.data_publicacao || "";
+  function fichaJur(j, curto) {
     let ficha = [];
     const quem = j.orgao ? [`<b>${E(j.orgao)}</b>`] : [];
     if (j.relator) quem.push(`rel. ${E(j.relator)}`);
@@ -261,14 +272,20 @@ ${corpo}
     if (j.data_publicacao) datas.push(`publicação em ${dataBr(j.data_publicacao)}`);
     if (datas.length) { const d = datas.join("; "); ficha.push(d.charAt(0).toUpperCase() + d.slice(1).toLowerCase()); }
     if (!curto && j.fonte_lida) ficha.push(`Fonte consultada: ${E(j.fonte_lida)}`);
-    ficha = ficha.map(f => f.replace(/\.+$/, "") + ".");
+    return ficha.map(f => f.replace(/\.+$/, "") + ".").join(" ");
+  }
+
+  function cartaoJur(j, curto, ordem, raiz) {
+    ordem = ordem || 0; raiz = raiz || "";
+    const trib = E(pega(j, "tribunal", ""));
+    const quando = j.data_julgamento || j.data_publicacao || "";
     const obs = !curto && j.observacao_publica ? `<p class="jur-obs">${E(j.observacao_publica)}</p>` : "";
     return `<article class="cartao-jur" data-tribunal="${trib}" data-materia="${E(pega(j, "materia", ""))}" data-surge style="--ordem:${ordem}">
   <div class="jur-topo"><span class="etiqueta">${trib}</span><span class="jur-data">${dataBr(quando)}</span></div>
   <p class="jur-numero">${E(pega(j, "classe_numero", ""))}</p>
-  <h3>${E(pega(j, "tema", ""))}</h3>
+  <h3><a href="${raiz}jurisprudencia/${PASTA_JUR.get(j)}/">${E(pega(j, "tema", ""))}</a></h3>
   <p class="jur-resumo${curto ? " curto" : ""}">${E(j.resumo)}</p>
-  <p class="jur-ficha">${ficha.join(" ")}</p>${obs}
+  <p class="jur-ficha">${fichaJur(j, curto)}</p>${obs}
   <a class="jur-fonte" href="${E(j.url)}" target="_blank" rel="noopener">Ler na fonte oficial ${icone("seta")}</a>
 </article>`;
   }
@@ -423,7 +440,7 @@ ${corpo}
       ${SINAL}<h2 class="titulo-secao" id="t-contato">Contato</h2>
       <a class="correio" href="mailto:${E(EMAIL)}">${E(EMAIL)}</a>
       <div class="contato-linhas"><span>${E(pega(p, "cidade", ""))}</span><span>${E(OAB)}</span></div>
-      <a class="btn btn-latao" href="mailto:${E(EMAIL)}">${icone("carta")} Escrever um e-mail</a>
+      <div class="contato-acoes"><a class="btn btn-latao" href="mailto:${E(EMAIL)}">${icone("carta")} Escrever um e-mail</a>${INSTAGRAM ? `<a class="btn btn-contorno" href="https://www.instagram.com/${INSTAGRAM}/" target="_blank" rel="noopener">${icone("instagram")} Instagram</a>` : ""}</div>
     </div>
   </div>
 </section>`);
@@ -438,6 +455,7 @@ ${corpo}
     if (pega(PERFIL, "descricao", "")) pessoa.description = PERFIL.descricao;
     if (EMAIL) pessoa.email = EMAIL;
     if (pega(PERFIL, "cidade", "")) pessoa.address = { "@type": "PostalAddress", "addressLocality": PERFIL.cidade, "addressCountry": "BR" };
+    if (INSTAGRAM) pessoa.sameAs = [`https://www.instagram.com/${INSTAGRAM}/`];
     const site = { "@type": "WebSite", "@id": `${ENDERECO}#site`, "name": NOME, "url": ENDERECO, "inLanguage": "pt-BR", "author": { "@id": `${ENDERECO}#autor` } };
     const json = JSON.stringify({ "@context": "https://schema.org", "@graph": [pessoa, site] }).replace(/</g, "\\u003c");
     return `<script type="application/ld+json">${json}</script>`;
@@ -488,7 +506,7 @@ ${corpo}
       tribunais.map(t => `<button class="chip" type="button" data-filtro="tribunal" data-valor="${E(t)}" aria-pressed="false">${E(t)}</button>`).join("");
     const chipsM = '<button class="chip" type="button" data-filtro="materia" data-valor="todas" aria-pressed="true">Todas</button>' +
       materias.map(m => `<button class="chip" type="button" data-filtro="materia" data-valor="${m}" aria-pressed="false">${E(MATERIAS[m])}</button>`).join("");
-    const cartoes = JUR.map(j => cartaoJur(j, false, 0)).join("");
+    const cartoes = JUR.map(j => cartaoJur(j, false, 0, "../")).join("");
     const atalho = PREC.length ? '<p class="atalho"><a href="#precedentes">Ir para os precedentes de referência</a></p>' : "";
     const recentes = JUR.length ? `<p class="aviso">Os resumos foram escritos a partir da fonte oficial indicada em cada item, consultada em ${dataBr(HOJE)}. Antes de citar um julgado, leia o inteiro teor no site do tribunal.</p>
     ${atalho}
@@ -509,6 +527,35 @@ ${corpo}
   </div>
 </main>`;
     return pagina(`Jurisprudência | ${NOME}`, "Decisões recentes do STF, do STJ e do TCU sobre concessões, PPPs, saneamento básico e contratações públicas, com link para a fonte oficial.", corpo, "../", "jurisprudencia", "jurisprudencia/");
+  }
+
+  /* Página própria de cada julgado: tem título e descrição seus, para a busca e para a prévia nas redes. */
+  function paginaJulgado(j) {
+    const trib = E(pega(j, "tribunal", "")), numero = pega(j, "classe_numero", ""), tema = pega(j, "tema", "");
+    const quando = j.data_julgamento || j.data_publicacao || "";
+    const rotulo = [pega(j, "tribunal", ""), numero].filter(Boolean).join(" — ");
+    const obs = j.observacao_publica ? `<p class="jur-obs">${E(j.observacao_publica)}</p>` : "";
+    const resumo = String(j.resumo);
+    const descricao = resumo.length > 200 ? resumo.slice(0, 200).replace(/\s+\S*$/, "") + "…" : resumo;
+    const corpo = `<header class="cabeca-pagina cabeca-julgado">
+  <div class="miolo">
+    <p class="trilha"><a href="../../">Início</a><span aria-hidden="true">/</span><a href="../">Jurisprudência</a></p>
+    <h1>${E(tema)}</h1>
+    <p>${E(rotulo)}</p>
+  </div>
+</header>
+<main id="conteudo" class="corpo-pagina"><div class="miolo">
+<article class="cartao-jur julgado" data-tribunal="${trib}" data-materia="${E(pega(j, "materia", ""))}">
+  <div class="jur-topo"><span class="etiqueta">${trib}</span><span class="jur-data">${dataBr(quando)}</span></div>
+  <p class="jur-numero">${E(numero)}</p>
+  <p class="jur-resumo">${E(resumo)}</p>
+  <p class="jur-ficha">${fichaJur(j, false)}</p>${obs}
+  <a class="jur-fonte" href="${E(j.url)}" target="_blank" rel="noopener">Ler na fonte oficial ${icone("seta")}</a>
+</article>
+<p class="aviso">Resumo escrito a partir da fonte oficial indicada. Antes de citar o julgado, leia o inteiro teor no site do tribunal.</p>
+<p class="atalho"><a href="../">Ver todos os julgados</a></p>
+</div></main>`;
+    return pagina(`${rotulo}: ${tema} | ${NOME}`, descricao, corpo, "../../", "jurisprudencia", `jurisprudencia/${PASTA_JUR.get(j)}/`);
   }
 
   function paginaPub() {
@@ -568,6 +615,7 @@ ${corpo}
 
   const paginas = { "index.html": inicio() };
   if (JUR.length || PREC.length) paginas["jurisprudencia/index.html"] = paginaJur();
+  for (const j of JUR) paginas[`jurisprudencia/${PASTA_JUR.get(j)}/index.html`] = paginaJulgado(j);
   if (OBRAS.length || TEXTOS.length) {
     paginas["publicacoes/index.html"] = paginaPub();
     for (const t of TEXTOS) paginas[`publicacoes/${t.slug}/index.html`] = paginaTexto(t);
