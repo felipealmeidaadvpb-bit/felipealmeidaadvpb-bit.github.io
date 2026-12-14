@@ -1019,6 +1019,7 @@ function formSenha(rotulo, aoEnviar, nome) {
 async function prepararPublicacao() {
   const gerado = paginasGeradas(), novos = {};
   for (const [caminho, html] of Object.entries(gerado.paginas)) novos[caminho] = Cofre.bytes(html);
+  for (const [caminho, texto] of Object.entries(gerado.arquivos || {})) novos[caminho] = Cofre.bytes(texto);
   const noAr = await GH.siteNoAr();
   if (LOCAL) {   // deste computador seguem também a própria área restrita e o visual do site, quando mudaram
     const { arquivos } = await local("/api/local/aplicativo");

@@ -1,6 +1,6 @@
 /* Gerador do site: transforma o conteúdo (perfil, julgados, textos, legislação, novidades)
    nas páginas HTML públicas. Roda no navegador, dentro da área restrita.
-   Uso: Gerador.gerar(dados, opcoes) devolve { paginas: { "caminho/index.html": "<html…>" }, resumo }.
+   Uso: Gerador.gerar(dados, opcoes) devolve { paginas: { "caminho/index.html": "<html…>" }, arquivos: { "sitemap.xml": "…" }, resumo }.
    Todo texto vindo do conteúdo passa por E() antes de entrar no HTML. */
 (function (global) {
 "use strict";
@@ -151,8 +151,9 @@ function gerar(dados, opcoes) {
     return itens;
   }
 
-  function pagina(titulo, descricao, corpo, raiz, atual, caminho) {
+  function pagina(titulo, descricao, corpo, raiz, atual, caminho, semIndice) {
     raiz = raiz || ""; atual = atual || ""; caminho = caminho || "";
+    const endereco = semIndice ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${ENDERECO}${caminho}">`;
     const itens = linksNav(raiz);
     const nav = itens.map(([rot, href, chave]) =>
       `<a href="${href}"${chave && chave === atual ? ' aria-current="page"' : ""}>${E(rot)}</a>`).join("");
@@ -167,20 +168,24 @@ function gerar(dados, opcoes) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${E(titulo)}</title>
 <meta name="description" content="${E(descricao)}">
-<link rel="canonical" href="${ENDERECO}${caminho}">
+${endereco}
 <meta property="og:title" content="${E(titulo)}">
 <meta property="og:description" content="${E(descricao)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="${ENDERECO}${caminho}">
-<meta property="og:image" content="${ENDERECO}assets/img/rio.jpg">
+<meta property="og:site_name" content="${E(NOME)}">
+<meta property="og:image" content="${ENDERECO}assets/img/cartao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${E(NOME)}. ${E(pega(PERFIL, "ramo", ""))}.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071F26">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23071F26'/%3E%3Cpath d='M4 16h6M22 16h6' stroke='%23A9CDCD' stroke-width='1.5'/%3E%3Cpath d='M10 10l12 12V10L10 22z' fill='none' stroke='%23D9B569' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="icon" href="${raiz}favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="${raiz}apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Besley:wght@400..700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="${raiz}assets/fontes/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${raiz}assets/fontes/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${raiz}assets/css/site.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -271,13 +276,14 @@ ${corpo}
   function blocoObra(o, ordem) {
     ordem = ordem || 0;
     const nota = o.nota ? `<p class="obra-nota">${E(o.nota)}</p>` : "";
+    const acao = EMAIL ? `<p class="obra-acao"><a class="btn btn-linha btn-pequeno" href="mailto:${E(EMAIL)}?subject=${E(encodeURIComponent(o.titulo))}">${icone("carta")} Escrever ao autor</a></p>` : "";
     const autor = E(pega(o, "autoria_capa", NOME));
     return `<article class="obra" data-surge style="--ordem:${ordem}">
   <div class="livro"><div class="livro-capa ${E(pega(o, "tom", ""))}"><b>${E(pega(o, "titulo_capa", o.titulo))}</b><span><span class="fio"></span><br><i>${autor}</i></span></div></div>
   <div>
     <p class="obra-tipo">${E(pega(o, "tipo", ""))}${o.ano ? ", " + E(String(o.ano)) : ""}</p>
     <h3>${E(o.titulo)}</h3>
-    <p>${E(pega(o, "descricao", ""))}</p>${nota}
+    <p>${E(pega(o, "descricao", ""))}</p>${nota}${acao}
   </div>
 </article>`;
   }
@@ -322,7 +328,7 @@ ${corpo}
 </header>`);
 
     const selos = pega(p, "selos", []).map(s =>
-      `<div class="selo"><span class="selo-icone">${icone(s.icone)}</span><div><h3>${E(s.titulo)}</h3><p>${E(s.texto)}</p></div></div>`).join("");
+      `<div class="selo"><span class="selo-icone">${icone(s.icone)}</span><div><p class="selo-titulo">${E(s.titulo)}</p><p>${E(s.texto)}</p></div></div>`).join("");
     partes.push(`<main id="conteudo">\n<div class="miolo selos" data-surge><div class="selos-cartao">${selos}</div></div>`);
 
     const paragrafos = pega(p, "apresentacao", []);
@@ -422,7 +428,19 @@ ${corpo}
   </div>
 </section>`);
 
+    partes.push(dadosEstruturados());
     return pagina(`${NOME} | ${pega(p, "ramo", "")}`, pega(p, "descricao", ""), partes.join("\n"));
+  }
+
+  /* Dados estruturados (schema.org) para os buscadores: quem é o autor e qual é o site. */
+  function dadosEstruturados() {
+    const pessoa = { "@type": "Person", "@id": `${ENDERECO}#autor`, "name": NOME, "url": ENDERECO, "jobTitle": "Advogado" };
+    if (pega(PERFIL, "descricao", "")) pessoa.description = PERFIL.descricao;
+    if (EMAIL) pessoa.email = EMAIL;
+    if (pega(PERFIL, "cidade", "")) pessoa.address = { "@type": "PostalAddress", "addressLocality": PERFIL.cidade, "addressCountry": "BR" };
+    const site = { "@type": "WebSite", "@id": `${ENDERECO}#site`, "name": NOME, "url": ENDERECO, "inLanguage": "pt-BR", "author": { "@id": `${ENDERECO}#autor` } };
+    const json = JSON.stringify({ "@context": "https://schema.org", "@graph": [pessoa, site] }).replace(/</g, "\\u003c");
+    return `<script type="application/ld+json">${json}</script>`;
   }
 
   // ------------------------------------------------------------ páginas internas
@@ -474,6 +492,7 @@ ${corpo}
     const atalho = PREC.length ? '<p class="atalho"><a href="#precedentes">Ir para os precedentes de referência</a></p>' : "";
     const recentes = JUR.length ? `<p class="aviso">Os resumos foram escritos a partir da fonte oficial indicada em cada item, consultada em ${dataBr(HOJE)}. Antes de citar um julgado, leia o inteiro teor no site do tribunal.</p>
     ${atalho}
+    <h2 class="so-leitor">Julgados recentes</h2>
     <div class="filtros">
       <div class="filtro-grupo"><span class="filtro-rotulo">Tribunal</span>${chipsT}</div>
       <div class="filtro-grupo"><span class="filtro-rotulo">Matéria</span>${chipsM}</div>
@@ -535,6 +554,18 @@ ${corpo}
     return pagina(`Legislação essencial | ${NOME}`, "Normas mais usadas em concessões, PPPs, saneamento básico e contratações públicas, com link para o texto oficial.", corpo, "../", "legislacao", "legislacao/");
   }
 
+  /* Página de erro: o GitHub Pages a serve em qualquer endereço inexistente; por isso os links partem da raiz do site. */
+  function paginaPerdida() {
+    const raiz = new URL(ENDERECO).pathname;
+    const jur = JUR.length || PREC.length ? `<a class="btn btn-linha" href="${raiz}jurisprudencia/">Jurisprudência</a>` : "";
+    const corpo = cabecaPagina("Página não encontrada", "O endereço procurado não existe ou mudou de lugar.", raiz) + `
+<main id="conteudo" class="corpo-pagina"><div class="miolo perdida">
+  <p>Confira o endereço digitado ou siga por um dos caminhos abaixo.</p>
+  <p class="acoes"><a class="btn btn-linha" href="${raiz}">Página inicial</a>${jur}</p>
+</div></main>`;
+    return pagina(`Página não encontrada | ${NOME}`, "Página não encontrada.", corpo, raiz, "erro", "404.html", true);
+  }
+
   const paginas = { "index.html": inicio() };
   if (JUR.length || PREC.length) paginas["jurisprudencia/index.html"] = paginaJur();
   if (OBRAS.length || TEXTOS.length) {
@@ -542,8 +573,16 @@ ${corpo}
     for (const t of TEXTOS) paginas[`publicacoes/${t.slug}/index.html`] = paginaTexto(t);
   }
   if (LEG.length) paginas["legislacao/index.html"] = paginaLeg();
+  paginas["404.html"] = paginaPerdida();
+  /* Arquivos de apoio para os buscadores: o mapa do site e as regras de rastreamento. */
+  const mapa = Object.keys(paginas).filter(c => c !== "404.html").map(c =>
+    `  <url><loc>${E(ENDERECO + c.replace(/index\.html$/, ""))}</loc><lastmod>${HOJE}</lastmod></url>`).join("\n");
+  const arquivos = {
+    "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${mapa}\n</urlset>\n`,
+    "robots.txt": `User-agent: *\nAllow: /\nDisallow: /restrito/\n\nSitemap: ${ENDERECO}sitemap.xml\n`,
+  };
   const resumo = `${JUR.length} julgados, ${PREC.length} precedentes, ${OBRAS.length} obras, ${TEXTOS.length} textos, ${LEG.length} temas de legislação, ${NOVAS.length} novidades`;
-  return { paginas, resumo };
+  return { paginas, arquivos, resumo };
 }
 
 global.Gerador = { gerar, slug, dataBr, mdHtml, MATERIAS, TRIBUNAIS };

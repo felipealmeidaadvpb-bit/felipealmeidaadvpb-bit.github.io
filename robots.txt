@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /restrito/
+
+Sitemap: https://felipealmeidaadvpb-bit.github.io/sitemap.xml
