@@ -211,6 +211,16 @@ const ACOES = {
       perfil.email = email;
     }
     if ("cidade" in c) perfil.cidade = limpo(c.cidade, 80);
+    if ("instagram" in c) {
+      const usuario = limpo(c.instagram, 120).replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/[/?#].*$/, "");
+      if (usuario && !/^[A-Za-z0-9._]{1,30}$/.test(usuario)) throw new Falha("O usuário do Instagram não parece válido. Informe só o nome, como aparece depois do @.");
+      perfil.instagram = usuario;
+    }
+    if ("medicao" in c) {
+      const codigo = limpo(c.medicao, 120).toLowerCase().replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "");
+      if (codigo && !/^[a-z0-9-]{1,60}$/.test(codigo)) throw new Falha("O código da medição de visitas não parece válido. É o nome escolhido ao criar a conta no GoatCounter.");
+      perfil.medicao = codigo;
+    }
     if ("areas" in c) {
       const antigas = perfil.areas || [], novas = [];
       (c.areas || []).forEach((a, i) => {
@@ -805,6 +815,8 @@ function vistaConteudo() {
   const apresentacao = h("textarea", { rows: 9 }); apresentacao.value = (p.apresentacao || []).join("\n\n");
   const email = h("input", { type: "email", value: p.email || "", required: true });
   const cidade = h("input", { type: "text", value: p.cidade || "" });
+  const instagram = h("input", { type: "text", value: p.instagram === undefined ? Gerador.INSTAGRAM_PADRAO : p.instagram, placeholder: "nome de usuário, sem o @" });
+  const medicao = h("input", { type: "text", value: p.medicao || "", placeholder: "código da conta" });
   const areas = h("div", { style: "display:grid;gap:.8rem" });
   const linhaArea = a => {
     const titulo = h("input", { type: "text", value: a.titulo || "", "data-area-titulo": true, "aria-label": "Nome da área" });
@@ -821,7 +833,7 @@ function vistaConteudo() {
       h("form", { onsubmit: async ev => {
           ev.preventDefault();
           const lista = [...areas.children].map(c => ({ icone: c.dataset.icone, titulo: c.querySelector("[data-area-titulo]").value, texto: c.querySelector("[data-area-texto]").value }));
-          if (await executar(ev.submitter, () => api("/api/perfil", { resumo: resumo.value, apresentacao: apresentacao.value, email: email.value, cidade: cidade.value, areas: lista }),
+          if (await executar(ev.submitter, () => api("/api/perfil", { resumo: resumo.value, apresentacao: apresentacao.value, email: email.value, cidade: cidade.value, instagram: instagram.value, medicao: medicao.value, areas: lista }),
             "Conteúdo salvo. Veja o resultado na prévia.")) await recarregar();
         } },
         campo("Frase de abertura, sob o nome", resumo),
@@ -829,6 +841,9 @@ function vistaConteudo() {
         h("div", { class: "campo" }, h("span", { class: "rotulo" }, "Áreas de atuação"), areas,
           h("div", { class: "acoes" }, h("button", { class: "btn linha", type: "button", onclick: () => { areas.append(linhaArea({ icone: "documento" })); sujo = true; } }, "Acrescentar área"))),
         h("div", { class: "duas" }, campo("E-mail de contato", email), campo("Cidade", cidade)),
+        h("div", { class: "duas" },
+          campo("Instagram", instagram, "Aparece no contato e no rodapé. Deixe em branco para não mostrar."),
+          campo("Medição de visitas", medicao, "Código da conta no GoatCounter (goatcounter.com), serviço que conta visitas sem cookies. Em branco, o site não mede nada.")),
         h("div", { class: "acoes" }, h("button", { class: "btn agua", type: "submit" }, "Salvar")))),
     h("h2", { class: "sub" }, "Outras mudanças"));
   if (!LOCAL) {
@@ -1019,6 +1034,7 @@ function formSenha(rotulo, aoEnviar, nome) {
 async function prepararPublicacao() {
   const gerado = paginasGeradas(), novos = {};
   for (const [caminho, html] of Object.entries(gerado.paginas)) novos[caminho] = Cofre.bytes(html);
+  for (const [caminho, texto] of Object.entries(gerado.arquivos || {})) novos[caminho] = Cofre.bytes(texto);
   const noAr = await GH.siteNoAr();
   if (LOCAL) {   // deste computador seguem também a própria área restrita e o visual do site, quando mudaram
     const { arquivos } = await local("/api/local/aplicativo");
