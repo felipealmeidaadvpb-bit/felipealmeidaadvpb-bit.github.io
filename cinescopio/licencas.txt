@@ -566,3 +566,6 @@ Código-fonte: https://github.com/browsermt/bergamot-translator   Licença: http
 ===== Modelos do Firefox Translations (Mozilla Public License 2.0) =====
 Baixados quando um idioma aparece pela primeira vez, da Mozilla ou de cópias idênticas conferidas por SHA-256, e guardados no aparelho.
 https://github.com/mozilla/translations   Licença: https://www.mozilla.org/MPL/2.0/
+
+===== Aspecto do aparelho =====
+Peças renderizadas em 3D para este aplicativo no Blender. As madeiras, o tecido e parte da luz de estúdio vêm de fotografias do Poly Haven (https://polyhaven.com), em domínio público (CC0).

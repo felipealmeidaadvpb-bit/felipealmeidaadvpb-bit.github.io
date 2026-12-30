@@ -239,27 +239,25 @@ $('tela').addEventListener('pointermove', e => { if (e.pointerType === 'mouse' &
 $('toque').onclick = e => { const a = e.target.dataset.a; if (a) { mexer(); if (a === 'leg') legendar(); else passar(a === 'mais' ? 1 : -1); } };
 
 /* ---------- Botões giratórios ---------- */
+const POSES = 8, GOMO = 360 / 40;
+/* O corpo é a peça renderizada: R = 44 em uma imagem de 140, em 8 posições do serrilhado, com a luz parada */
 function corpo(t, marcas) {
-  const c = t / 2, r = c - 10; let m = '', s = '';
+  const c = t / 2, r = c - 10, l = r * 140 / 44; let m = '';
   for (let i = 0; i < marcas; i++) m += `<path d="M${c} 2V${i % 5 ? 6 : 8}" transform="rotate(${-140 + i * 280 / (marcas - 1)} ${c} ${c})"/>`;
-  for (let i = 0; i < 36; i++) s += `<path d="M${c} ${c - r + 1}V${c - r * .8}" transform="rotate(${i * 10} ${c} ${c})"/>`;
-  return `<svg width="${t}" height="${t}" viewBox="0 0 ${t} ${t}"><defs><linearGradient id="cr${t}" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#aaa8a2"/><stop offset=".55" stop-color="#6e6c67"/><stop offset="1" stop-color="#e9e7e0"/></linearGradient><linearGradient id="pt${t}" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#5a5c60"/><stop offset=".4" stop-color="#242528"/><stop offset="1" stop-color="#0c0c0d"/></linearGradient></defs>
-  <g stroke="#1d1d1d" stroke-width="1.6">${m}</g><ellipse cx="${c}" cy="${c + 5}" rx="${r}" ry="${r}" fill="#000" opacity=".45" style="filter:blur(4px)"/>
-  <circle cx="${c}" cy="${c}" r="${r}" fill="url(#cr${t})"/><circle cx="${c}" cy="${c}" r="${r - 2.5}" fill="url(#pt${t})"/>
-  <g class="gira" style="transform-origin:${c}px ${c}px"><g stroke="#000" stroke-opacity=".55" stroke-width="2">${s}</g></g>
-  <circle cx="${c}" cy="${c}" r="${r * .74}" fill="url(#cr${t})"/><circle cx="${c}" cy="${c}" r="${r * .74 - 1.5}" fill="url(#pt${t})"/>
-  <g class="gira" style="transform-origin:${c}px ${c}px"><path d="M${c} ${c - r * .66}V${c - r * .22}" stroke="#f5f3ec" stroke-width="3.6" stroke-linecap="round"/></g></svg>`;
+  return `<svg class="marcas" width="${t}" height="${t}" viewBox="0 0 ${t} ${t}"><g stroke="#1d1d1d" stroke-width="1.6">${m}</g></svg>
+  <i class="corpo" style="width:${l / t * 100}%;height:${l / t * 100}%;left:${(1 - l / t) * 50}%;top:${(1 - l / t) * 50}%"></i>
+  <svg class="gira" width="${t}" height="${t}" viewBox="0 0 ${t} ${t}"><path d="M${c} ${c - r * .68}V${c - r * .30}" stroke="#fff" stroke-opacity=".5" stroke-width="${r * .085 + 1}" stroke-linecap="round" transform="translate(.4 .7)"/><path d="M${c} ${c - r * .68}V${c - r * .30}" stroke="#131313" stroke-width="${r * .085}" stroke-linecap="round"/></svg>`;
 }
 function giro(onde, rotulo, tam, marcas, passo) {
-  const d = el('div', 'dial'); d.innerHTML = corpo(tam, marcas); d.tabIndex = 0; d.setAttribute('role', 'slider'); d.setAttribute('aria-label', rotulo); d.setAttribute('aria-valuenow', 0); $(onde).append(d, el('div', '', rotulo));
-  const g = d.querySelectorAll('.gira'); let ang = null, resto = 0;
+  const d = el('div', 'dial'); d.innerHTML = corpo(tam, marcas); d.style.width = d.style.height = tam + 'px'; d.tabIndex = 0; d.setAttribute('role', 'slider'); d.setAttribute('aria-label', rotulo); d.setAttribute('aria-valuenow', 0); $(onde).append(d, el('div', '', rotulo));
+  const risco = d.querySelector('.gira'), pc = d.querySelector('.corpo'); let ang = null, resto = 0;
   const angulo = e => { const r = d.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
   d.onpointerdown = e => { d.setPointerCapture(e.pointerId); ang = angulo(e); resto = 0; };
   d.onpointermove = e => { if (ang == null) return; const a = angulo(e); let v = a - ang; if (v > 180) v -= 360; if (v < -180) v += 360; ang = a; resto += v; while (Math.abs(resto) >= 28) { passo(Math.sign(resto)); resto -= Math.sign(resto) * 28; } };
   d.onpointerup = d.onpointercancel = () => { ang = null; };
   d.addEventListener('wheel', e => { e.preventDefault(); passo(-Math.sign(e.deltaY)); }, { passive: false });
   d.onkeydown = e => { const s = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (s) { e.preventDefault(); e.stopPropagation(); passo(s); } };
-  return v => g.forEach(x => { x.style.transform = `rotate(${v}deg)`; });
+  return v => { risco.style.transform = `rotate(${v}deg)`; pc.style.backgroundPositionX = Math.floor(((v % GOMO + GOMO) % GOMO) / GOMO * POSES) / (POSES - 1) * 100 + '%'; };
 }
 /* O seletor de canais corre o número na hora e só sintoniza quando para */
 let alvo = null, paraCanal = 0, voltas = 0;
@@ -290,12 +288,6 @@ document.addEventListener('keydown', e => {
 
 /* ---------- Medidas: o tubo é sempre 4 por 3, com cantos abaulados ---------- */
 let emPe = null;
-function bisel(w, h) {
-  const b = Math.min(w, h) * .022, k = Math.min(w, h) * .085, q = 1.0;
-  const p = `M${k} ${b}Q${w / 2} ${-b * .5} ${w - k} ${b}Q${w - b * .6} ${b * 1.1} ${w - b} ${k}Q${w + b * .5} ${h / 2} ${w - b} ${h - k}Q${w - b * .6} ${h - b * 1.1} ${w - k} ${h - b}Q${w / 2} ${h + b * .5} ${k} ${h - b}Q${b * .6} ${h - b * 1.1} ${b} ${h - k}Q${-b * .5} ${h / 2} ${b} ${k}Q${b * .6} ${b * 1.1} ${k} ${b}Z`;
-  const s = $('bisel'); s.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  s.innerHTML = `<defs><filter id="so" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${b * q}"/></filter></defs><path d="${p}" fill="none" stroke="#000" stroke-opacity=".75" stroke-width="${b * 1.5}" filter="url(#so)"/><path d="M-2 -2H${w + 2}V${h + 2}H-2Z${p}" fill="#0c0d0e" fill-rule="evenodd"/><path d="${p}" fill="none" stroke="#3a3c40" stroke-width="1.4"/>`;
-}
 function medir() {
   const W = innerWidth, H = innerHeight, cheia = document.fullscreenElement === $('tela'), pe = W / H < .92, deitadoPequeno = !pe && H < 500;
   raiz.classList.toggle('so-imagem', cheia || deitadoPequeno); $('toque').hidden = !(cheia || deitadoPequeno);
@@ -303,7 +295,7 @@ function medir() {
   if (pe !== emPe) { emPe = pe; if (pe) $('tv').insertBefore($('guia'), $('painel')); else $('tela').insertBefore($('guia'), $('linhas')); abrirGuia(pe); }
   let w, h; const v = $('vao');
   if (cheia || deitadoPequeno) { w = W; h = H; $('tela').style.width = $('tela').style.height = ''; }
-  else { const mw = v.clientWidth, mh = pe ? H * (W >= 600 ? .41 : H < 640 ? .31 : .345) : v.clientHeight; w = Math.floor(Math.min(mw, mh * 4 / 3)); h = Math.round(w * 3 / 4); $('tela').style.width = w + 'px'; $('tela').style.height = h + 'px'; bisel(w, h); }
+  else { const mw = v.clientWidth, mh = pe ? H * (W >= 600 ? .41 : H < 640 ? .31 : .345) : v.clientHeight; w = Math.floor(Math.min(mw, mh * 4 / 3)); h = Math.round(w * 3 / 4); $('tela').style.width = w + 'px'; $('tela').style.height = h + 'px'; $('mascara').style.width = w * 1.032 + 'px'; $('mascara').style.height = h * 1.032 + 'px'; }
   raiz.style.setProperty('--tl', Math.min(w, h * 1.78) + 'px'); Legendas.medir(); $('guia').style.setProperty('--gf', (pe ? (W >= 600 ? 21 : Math.max(16, W * .0445)) : Math.max(15, Math.min(24, w * .0245))) + 'px');
 }
 addEventListener('resize', medir); document.addEventListener('fullscreenchange', medir); new ResizeObserver(medir).observe($('tv'));

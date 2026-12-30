@@ -1,0 +1,60 @@
+/* Peças renderizadas em 3D. Este arquivo só cuida do aspecto; a disposição está em estilo.css.
+   Cada peça é uma imagem de 2x cortada em nove partes: os cantos ficam intactos e só os lados, que são retos, esticam. */
+#tv{position:relative;padding-top:calc(19px + env(safe-area-inset-top));padding-bottom:calc(19px + env(safe-area-inset-bottom)*.6);background:#0c0604;box-shadow:none;border:0 solid;border-image:url(pecas/caixa.webp) 102 fill/53px 61px stretch}
+#frente,#painel{box-shadow:none}
+/* Friso cromado em volta da frente */
+#tv::after{content:"";position:absolute;z-index:3;pointer-events:none;inset:calc(19px + env(safe-area-inset-top)) calc(22px + env(safe-area-inset-right)) calc(19px + env(safe-area-inset-bottom)*.6) calc(22px + env(safe-area-inset-left));border:0 solid;border-image:url(pecas/aro.webp) 90 86 fill/45px 43px/27px 25px stretch}
+.janela #tv{height:calc(100dvh - var(--barra))}
+
+/* Frente de plástico texturizado, moldura funda e tubo de vidro */
+#frente{background:url(pecas/grao.png) 0 0/150px,linear-gradient(104deg,#37383b,#232427 34%,#18191b 72%,#131416)}
+#vao{position:relative}
+#mascara{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:1;background:url(pecas/mascara.webp) center/100% 100%}
+.so-imagem #mascara{display:none}
+#tela,.retrato #tela{border-radius:0;box-shadow:none}
+#vidro{background:url(pecas/reflexo.webp) center/100% 100%,radial-gradient(130% 120% at 50% 46%,transparent 62%,rgba(0,0,0,.40) 100%)}
+.desligada #vidro{background:url(pecas/tubo-apagado.webp) center/100% 100%}
+.desligada #vidro::after{content:none}
+
+/* Letreiro cromado e selo esmaltado */
+#marca{position:relative;color:transparent}
+#marca::before{content:"";position:absolute;left:50%;top:50%;width:11.33em;height:2.4em;transform:translate(-50%,-50%);background:url(pecas/marca.webp) center/100% 100%}
+.cores{position:relative;background:none;height:12px;width:88px}
+.cores::before{content:"";position:absolute;inset:-66.7% -9.1%;background:url(pecas/cores.webp) center/100% 100%}
+
+/* Painel de alumínio escovado, com parafusos */
+#painel{background:url(pecas/parafuso.webp) 1px 1px/17px 17px no-repeat,url(pecas/parafuso.webp) calc(100% - 2px) 1px/17px 17px no-repeat,url(pecas/parafuso.webp) 1px calc(100% - 1px)/17px 17px no-repeat,url(pecas/parafuso.webp) calc(100% - 2px) calc(100% - 1px)/17px 17px no-repeat,linear-gradient(90deg,rgba(0,0,0,.45),transparent 5px),url(pecas/aluminio.webp) center/100% 100%}
+#visor{background:none;box-shadow:none;border:0 solid;border-image:url(pecas/visor.webp) 58 fill/29px/15px stretch}
+#visor>*{position:relative}
+.giro .dial{position:relative;margin:auto}.giro{color:#161616;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.dial .corpo{position:absolute;pointer-events:none;background:url(pecas/botao-tv.webp) 0 0/800% 100%}
+.dial .marcas,.dial .gira{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.prog{background:none;box-shadow:none;border:0 solid;border-image:url(pecas/tecla-preta.webp) 64 72 fill/32px 36px/20px 22px stretch;overflow:visible;text-shadow:0 -1px 0 rgba(0,0,0,.8)}
+.prog::before{left:4px;width:16px;height:16px;margin-top:-8px;border-radius:0;background:url(pecas/led-off.webp) center/100% 100%;box-shadow:none}
+.prog:active,.prog.funda{transform:none;box-shadow:none;border-image-source:url(pecas/tecla-preta-funda.webp)}
+.prog.funda span,.prog:active span{transform:translateY(1px)}
+.prog.funda::before{background:url(pecas/led-on.webp) center/100% 100%;box-shadow:none}
+.prog.funda::after{content:"";position:absolute;left:-2px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:radial-gradient(rgba(255,60,30,.55),rgba(255,40,20,.14) 45%,transparent 68%);pointer-events:none}
+#botoes button,#toque button{background:none;box-shadow:none;border:0 solid;border-image:url(pecas/tecla-clara.webp) 66 72 fill/33px 36px/20px 22px stretch;color:#1c1a17;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+#botoes button:active,#botoes [aria-pressed=true],#toque button:active,#toque [aria-pressed=true]{transform:none;box-shadow:none;background:none;border-image-source:url(pecas/tecla-clara-funda.webp);padding-top:2px}
+#botoes [aria-pressed=true],#toque [aria-pressed=true]{border-image-source:url(pecas/tecla-ambar.webp);color:#2a1500;text-shadow:0 1px 0 rgba(255,235,180,.55)}
+#botoes #ligar{background:none;box-shadow:none;border-image:url(pecas/tecla-vermelha.webp) 70 72 fill/35px 36px/20px 22px stretch;color:#fff4ee;text-shadow:0 -1px 1px rgba(60,0,0,.85)}
+#botoes #ligar:active,#botoes #ligar[aria-pressed=true]{background:none;box-shadow:none;border-image-source:url(pecas/tecla-vermelha-funda.webp);padding-top:3px}
+#fenda{background:none;box-shadow:none;border:0 solid;border-image:url(pecas/fenda.webp) 28 0 fill/7px 0 round stretch}
+#leg2,#leg2[aria-pressed=true]{background:none;box-shadow:none;transform:none;border:0 solid;border-image:url(pecas/tecla-preta.webp) 64 72 fill/27px 30px/17px 18px stretch}
+#leg2[aria-pressed=true]{border-image:url(pecas/tecla-ambar.webp) 66 72 fill/27px 30px/17px 18px stretch;color:#2a1500}
+
+/* Em pé: televisor em cima, controle remoto embaixo */
+.retrato #tv{padding:calc(9px + env(safe-area-inset-top)) 9px 0;border-image:none;background:linear-gradient(rgba(0,0,0,.35),transparent 40px),url(pecas/jacaranda-alta.webp) center/100% 100%}
+.retrato #tv::after{content:none}
+.retrato #frente{position:relative;border-radius:10px}
+.retrato #frente::after{content:"";position:absolute;inset:0;pointer-events:none;border:0 solid;border-image:url(pecas/aro.webp) 90 86 fill/36px 34px/21.6px 20px stretch}
+.retrato #marca::before{width:11.33em}.retrato .cores{width:62px;height:8.5px}
+.retrato #guia{position:relative;box-shadow:none;border-radius:8px;z-index:0}
+.retrato #guia::after{content:"";position:absolute;inset:0;pointer-events:none;border:0 solid;border-image:url(pecas/quadro.webp) 66 fill/33px/15px stretch}
+.retrato #painel{background:url(pecas/grao.png) 0 0/150px,linear-gradient(#333438,#1f2023);border-radius:16px 16px 0 0;box-shadow:none;position:relative;z-index:0}
+.retrato #painel::before{content:"";position:absolute;inset:0 0 -40px;pointer-events:none;z-index:-1;border:0 solid;border-image:url(pecas/remoto.webp) 88/44px/20px stretch}
+.retrato #guia{padding:12px 13px 11px}.retrato:not(.medio) #guia{padding:11px 12px 11px}
+
+/* Peças de outros estados, já carregadas para não piscar no primeiro toque */
+body::before{content:"";position:absolute;width:0;height:0;background:url(pecas/tecla-clara-funda.webp),url(pecas/tecla-ambar.webp),url(pecas/tecla-preta-funda.webp),url(pecas/tecla-vermelha-funda.webp),url(pecas/tecla-vermelha.webp),url(pecas/led-on.webp),url(pecas/reflexo.webp),url(pecas/tubo-apagado.webp)}

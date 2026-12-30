@@ -1,0 +1,89 @@
+/* Peças renderizadas em 3D (oficina em /tresd). Este arquivo só cuida do aspecto; a disposição está em estilo.css.
+   Cada peça é uma imagem de 2x cortada em nove partes: os cantos ficam intactos e só os lados, que são retos, esticam. */
+#gabinete{background:radial-gradient(90% 100% at 12% 0,rgba(255,222,170,.20),transparent 60%),radial-gradient(120% 120% at 30% 20%,transparent 55%,rgba(10,3,0,.45)),url(pecas/nogueira-larga.webp) center/100% 100%;box-shadow:none;position:relative}
+@media (orientation:portrait){#gabinete{background:linear-gradient(120deg,rgba(255,226,180,.13),rgba(255,220,170,.03) 40%,transparent 70%),url(pecas/nogueira-alta.webp) center/100% 100%}}
+#painel{position:relative;border-top:0;padding-top:11px;background:linear-gradient(rgba(0,0,0,.42),transparent 26px),linear-gradient(105deg,rgba(255,226,180,.12),transparent 45%),url(pecas/macassar.webp) center/100% 100%;box-shadow:none}
+#painel::before{content:"";position:absolute;left:0;right:0;top:-20px;height:40px;background:url(pecas/friso.webp) center/100% 100%;pointer-events:none}
+
+/* Alto-falante e letreiro */
+#globo{position:relative}
+#globo img{display:block;pointer-events:none}
+#emblema{position:relative;color:transparent;background:none;filter:none;transform:none}
+#emblema::before{content:"";position:absolute;left:50%;top:50%;width:7.1em;height:3.077em;transform:translate(-50%,-52%);background:url(pecas/emblema.webp) center/100% 100%;pointer-events:none}
+
+/* Fichas: papel em porta-etiqueta de latão */
+.ficha{background:none;box-shadow:none;border-radius:0}
+.ficha::after{content:"";position:absolute;inset:0;pointer-events:none;border:0 solid;border-image:url(pecas/ficha.webp) 68 64 fill/34px 32px/22px 20px stretch}
+.ficha input,.ficha select{background-color:#ecdbb6;background-image:url(pecas/papel.webp);background-size:256px;box-shadow:none;border-radius:0}
+.ficha select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235a3c16' stroke-width='2'/%3E%3C/svg%3E"),url(pecas/papel.webp);background-position:right 12px center,0 -40px;background-repeat:no-repeat,repeat;background-size:12px 8px,256px}
+.ficha span{color:#6b4a26;top:8px}
+
+/* Mostrador: moldura de latão em degraus, fundo iluminado, vidro com o reflexo da sala */
+#moldura{background:none;clip-path:none;position:relative}
+#moldura::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border:0 solid;border-image:url(pecas/moldura.webp) 164 140 136 140 fill/82px 70px 68px/28px 24px stretch}
+#vidro{background:
+   radial-gradient(46% 70% at 20% 106%,rgba(255,168,66,calc(.62*var(--luz))),rgba(214,96,18,calc(.26*var(--luz))) 45%,transparent 74%),
+   radial-gradient(46% 70% at 80% 106%,rgba(255,168,66,calc(.62*var(--luz))),rgba(214,96,18,calc(.26*var(--luz))) 45%,transparent 74%),
+   linear-gradient(#120703,#1d0c05 55%,#2c1207)}
+#vidro::after{background:linear-gradient(114deg,rgba(255,244,226,.115) 0,rgba(255,244,226,.05) 17%,rgba(255,244,226,.012) 27%,transparent 27.6%),linear-gradient(114deg,transparent 31%,rgba(255,244,226,.028) 31.5%,rgba(255,244,226,.012) 38%,transparent 38.5%),radial-gradient(120% 100% at 50% 40%,transparent 60%,rgba(0,0,0,.38));box-shadow:none;z-index:2}
+#nome{text-shadow:0 0 1px rgba(255,214,150,.9),0 0 20px rgba(255,160,60,calc(.62*var(--luz)))}
+.em b{text-shadow:0 0 1px rgba(255,214,150,calc(.55*var(--luz))),0 0 11px rgba(255,150,50,calc(.5*var(--luz)))}
+
+/* Botões pequenos do mostrador */
+#acoes button,#rodape button,#cabeca button,#site,#dica button{border:0 solid;background:none;color:#f4d9a4;text-shadow:0 -1px 1px rgba(0,0,0,.8);border-image:url(pecas/botaozinho.webp) 56 64 fill/28px 32px/15px 20px stretch}
+#acoes button:hover,#rodape button:hover:not(:disabled){background:none;color:#fff0cc;filter:brightness(1.25)}
+#acoes button:active,#rodape button:active:not(:disabled),#cabeca button:active,#site:active{background:none;filter:brightness(.8)}
+#acoes button.sim,#cabeca button.sim{background:none;color:#3a1c08;text-shadow:0 1px 0 rgba(255,240,205,.6);border-image-source:url(pecas/botaozinho-sim.webp)}
+
+/* Olho mágico */
+#aro-olho{position:relative;pointer-events:none;place-self:center}
+#aro-olho::before{content:"";position:absolute;inset:-17.4%;background:url(pecas/olho.webp) center/100% 100%}
+
+/* Ponteiro: corre por trás do vidro, onde os nomes estão impressos */
+.em b,.em small{position:relative;z-index:2}
+#agulha{background:none;box-shadow:none;width:4px}
+#agulha::before{content:"";position:absolute;inset:0 -10px;background:url(pecas/agulha.webp) center/100% 100%}
+#agulha::after{content:"";position:absolute;inset:0 -7px;background:linear-gradient(90deg,transparent,rgba(255,70,30,calc(.30*var(--luz))),transparent)}
+
+/* Teclas de marfim e de baquelite, em calha com friso de latão */
+#teclas,#transporte{background:none;box-shadow:none;border:0 solid;border-image:url(pecas/calha.webp) 68 fill/34px/20px stretch}
+.tecla{background:none;box-shadow:none;border:0 solid;border-image:url(pecas/tecla-marfim.webp) 68 76 fill/34px 38px/20px 24px stretch;overflow:visible;color:#33200f;text-shadow:0 1px 0 rgba(255,250,230,.55);transition:none}
+.tecla span{transition:transform .06s}
+.tecla.vazia{color:#8c7650}
+.tecla:hover{filter:none}
+.tecla:active,.tecla.funda{transform:none;box-shadow:none;background:none;border-image-source:url(pecas/tecla-marfim-funda.webp)}
+.tecla:active span,.tecla.funda span{transform:translateY(2px)}
+.tecla.segura::after{left:3px;bottom:3px;max-width:calc(100% - 6px)}
+#transporte button{background:none;box-shadow:none;border:0 solid;border-image:url(pecas/tecla-baq.webp) 68 80 fill/34px 40px/20px 24px stretch;color:#f3dcac;text-shadow:0 -1px 1px rgba(0,0,0,.85),0 1px 0 rgba(255,170,120,.16);transition:none}
+#transporte button:hover{filter:brightness(1.12)}
+#transporte button:active,#ligar[aria-pressed=true]{transform:none;box-shadow:none;border-image-source:url(pecas/tecla-baq-funda.webp)}
+#transporte button:active{padding-top:3px}#ligar[aria-pressed=true]{padding-top:3px}
+#ligar i,#ligar[aria-pressed=true] i{position:relative;width:16px;height:16px;background:none;box-shadow:none}
+#ligar i::before{content:"";position:absolute;inset:-7px;background:url(pecas/lampada-off.webp) center/100% 100%}
+#ligar[aria-pressed=true] i::before{background-image:url(pecas/lampada-on.webp)}
+#ligar[aria-pressed=true] i::after{content:"";position:absolute;inset:-15px;border-radius:50%;background:radial-gradient(rgba(255,170,60,.55),rgba(255,130,30,.16) 45%,transparent 68%)}
+
+/* Chaves de alavanca */
+.chave b,.chave input:checked+b{background:none;box-shadow:none;border-radius:9px}
+.chave b::after{left:50%;top:50%;width:60px;height:44px;margin:-22px 0 0 -30px;border-radius:0;box-shadow:none;transition:none;background:url(pecas/chave-off.webp) center/100% 100%}
+.chave input:checked+b::after{transform:none;background-image:url(pecas/chave-on.webp)}
+.dormir select{border:0 solid;background:none;padding:2px 8px;border-image:url(pecas/botaozinho.webp) 56 64 fill/28px 32px/15px 20px stretch}
+
+/* Botões giratórios: o corpo tem 8 posições da canelura, com a luz parada; só o risco de marfim gira */
+.dial .corpo{position:absolute;pointer-events:none;background:url(pecas/botao-radio.webp) 0 0/800% 100%}
+.dial .marcas,.dial .gira{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dial .marcas{filter:drop-shadow(0 1px 0 rgba(0,0,0,.7))}
+.botao p{text-shadow:0 1px 2px rgba(0,0,0,.8)}.botao output{text-shadow:0 1px 2px rgba(0,0,0,.8)}#chaves{text-shadow:0 1px 2px rgba(0,0,0,.8)}
+
+/* iPhone: rádio em forma de catedral, com a moldura em arco; deitado, moldura reta */
+.lista #b-sintonia .dial{width:92px!important;height:92px!important}
+.lista #moldura{overflow:visible;box-shadow:none}
+.lista #moldura::after{--a:min(150px,20vh);border-image:url(pecas/moldura-arco.webp) 376 50% 116 fill/calc(var(--a) + 38px) 50% 58px/28px 24px stretch}
+.lista #teclas{border:4px solid transparent;padding:0 3px 3px;border-image:url(pecas/calha.webp) 68 fill/34px/20px stretch}
+.lista #agulha{background:none;box-shadow:none;top:4px}
+.lista #agulha::before{inset:auto;left:-4px;right:-24px;top:-14.5px;width:auto;height:32px;border-radius:0;background:none;border:0 solid;border-image:url(pecas/agulha-deitada.webp) 0 0 0 60 fill/0 0 0 30px stretch}
+.lista #agulha::after{inset:-7px 0;background:linear-gradient(transparent,rgba(255,70,30,calc(.30*var(--luz))),transparent)}
+@media (max-height:499px){.lista #moldura::after{border-image:url(pecas/moldura-reta.webp) 120 112 116 fill/60px 56px 58px/28px 24px stretch}}
+
+/* Peças de outros estados, já carregadas para não piscar no primeiro toque */
+body::before{content:"";position:absolute;width:0;height:0;background:url(pecas/tecla-marfim-funda.webp),url(pecas/tecla-baq-funda.webp),url(pecas/botaozinho-sim.webp),url(pecas/chave-on.webp),url(pecas/chave-off.webp),url(pecas/lampada-on.webp),url(pecas/lampada-off.webp)}

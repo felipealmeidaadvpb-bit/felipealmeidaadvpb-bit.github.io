@@ -301,33 +301,21 @@ for (let i = 0; i < 8; i++) {
 }
 
 /* ---------- Botões giratórios ---------- */
-const NS = 'http://www.w3.org/2000/svg';
-let nDial = 0;
-function corpoDial(t, estrias, marcas, arco) {
-  const id = 'd' + nDial++, c = t / 2, r = c - (marcas ? 11 : 5);
-  let d = ''; const n = estrias * 2;
-  for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, b = (i + 1) / n * 2 * Math.PI, ra = i % 2 ? r : r - 2.6, rb = i % 2 ? r - 2.6 : r, m = (a + b) / 2; const P = (q, k) => `${(c + Math.sin(k) * q).toFixed(2)} ${(c - Math.cos(k) * q).toFixed(2)}`; d += (i ? '' : `M${P(ra, a)}`) + `Q${P((ra + rb) / 2 + (i % 2 ? .9 : -.9), m)} ${P(rb, b)}`; }
-  let riscos = '';
-  for (let i = 0; i < estrias; i++) riscos += `<path d="M${c} ${c - r + 2.5}V${c - r * .74}" transform="rotate(${i * 360 / estrias} ${c} ${c})"/>`;
-  let tq = '';
+const CANELURAS = 24, POSES = 8;
+/* O corpo é a peça renderizada: R = 50 em uma imagem de 150. As marcas e o risco são desenhados por cima. */
+function corpoDial(t, marcas, arco) {
+  const c = t / 2, r = c - (marcas ? 11 : 5), l = r * 3; let tq = '';
   for (let i = 0; i < marcas; i++) tq += `<path d="M${c} 1V${i % ((marcas - 1) / 2) ? 5.5 : 7.5}" transform="rotate(${-arco + i * 2 * arco / (marcas - 1)} ${c} ${c})"/>`;
-  return `<svg xmlns="${NS}" width="${t}" height="${t}" viewBox="0 0 ${t} ${t}"><defs>
-  <radialGradient id="${id}a" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#8a4a2e"/><stop offset=".38" stop-color="#4b2010"/><stop offset=".8" stop-color="#240c04"/><stop offset="1" stop-color="#120502"/></radialGradient>
-  <linearGradient id="${id}b" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fff0c0"/><stop offset=".42" stop-color="#c0954c"/><stop offset=".6" stop-color="#7a5622"/><stop offset="1" stop-color="#dcb76c"/></linearGradient>
-  <linearGradient id="${id}c" x1=".25" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".35" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>
-  <g stroke="#d9b56c" stroke-width="1.6" stroke-linecap="round">${tq}</g>
-  <ellipse cx="${c}" cy="${c + r * .12}" rx="${r * 1.02}" ry="${r}" fill="#000" opacity=".55" style="filter:blur(4px)"/>
-  <g class="gira" style="transform-origin:${c}px ${c}px"><path d="${d}Z" fill="url(#${id}a)"/><g stroke="#000" stroke-opacity=".5" stroke-width="1.5">${riscos}</g></g>
-  <circle cx="${c}" cy="${c}" r="${r * .76}" fill="url(#${id}a)"/><circle cx="${c}" cy="${c}" r="${r * .76}" fill="url(#${id}c)" stroke="#120502" stroke-width="1"/>
-  <circle cx="${c}" cy="${c}" r="${r * .45}" fill="url(#${id}b)" stroke="#2a1406" stroke-width="1.2"/>
-  <circle cx="${c}" cy="${c}" r="${r * .37}" fill="#4b2010" stroke="#8a6326" stroke-width=".7"/>
-  <g class="gira" style="transform-origin:${c}px ${c}px"><path d="M${c} ${c - r * .72}V${c - r * .49}" stroke="#f6e2b0" stroke-width="3.4" stroke-linecap="round"/></g></svg>`;
+  return `<svg class="marcas" width="${t}" height="${t}" viewBox="0 0 ${t} ${t}"><g stroke="#e0bf7c" stroke-width="1.6" stroke-linecap="round">${tq}</g></svg>
+  <i class="corpo" style="width:${l / t * 100}%;height:${l / t * 100}%;left:${(1 - l / t) * 50}%;top:${(1 - l / t) * 50}%"></i>
+  <svg class="gira" width="${t}" height="${t}" viewBox="0 0 ${t} ${t}"><path d="M${c} ${c - r * .75}V${c - r * .55}" stroke="#1a0703" stroke-width="${r * .1 + 1.4}" stroke-linecap="round"/><path d="M${c} ${c - r * .75}V${c - r * .55}" stroke="#f2deb0" stroke-width="${r * .1}" stroke-linecap="round"/></svg>`;
 }
-function dial(onde, { rotulo, tam, estrias = 22, marcas = 0, arco = 135, min = 0, max = 1, passo = .05, valor = 0, texto, mudar, livre, soltar }) {
+function dial(onde, { rotulo, tam, marcas = 0, arco = 135, min = 0, max = 1, passo = .05, valor = 0, texto, mudar, livre, soltar }) {
   const caixa = $(onde), d = el('div', 'dial'), saida = el('output');
-  d.innerHTML = corpoDial(tam, estrias, marcas, arco); d.tabIndex = 0; d.setAttribute('role', 'slider'); d.setAttribute('aria-label', rotulo);
+  d.innerHTML = corpoDial(tam, marcas, arco); d.style.width = d.style.height = tam + 'px'; d.tabIndex = 0; d.setAttribute('role', 'slider'); d.setAttribute('aria-label', rotulo);
   caixa.append(d, el('p', '', rotulo), saida);
-  const partes = d.querySelectorAll('.gira'), gira = g => partes.forEach(p => { p.style.transform = `rotate(${g}deg)`; });
+  const risco = d.querySelector('.gira'), corpo = d.querySelector('.corpo'), gomo = 360 / CANELURAS;
+  const gira = g => { risco.style.transform = `rotate(${g}deg)`; corpo.style.backgroundPositionX = Math.floor(((g % gomo + gomo) % gomo) / gomo * POSES) / (POSES - 1) * 100 + '%'; };
   let v = valor, bruto = 0;
   const por = (n, avisa) => {
     n = Math.max(min, Math.min(max, n)); const q = Math.round(n / passo) * passo; const mudou = Math.abs(q - v) > 1e-6; v = q;
@@ -356,7 +344,7 @@ function dormir(i) { clearTimeout(sono); $('dormir').value = i; dDormir.por(i); 
 PRAZOS.forEach((p, i) => { const o = el('option', '', p[1]); o.value = i; $('dormir').append(o); });
 const dDormir = dial('b-dormir', { rotulo: 'Desligar em', tam: 92, marcas: 5, max: 4, passo: 1, valor: 0, texto: v => PRAZOS[Math.round(v)][1], mudar: v => dormir(Math.round(v)) });
 $('dormir').onchange = () => dormir(+$('dormir').value);
-var dialSintonia = dial('b-sintonia', { rotulo: 'Sintonia', tam: 112, estrias: 30, texto: () => 'gire para correr a agulha', livre: girar, soltar: assentar });
+var dialSintonia = dial('b-sintonia', { rotulo: 'Sintonia', tam: 112, texto: () => 'gire para correr a agulha', livre: girar, soltar: assentar });
 
 /* ---------- Faixas e buscas ---------- */
 for (const [k, n] of FAIXAS) { const b = el('button', '', n); b.type = 'button'; b.dataset.k = k; b.onclick = () => trocarFaixa(k); $('faixas').append(b); }
@@ -387,15 +375,15 @@ function olho(t) {
   s0 += (alvo - s0) * .16;
   const g = tela, c = 104, R = 78, meia = Math.max(.03, (1 - s0) * .95);
   g.clearRect(0, 0, 208, 208);
-  let q = g.createLinearGradient(40, 10, 160, 200); q.addColorStop(0, '#fbe5a8'); q.addColorStop(.45, '#a67c38'); q.addColorStop(.7, '#5d4118'); q.addColorStop(1, '#d9b366');
-  g.fillStyle = q; g.beginPath(); g.arc(c, c, 101, 0, 7); g.fill();
-  g.fillStyle = '#0b0502'; g.beginPath(); g.arc(c, c, 90, 0, 7); g.fill();
+  g.fillStyle = '#070a07'; g.beginPath(); g.arc(c, c, 88, 0, 7); g.fill();
   const luz = (a, b, cor, al) => { g.globalAlpha = al * brilho; g.fillStyle = cor; g.beginPath(); g.moveTo(c, c); g.arc(c, c, R, a, b); g.closePath(); g.fill(); };
   const b0 = Math.PI / 2;
-  q = g.createRadialGradient(c, c, 20, c, c, R); q.addColorStop(0, '#1c8f52'); q.addColorStop(.45, '#4fe08f'); q.addColorStop(.85, '#8dffbd'); q.addColorStop(1, '#2fae6c');
-  luz(b0 + meia, b0 - meia + 2 * Math.PI, q, 1); luz(b0 - meia, b0 + meia, '#0f4a2b', .75);
-  g.globalAlpha = 1; q = g.createRadialGradient(c - 8, c - 10, 2, c, c, 30); q.addColorStop(0, '#4a3a30'); q.addColorStop(1, '#0d0705'); g.fillStyle = q; g.beginPath(); g.arc(c, c, 28, 0, 7); g.fill();
-  g.fillStyle = 'rgba(255,255,255,.13)'; g.beginPath(); g.ellipse(c - 26, c - 40, 34, 17, -.6, 0, 7); g.fill();
+  let q = g.createRadialGradient(c, c, 22, c, c, R); q.addColorStop(0, '#0f5c33'); q.addColorStop(.35, '#2fbf74'); q.addColorStop(.72, '#7dffb4'); q.addColorStop(.93, '#a8ffcf'); q.addColorStop(1, '#2d9a60');
+  luz(b0 + meia, b0 - meia + 2 * Math.PI, q, 1); luz(b0 - meia, b0 + meia, '#0b3a21', .85);
+  // penumbra na beira da sombra e o cone do alvo, mais claro do lado da luz
+  for (const lado of [-1, 1]) for (let i = 1; i < 5; i++) luz(b0 + lado * meia, b0 + lado * (meia + i * .022), '#0b3a21', .16);
+  if (g.createConicGradient) { q = g.createConicGradient(-2.4, c, c); q.addColorStop(0, 'rgba(255,255,255,.20)'); q.addColorStop(.25, 'rgba(255,255,255,0)'); q.addColorStop(.5, 'rgba(0,20,10,.30)'); q.addColorStop(.75, 'rgba(255,255,255,0)'); q.addColorStop(1, 'rgba(255,255,255,.20)'); luz(0, 7, q, 1); }
+  g.globalAlpha = 1;
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) requestAnimationFrame(olho); });
 requestAnimationFrame(olho);
@@ -403,26 +391,7 @@ requestAnimationFrame(olho);
 /* ---------- Globo do alto-falante (iPad) ---------- */
 function desenharGlobo() {
   const g = $('globo'); g.replaceChildren(); const t = Math.floor(Math.min(g.clientWidth, g.clientHeight)); if (t < 90) return;
-  const c = t / 2, R = c - 4, r = R - Math.max(12, t * .062), e = Math.max(5, t * .03);
-  const f = []; for (const k of [.38, .74]) f.push(`<ellipse cx="${c}" cy="${c}" rx="${r * k}" ry="${r}"/>`);
-  f.push(`<path d="M${c} ${c - r}V${c + r}"/>`);
-  for (const k of [-.62, 0, .62]) { const m = r * Math.sqrt(1 - k * k), y = c + r * k; f.push(`<path d="M${c - m} ${y}Q${c} ${y + r * .1} ${c + m} ${y}"/>`); }
-  const trama = f.join('');
-  g.innerHTML = `<svg width="${t}" height="${t}" viewBox="0 0 ${t} ${t}"><defs>
-  <pattern id="pano" width="96" height="96" patternUnits="userSpaceOnUse"><image href="assets/tecido.png" width="96" height="96"/></pattern>
-  <pattern id="nog" width="${t * 2.2}" height="${t * 1.4}" patternUnits="userSpaceOnUse" x="${-t * .6}" y="${-t * .2}"><image href="assets/nogueira.jpg" width="${t * 2.2}" height="${t * 1.4}" preserveAspectRatio="none"/></pattern>
-  <radialGradient id="fundo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".3" stop-color="#000" stop-opacity=".16"/><stop offset=".78" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></radialGradient>
-  <linearGradient id="aro" x1=".2" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#ffe9b4"/><stop offset=".4" stop-color="#b98f48"/><stop offset=".62" stop-color="#5d4118"/><stop offset="1" stop-color="#e2bd74"/></linearGradient>
-  <linearGradient id="som" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".45"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
-  <clipPath id="boca"><circle cx="${c}" cy="${c}" r="${r + 1}"/></clipPath><filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${e * .5}"/></filter></defs>
-  <circle cx="${c}" cy="${c + 5}" r="${R}" fill="#000" opacity=".6" filter="url(#b)"/>
-  <circle cx="${c}" cy="${c}" r="${R}" fill="url(#aro)"/><circle cx="${c}" cy="${c}" r="${R - 3}" fill="url(#nog)"/><circle cx="${c}" cy="${c}" r="${R - 3}" fill="url(#som)"/>
-  <circle cx="${c}" cy="${c}" r="${r}" fill="url(#pano)"/><circle cx="${c}" cy="${c}" r="${r}" fill="url(#fundo)"/>
-  <g clip-path="url(#boca)" fill="none"><g transform="rotate(23.4 ${c} ${c})">
-   <g stroke="#000" stroke-opacity=".65" stroke-width="${e}" transform="translate(${e * .3} ${e * .8})" filter="url(#b)">${trama}</g>
-   <g stroke="#1b0a03" stroke-width="${e + 2}">${trama}</g><g stroke="#7a4522" stroke-width="${e}">${trama}</g>
-   <g stroke="#c08850" stroke-opacity=".75" stroke-width="${e * .22}" transform="translate(${-e * .22} ${-e * .22})">${trama}</g></g></g>
-  <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="url(#aro)" stroke-width="2.6"/></svg>`;
+  const i = new Image(), l = (t / 2 - 5) * 2.2; i.src = 'pecas/globo.webp'; i.alt = ''; i.width = i.height = Math.round(l); i.style.margin = `${(t - l) / 2}px`; g.append(i);      // R = 200 em uma imagem de 440
 }
 
 /* ---------- Como pôr o ícone na tela de início ---------- */

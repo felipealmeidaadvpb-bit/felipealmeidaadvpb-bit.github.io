@@ -13,7 +13,7 @@ button,input,label{font:inherit;color:inherit;touch-action:manipulation}button,l
 
 /* Caixa de jacarandá laminado, frente de plástico grafite */
 #tv{height:calc(100dvh - var(--barra));padding:calc(16px + env(safe-area-inset-top)) calc(22px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)*.6) calc(22px + env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr) 296px;
-  background:linear-gradient(rgba(255,205,160,.16),transparent 9%,transparent 90%,rgba(0,0,0,.45)),url(jacaranda.jpg) center/100% 100%;box-shadow:inset 0 2px 0 rgba(255,220,180,.35)}
+  background:#2a120a}
 #frente{min-width:0;min-height:0;display:flex;flex-direction:column;padding:14px 16px 0;border-radius:10px 0 0 10px;background:linear-gradient(100deg,#2c2d30,#1b1c1e 30%,#141517);box-shadow:0 0 0 2px #0b0b0c,0 0 0 3px rgba(255,220,190,.22),0 6px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18)}
 #vao{flex:1;min-height:0;display:grid;place-items:center}
 #tela{position:relative;background:#050607;overflow:hidden;isolation:isolate;border-radius:24px;box-shadow:0 0 0 1px #000,0 0 0 2px rgba(255,255,255,.10),0 -2px 6px rgba(0,0,0,.6)}
@@ -31,7 +31,6 @@ button,input,label{font:inherit;color:inherit;touch-action:manipulation}button,l
 #vidro{position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 120% at 50% 46%,transparent 62%,rgba(0,0,0,.42) 100%),linear-gradient(118deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 23%,transparent 23.4%)}
 .desligada #vidro{background:radial-gradient(120% 110% at 42% 34%,#3d4643 0,#232a29 46%,#0d1111 100%),#1a1f1e}
 .desligada #vidro::after{content:"";position:absolute;left:11%;top:9%;width:30%;height:34%;border-radius:50% 46% 60% 40%/40% 50% 50% 60%;background:linear-gradient(140deg,rgba(255,255,255,.22),rgba(255,255,255,.02) 70%);filter:blur(5px)}
-#bisel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #facho{position:absolute;inset:0;pointer-events:none;opacity:0;display:grid;place-items:center;background:#000}
 #facho::after{content:"";width:100%;height:3px;background:#fff;box-shadow:0 0 26px 8px #cfe6ff}
 .ligando #facho{animation:ligar .62s ease-out}
@@ -93,7 +92,7 @@ button,input,label{font:inherit;color:inherit;touch-action:manipulation}button,l
 #led2{display:none}
 
 /* Painel de alumínio escovado */
-#painel{display:flex;flex-direction:column;gap:12px;padding:14px 16px 14px;border-radius:0 10px 10px 0;color:#1d1d1d;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0) 22%,rgba(0,0,0,.16)),url(escovado.jpg);box-shadow:0 0 0 2px #0b0b0c,0 0 0 3px rgba(255,220,190,.22),0 6px 18px rgba(0,0,0,.6),inset 1px 0 0 rgba(255,255,255,.5);min-height:0;overflow:hidden}
+#painel{display:flex;flex-direction:column;gap:12px;padding:14px 16px 14px;border-radius:0 10px 10px 0;color:#1d1d1d;background:#aaa8a2;min-height:0;overflow:hidden}
 #visor{background:#120504;border-radius:4px;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:inset 0 3px 9px #000,0 1px 0 rgba(255,255,255,.7);flex:none}
 #led{font-size:40px;line-height:1}
 #luz-hd{font:400 13px Michroma,sans-serif;color:#4a1a14}#luz-hd.sim{color:#ffb52e;text-shadow:0 0 10px rgba(255,170,40,.8)}
@@ -121,7 +120,7 @@ button,input,label{font:inherit;color:inherit;touch-action:manipulation}button,l
 #toque [aria-pressed=true]{background:linear-gradient(#ffd67a,#f2b03a)}
 #toque button{padding:0 18px;height:44px;font-size:15px}
 .so-imagem #toque{display:flex!important}.so-imagem.mexeu #toque{opacity:1;pointer-events:auto}
-.so-imagem #bisel,.so-imagem #vidro{display:none}
+.so-imagem #vidro{display:none}
 .so-imagem #tela{position:fixed;inset:0;width:100vw!important;height:100dvh!important;z-index:20;background:#000}
 .so-imagem #tela #guia{padding:calc(12px + env(safe-area-inset-top)) max(4vw,env(safe-area-inset-right)) 12px max(4vw,env(safe-area-inset-left))}
 #tela:fullscreen{width:100vw!important;height:100vh!important}
