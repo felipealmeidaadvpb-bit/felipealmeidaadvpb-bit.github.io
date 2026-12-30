@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cinescópio</title>
+<meta name="description" content="Canais abertos de televisão do mundo inteiro em um aparelho de tubo dos anos 1980.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a120a">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Cinescópio">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="icon" type="image/png" href="icones/icone-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header id="barra"><span>Cinescópio</span></header>
+<main id="tv">
+  <section id="frente">
+    <div id="vao">
+      <div id="tela">
+        <video id="video" playsinline x-webkit-airplay="allow" disablepictureinpicture></video>
+        <div id="barras" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>Somente som</b></div>
+        <canvas id="chuvisco" width="200" height="150" hidden></canvas>
+        <div id="osd" aria-live="polite" hidden><b id="osd-num"></b><span id="osd-nome"></span><span id="osd-info"></span></div>
+        <div id="osd-vol" hidden></div>
+        <div id="legenda" hidden></div>
+        <section id="guia" hidden aria-label="Guia de canais">
+          <div id="g-topo"><span id="g-pag">P100</span><b>Cinescópio</b><time id="g-hora"></time></div>
+          <div id="g-titulo"><h2 id="g-nome"></h2><label id="g-hd"><input type="checkbox" id="so-hd"><span></span></label></div>
+          <label id="g-busca"><span>Procurar:</span><input id="busca" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Procurar canal ou país"></label>
+          <div id="g-lista" tabindex="-1"></div>
+          <nav id="g-cores" aria-label="Seções do guia"><button type="button" data-v="canais">Canais</button><button type="button" data-v="paises">Países</button><button type="button" data-v="assuntos">Assuntos</button><button type="button" data-v="guardados">Guardados</button></nav>
+        </section>
+        <div id="linhas" aria-hidden="true"></div>
+        <div id="facho" aria-hidden="true"></div>
+        <div id="vidro" aria-hidden="true"></div>
+        <svg id="bisel" aria-hidden="true" preserveAspectRatio="none"></svg>
+        <div id="toque" hidden><button type="button" data-a="menos">Canal anterior</button><button type="button" data-a="mais">Próximo canal</button></div>
+      </div>
+    </div>
+    <div id="friso"><span id="marca">Cinescópio</span><i class="cores" aria-hidden="true"></i><span id="selo">TV em cores</span><output class="led" id="led2" aria-hidden="true"></output></div>
+  </section>
+  <aside id="painel">
+    <div id="visor"><output class="led" id="led" aria-label="Canal"></output><span id="luz-hd">HD</span></div>
+    <div id="giros"><div class="giro" id="k-canal"></div><div class="giro" id="k-volume"></div></div>
+    <div id="programas" role="group" aria-label="Canais guardados"></div>
+    <div id="botoes">
+      <button type="button" id="ligar" aria-pressed="false">Ligar</button>
+      <button type="button" id="menos">Canal −</button>
+      <button type="button" id="mais">Canal +</button>
+      <button type="button" id="b-guia" aria-pressed="false">Guia</button>
+      <button type="button" id="guardar" aria-pressed="false">Guardar</button>
+      <button type="button" id="zoom" aria-pressed="false">Zoom</button>
+      <button type="button" id="b-linhas" aria-pressed="false">Linhas</button>
+      <button type="button" id="defin" aria-pressed="false">Máxima</button>
+      <button type="button" id="cheia">Tela cheia</button>
+    </div>
+    <div id="fenda" aria-hidden="true"></div>
+  </aside>
+</main>
+<script src="canais.js"></script>
+<script src="hls.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
