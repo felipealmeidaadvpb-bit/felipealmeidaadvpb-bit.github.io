@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meridiano</title>
+<meta name="description" content="Rádio do mundo inteiro em um aparelho dos anos 1930.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c0e07">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Meridiano">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="icon" type="image/png" href="assets/icone-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="gabinete">
+  <section id="esquerda">
+    <div id="globo" aria-hidden="true"></div>
+    <div id="emblema" aria-hidden="true">Meridiano</div>
+    <form id="fichas" role="search" action="">
+      <label class="ficha f1"><span>Procurar emissora</span><input id="busca" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Nome ou estado"></label>
+      <label class="ficha"><span>País</span><select id="pais"><option value="">Todos</option></select></label>
+      <label class="ficha"><span>Gênero</span><select id="genero"><option value="">Todos</option></select></label>
+    </form>
+  </section>
+  <section id="direita">
+    <div id="moldura"><div id="vidro">
+      <div id="cabeca">
+        <div id="noar" aria-live="polite"><h1 id="nome"></h1><p id="lugar"></p><p id="musica"></p></div>
+        <button id="procurar" type="button" aria-expanded="false" aria-controls="fichas">Procurar</button>
+        <canvas id="olho" width="208" height="208" role="img" aria-label="Olho mágico: fecha-se quando a emissora está sintonizada"></canvas>
+        <button id="guardar" type="button">Guardar</button>
+        <a id="site" target="_blank" rel="noopener" hidden>Abrir o site</a>
+      </div>
+      <nav id="faixas" aria-label="Faixas"></nav>
+      <div id="escala">
+        <div id="emissoras" role="list" aria-label="Emissoras no mostrador"></div>
+        <div id="aviso" hidden></div>
+      </div>
+      <div id="rodape">
+        <span id="conta"></span>
+        <span id="paginas"><button id="voltar" type="button">Escala anterior</button><button id="avancar" type="button">Próxima escala</button></span>
+      </div>
+      <div id="dica" hidden><p></p><button type="button">Entendi</button></div>
+    </div></div>
+    <div id="teclas" role="group" aria-label="Memórias"></div>
+  </section>
+  <footer id="painel">
+    <div class="botao" id="b-dormir"></div>
+    <div class="botao" id="b-faixa"></div>
+    <div id="placa">
+      <div id="transporte">
+        <button id="anterior" type="button">Anterior</button>
+        <button id="ligar" type="button" aria-pressed="false"><i></i><span>Ligar</span></button>
+        <button id="proxima" type="button">Próxima</button>
+      </div>
+      <div id="chaves">
+        <label class="chave"><input type="checkbox" id="chiado"><b></b><span>Chiado ao girar</span></label>
+        <label class="chave dormir"><span>Desligar em</span><select id="dormir"></select></label>
+      </div>
+    </div>
+    <div class="botao" id="b-sintonia"></div>
+  </footer>
+</main>
+<script src="paises.js"></script>
+<script src="som.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
