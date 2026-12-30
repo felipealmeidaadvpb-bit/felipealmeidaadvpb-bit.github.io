@@ -25,9 +25,10 @@
         <video id="video" playsinline x-webkit-airplay="allow" disablepictureinpicture></video>
         <div id="barras" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>Somente som</b></div>
         <canvas id="chuvisco" width="200" height="150" hidden></canvas>
-        <div id="osd" aria-live="polite" hidden><b id="osd-num"></b><span id="osd-nome"></span><span id="osd-info"></span></div>
+        <div id="osd" aria-live="polite" hidden><b id="osd-num"></b><span id="osd-nome"></span><span id="osd-info"></span><span id="osd-fala"></span></div>
         <div id="osd-vol" hidden></div>
         <div id="legenda" hidden></div>
+        <div id="lg" lang="pt-BR" hidden></div>
         <section id="guia" hidden aria-label="Guia de canais">
           <div id="g-topo"><span id="g-pag">P100</span><b>Cinescópio</b><time id="g-hora"></time></div>
           <div id="g-titulo"><h2 id="g-nome"></h2><label id="g-hd"><input type="checkbox" id="so-hd"><span></span></label></div>
@@ -39,10 +40,10 @@
         <div id="facho" aria-hidden="true"></div>
         <div id="vidro" aria-hidden="true"></div>
         <svg id="bisel" aria-hidden="true" preserveAspectRatio="none"></svg>
-        <div id="toque" hidden><button type="button" data-a="menos">Canal anterior</button><button type="button" data-a="mais">Próximo canal</button></div>
+        <div id="toque" hidden><button type="button" data-a="menos">Canal anterior</button><button type="button" id="leg3" data-a="leg" aria-pressed="true">Legendas</button><button type="button" data-a="mais">Próximo canal</button></div>
       </div>
     </div>
-    <div id="friso"><span id="marca">Cinescópio</span><i class="cores" aria-hidden="true"></i><span id="selo">TV em cores</span><output class="led" id="led2" aria-hidden="true"></output></div>
+    <div id="friso"><span id="marca">Cinescópio</span><i class="cores" aria-hidden="true"></i><span id="selo">TV em cores</span><button type="button" id="leg2" aria-pressed="true">Legendas</button><output class="led" id="led2" aria-hidden="true"></output></div>
   </section>
   <aside id="painel">
     <div id="visor"><output class="led" id="led" aria-label="Canal"></output><span id="luz-hd">HD</span></div>
@@ -57,6 +58,7 @@
       <button type="button" id="zoom" aria-pressed="false">Zoom</button>
       <button type="button" id="b-linhas" aria-pressed="false">Linhas</button>
       <button type="button" id="defin" aria-pressed="false">Máxima</button>
+      <button type="button" id="b-leg" aria-pressed="true">Legendas</button>
       <button type="button" id="cheia">Tela cheia</button>
     </div>
     <div id="fenda" aria-hidden="true"></div>
@@ -64,6 +66,8 @@
 </main>
 <script src="canais.js"></script>
 <script src="hls.min.js"></script>
+<script src="fala/idiomas.js"></script>
+<script src="legendas.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

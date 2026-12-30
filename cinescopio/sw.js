@@ -1,6 +1,6 @@
 // Guarda o aparelho (não a imagem) para que abra depressa; a versão nova entra na abertura seguinte
-const COFRE = 'cinescopio-1';
-const PECAS = ['./', 'estilo.css', 'app.js', 'canais.js', 'hls.min.js', 'manifest.webmanifest', 'jacaranda.jpg', 'escovado.jpg', 'icones/icone-192.png', 'fontes/bedstead.woff2', 'fontes/michroma.woff2', 'fontes/dseg7.woff2'];
+const COFRE = 'cinescopio-2';
+const PECAS = ['./', 'estilo.css', 'app.js', 'legendas.js', 'fala/idiomas.js', 'fala/ouvido.js', 'fala/tradutor.js', 'fala/bergamot-translator-worker.js', 'canais.js', 'hls.min.js', 'manifest.webmanifest', 'jacaranda.jpg', 'escovado.jpg', 'icones/icone-192.png', 'fontes/bedstead.woff2', 'fontes/michroma.woff2', 'fontes/dseg7.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(COFRE).then(c => c.addAll(PECAS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(n => n.startsWith('cinescopio-') && n !== COFRE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

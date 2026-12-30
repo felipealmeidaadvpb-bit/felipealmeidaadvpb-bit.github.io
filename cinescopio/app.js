@@ -14,7 +14,7 @@ if (naJanela) raiz.classList.add('janela');
 /* ---------- Canais ---------- */
 const LISTA = CANAIS.map((c, i) => ({ n: i + 1, id: c[0], nome: c[1], cc: c[2], as: c[3], h: c[4], u: c[5], busca: plano(c[1] + ' ' + nomePais(c[2])) }));
 const POR_ID = new Map(LISTA.map(c => [c.id, c]));
-let S = { canal: 'TVBrasil.br', guardados: [], volume: .8, hd: true, zoom: false, linhas: false, maxima: false };
+let S = { canal: 'TVBrasil.br', guardados: [], volume: .8, hd: true, zoom: false, linhas: false, maxima: false, legendas: true };
 try { S = { ...S, ...JSON.parse(localStorage.getItem('cinescopio') || '{}') }; } catch { /* primeira vez */ }
 S.guardados = S.guardados.filter(id => POR_ID.has(id));
 const gravar = espera(() => { try { localStorage.setItem('cinescopio', JSON.stringify(S)); } catch { /* sem espaço */ } }, 200);
@@ -24,29 +24,33 @@ const video = $('video');
 
 /* ---------- Transmissão ---------- */
 let hls = null, vez = 0, quedas = 0, vigia = 0;
-const hlsProprio = window.Hls && Hls.isSupported() && !daApple;
+const hlsPode = window.Hls && Hls.isSupported(), hlsProprio = hlsPode && !daApple;
+/* No iPhone e no iPad o tocador do aparelho não entrega o som; para legendar, o sinal passa pelo tocador da página */
+const peloHls = c => hlsPode && (!daApple || (S.legendas && Legendas.pista(c).split(' ')[0] !== 'pt'));
 function largar() {
   clearTimeout(vigia); if (hls) { hls.destroy(); hls = null; }
   video.pause(); if (video.getAttribute('src')) { video.removeAttribute('src'); video.load(); }
 }
-function tentar(url, minha) {
+function tentar(url, minha, comHls = hlsProprio) {
   return new Promise((ok, falha) => {
     const sair = (f, v) => { clearTimeout(p); video.removeEventListener('playing', bom); video.removeEventListener('error', mau); f(v); };
     const bom = () => sair(ok), mau = () => sair(falha, new Error('sem sinal')), p = setTimeout(mau, 16000);
     video.addEventListener('playing', bom); video.addEventListener('error', mau);
     const tocar = () => video.play().catch(e => { if (e.name === 'NotAllowedError') sair(falha, e); });
-    if (hlsProprio) {
+    Legendas.canal(comHls ? canal : null);
+    if (comHls) {
       let refeito = false;
       // Começa supondo boa conexão e nunca limita a definição ao tamanho da janela
-      hls = new Hls({ capLevelToPlayerSize: false, abrEwmaDefaultEstimate: 8e6, abrEwmaDefaultEstimateMax: 2e7, maxBufferLength: 24, backBufferLength: 12, manifestLoadingMaxRetry: 1, levelLoadingMaxRetry: 2 });
+      hls = new Hls({ capLevelToPlayerSize: false, abrEwmaDefaultEstimate: 8e6, abrEwmaDefaultEstimateMax: 2e7, maxBufferLength: 24, backBufferLength: 12, liveSyncDurationCount: S.legendas ? 4 : 3, manifestLoadingMaxRetry: 1, levelLoadingMaxRetry: 2 });
       hls.on(Hls.Events.ERROR, (_e, x) => {
         if (!x.fatal || minha !== vez) return;
         if (x.type === Hls.ErrorTypes.MEDIA_ERROR && !refeito) { refeito = true; hls.recoverMediaError(); return; }
         mau(); if (situacao === 'no ar') caiu();
       });
       hls.on(Hls.Events.MANIFEST_PARSED, () => { definir(); tocar(); });
-      hls.loadSource(url); hls.attachMedia(video);
-    } else { video.src = url; tocar(); }
+      hls.on(Hls.Events.BUFFER_APPENDING, (_e, d) => { if (minha === vez) Legendas.som(d); });
+      hls.loadSource(url); hls.attachMedia(video); if (daApple) tocar(); // dentro do toque, senão o iPhone recusa o som
+    } else { if (daApple) video.disableRemotePlayback = false; video.src = url; tocar(); }
   });
 }
 /* Se nenhum endereço guardado responder, procura outro na lista pública, que é renovada todos os dias */
@@ -56,10 +60,10 @@ async function outros(c) {
   return ((await recentes).get(c.id) || []).filter(u => !c.u.includes(u)).slice(0, 3);
 }
 async function sintonizar(c, dir = 0, saltos = 0, volta = false) {
-  const minha = ++vez; largar();
-  canal = c; S.canal = c.id; gravar(); situacao = 'buscando'; if (!volta) quedas = 0;
+  const minha = ++vez; largar(); canal = c; fala = null;
+   S.canal = c.id; gravar(); situacao = 'buscando'; if (!volta) quedas = 0;
   chuvisco(true); $('barras').hidden = true; legenda(''); pintar(); if (!volta) osd(); chiar(volta ? 0 : .5);
-  const passa = async lista => { for (const u of lista) { try { await tentar(u, minha); if (minha !== vez) return 'trocada'; return 'ok'; } catch (x) { if (minha !== vez) return 'trocada'; largar(); if (x.name === 'NotAllowedError') return 'negado'; } } };
+  const passa = async lista => { for (const [u, h] of lista.flatMap(u => peloHls(c) && daApple ? [[u, true], [u, false]] : [[u, hlsProprio]])) { try { await tentar(u, minha, h); if (minha !== vez) return 'trocada'; return 'ok'; } catch (x) { if (minha !== vez) return 'trocada'; largar(); if (x.name === 'NotAllowedError') return 'negado'; } } };
   let r = await passa(c.u); if (r === 'trocada') return;
   if (!r && !dir) { const l = await outros(c); if (minha !== vez) return; r = await passa(l); if (r === 'trocada') return; }
   chiar(0);
@@ -97,7 +101,7 @@ function animar(c, ms) { raiz.classList.remove('ligando', 'apagando'); void $('t
 function forca() {
   if (situacao === 'negado') { return sintonizar(canal); }
   if (ligada) {
-    ligada = false; vez++; animar('apagando', 540); situacao = 'desligada'; chiar(0); setTimeout(() => { if (!ligada) { largar(); chuvisco(false); } }, 200);
+    ligada = false; vez++; animar('apagando', 540); situacao = 'desligada'; Legendas.canal(null); chiar(0); setTimeout(() => { if (!ligada) { largar(); chuvisco(false); } }, 200);
     raiz.classList.add('desligada'); abrirGuia(false); $('osd').hidden = $('barras').hidden = true; legenda(''); pintar();
   } else { ligada = true; raiz.classList.remove('desligada'); animar('ligando', 610); sintonizar(canal); }
 }
@@ -106,7 +110,18 @@ function escolher(c) { if (!ligada) { ligada = true; raiz.classList.remove('desl
 /* ---------- Letreiros ---------- */
 let someOsd = 0;
 function osdInfo() { const a = video.videoHeight; $('osd-info').textContent = situacao === 'no ar' && a ? `${nomePais(canal.cc)}, ${a} linhas${a >= 720 ? ' HD' : ''}` : nomePais(canal.cc); }
-function osd() { $('osd-num').textContent = canal.n; $('osd-nome').textContent = canal.nome; osdInfo(); $('osd').hidden = !ligada; clearTimeout(someOsd); someOsd = setTimeout(() => { if (situacao === 'no ar') $('osd').hidden = true; }, 5000); }
+/* O que se sabe do idioma falado e do andamento da legenda */
+let fala = null, faltando = null;
+function falaInfo() {
+  const e = fala; let t = ''; if (ligada && S.legendas && situacao !== 'sem sinal') {
+    if (e?.l) { const n = Legendas.nome(e.l); t = e.l === 'pt' ? 'Áudio em português' : !e.tem ? `Áudio em ${n}, sem legenda` : e.erro ? `Áudio em ${n}, legenda falhou` : faltando != null ? `Áudio em ${n}, preparando ${faltando}%` : `Áudio em ${n}, legendado`; }
+    else if (e?.erro) t = 'Legendas indisponíveis';
+    else if (situacao === 'no ar' && !hls && daApple && Legendas.pista(canal) && Legendas.pista(canal).split(' ')[0] !== 'pt') t = 'Canal sem legenda';
+  }
+  $('osd-fala').textContent = t;
+}
+function falaMudou(e, p, novo) { fala = e; faltando = p; falaInfo(); if (novo && ligada) osd(); else if (ligada && p != null && situacao === 'no ar') { $('osd').hidden = false; clearTimeout(someOsd); someOsd = setTimeout(() => { $('osd').hidden = true; }, 5000); } }
+function osd() { $('osd-num').textContent = canal.n; $('osd-nome').textContent = canal.nome; osdInfo(); falaInfo(); $('osd').hidden = !ligada; clearTimeout(someOsd); someOsd = setTimeout(() => { if (situacao === 'no ar') $('osd').hidden = true; }, 5000); }
 function legenda(t) { const l = $('legenda'); l.hidden = !t; l.replaceChildren(t ? el('span', '', t) : ''); }
 function pintar() {
   const t = ligada ? String(canal.n) : ''; $('led').textContent = $('led2').textContent = t || '--';
@@ -207,9 +222,11 @@ $('guardar').onclick = () => { const i = S.guardados.indexOf(canal.id); if (i >=
 $('ligar').onclick = forca;
 for (const [i, t] of [['menos', 'Canal anterior'], ['mais', 'Próximo canal']]) $(i).setAttribute('aria-label', t);
 $('mais').onclick = () => ligada ? passar(1) : forca(); $('menos').onclick = () => ligada ? passar(-1) : forca();
-function chaves() { raiz.classList.toggle('zoom', S.zoom); raiz.classList.toggle('linhas', S.linhas); $('zoom').setAttribute('aria-pressed', S.zoom); $('b-linhas').setAttribute('aria-pressed', S.linhas); $('defin').setAttribute('aria-pressed', S.maxima); }
+function chaves() { raiz.classList.toggle('zoom', S.zoom); raiz.classList.toggle('linhas', S.linhas); $('zoom').setAttribute('aria-pressed', S.zoom); $('b-linhas').setAttribute('aria-pressed', S.linhas); $('defin').setAttribute('aria-pressed', S.maxima); $('b-leg').setAttribute('aria-pressed', S.legendas); $('leg2').setAttribute('aria-pressed', S.legendas); $('leg3').setAttribute('aria-pressed', S.legendas); }
 $('zoom').onclick = () => { S.zoom = !S.zoom; chaves(); gravar(); }; $('b-linhas').onclick = () => { S.linhas = !S.linhas; chaves(); gravar(); };
 $('defin').onclick = () => { S.maxima = !S.maxima; chaves(); gravar(); definir(); }; $('defin').hidden = !hlsProprio;
+function legendar() { S.legendas = !S.legendas; chaves(); gravar(); Legendas.ligar(S.legendas); if (ligada && situacao === 'no ar') { if (S.legendas || daApple) sintonizar(canal, 0, 0, true).then(osd); else { fala = null; osd(); } } }
+$('b-leg').onclick = $('leg2').onclick = legendar; $('b-leg').title = 'Legendas automáticas em português quando o canal fala outro idioma';
 $('zoom').title = 'Amplia a imagem até preencher o tubo'; $('b-linhas').title = 'Mostra as linhas de varredura do tubo'; $('defin').title = 'Fixa a definição mais alta do canal, sem ajuste automático'; $('guardar').title = 'Guarda o canal em uma tecla';
 function telaCheia() {
   if (document.fullscreenElement) return document.exitFullscreen();
@@ -219,7 +236,7 @@ $('cheia').onclick = telaCheia; $('tela').ondblclick = e => { if (!e.target.clos
 let parado = 0; const mexer = () => { raiz.classList.add('mexeu'); clearTimeout(parado); parado = setTimeout(() => raiz.classList.remove('mexeu'), 3500); if (raiz.classList.contains('so-imagem')) osd(); };
 $('tela').addEventListener('click', e => { if (e.target.closest('#guia,#toque')) return; if (!ligada) return forca(); if (situacao === 'negado') return sintonizar(canal); mexer(); osd(); });
 $('tela').addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && raiz.classList.contains('so-imagem')) mexer(); });
-$('toque').onclick = e => { const a = e.target.dataset.a; if (a) { mexer(); passar(a === 'mais' ? 1 : -1); } };
+$('toque').onclick = e => { const a = e.target.dataset.a; if (a) { mexer(); if (a === 'leg') legendar(); else passar(a === 'mais' ? 1 : -1); } };
 
 /* ---------- Botões giratórios ---------- */
 function corpo(t, marcas) {
@@ -248,7 +265,7 @@ function giro(onde, rotulo, tam, marcas, passo) {
 let alvo = null, paraCanal = 0, voltas = 0;
 const giraCanal = giro('k-canal', 'Canal', 108, 0, d => {
   const l = roda(); if (!l.length) return; let i = l.indexOf(alvo || canal); if (i < 0) i = 0; alvo = l[(i + d + l.length) % l.length]; giraCanal(voltas += d * 28); $('led').textContent = alvo.n;
-  if (ligada) { $('osd-num').textContent = alvo.n; $('osd-nome').textContent = alvo.nome; $('osd-info').textContent = nomePais(alvo.cc); $('osd').hidden = false; }
+  if (ligada) { $('osd-num').textContent = alvo.n; $('osd-nome').textContent = alvo.nome; $('osd-info').textContent = nomePais(alvo.cc); $('osd-fala').textContent = ''; $('osd').hidden = false; }
   clearTimeout(paraCanal); paraCanal = setTimeout(() => { const c = alvo; alvo = null; escolher(c); }, 420);
 });
 let someVol = 0;
@@ -264,10 +281,10 @@ let digitos = '', tDig = 0;
 document.addEventListener('keydown', e => {
   if (e.ctrlKey && e.key.toLowerCase() === 'f') { e.preventDefault(); abrirGuia(true); return $('busca').focus(); }
   if (e.target.matches('input') || e.ctrlKey || e.altKey || e.metaKey) return; const k = e.key;
-  if (/^\d$/.test(k)) { digitos = (digitos + k).slice(-4); $('led').textContent = digitos; if (ligada) { $('osd-num').textContent = digitos + '_'; $('osd-nome').textContent = $('osd-info').textContent = ''; $('osd').hidden = false; } clearTimeout(tDig); tDig = setTimeout(() => { const c = LISTA[+digitos - 1]; digitos = ''; if (c) escolher(c); else { pintar(); if (ligada) osd(); } }, 1300); }
+  if (/^\d$/.test(k)) { digitos = (digitos + k).slice(-4); $('led').textContent = digitos; if (ligada) { $('osd-num').textContent = digitos + '_'; $('osd-nome').textContent = $('osd-info').textContent = $('osd-fala').textContent = ''; $('osd').hidden = false; } clearTimeout(tDig); tDig = setTimeout(() => { const c = LISTA[+digitos - 1]; digitos = ''; if (c) escolher(c); else { pintar(); if (ligada) osd(); } }, 1300); }
   else if (k === 'PageUp' || k === 'ArrowUp' && $('guia').hidden) { e.preventDefault(); $('mais').click(); } else if (k === 'PageDown' || k === 'ArrowDown' && $('guia').hidden) { e.preventDefault(); $('menos').click(); }
   else if (k === 'ArrowRight' || k === '+') volume(S.volume + .05); else if (k === 'ArrowLeft' || k === '-') volume(S.volume - .05);
-  else if (k === 'g' || k === 'G') abrirGuia($('guia').hidden); else if (k === 'f' || k === 'F' || k === 'F11') { e.preventDefault(); telaCheia(); } else if (k === 'Escape' && !$('guia').hidden) abrirGuia(false);
+  else if (k === 'l' || k === 'L') legendar(); else if (k === 'g' || k === 'G') abrirGuia($('guia').hidden); else if (k === 'f' || k === 'F' || k === 'F11') { e.preventDefault(); telaCheia(); } else if (k === 'Escape' && !$('guia').hidden) abrirGuia(false);
   else if (k === ' ' && !e.target.matches('button')) { e.preventDefault(); forca(); }
 });
 
@@ -287,11 +304,11 @@ function medir() {
   let w, h; const v = $('vao');
   if (cheia || deitadoPequeno) { w = W; h = H; $('tela').style.width = $('tela').style.height = ''; }
   else { const mw = v.clientWidth, mh = pe ? H * (W >= 600 ? .41 : H < 640 ? .31 : .345) : v.clientHeight; w = Math.floor(Math.min(mw, mh * 4 / 3)); h = Math.round(w * 3 / 4); $('tela').style.width = w + 'px'; $('tela').style.height = h + 'px'; bisel(w, h); }
-  raiz.style.setProperty('--tl', Math.min(w, h * 1.78) + 'px'); $('guia').style.setProperty('--gf', (pe ? (W >= 600 ? 21 : Math.max(16, W * .0445)) : Math.max(15, Math.min(24, w * .0245))) + 'px');
+  raiz.style.setProperty('--tl', Math.min(w, h * 1.78) + 'px'); Legendas.medir(); $('guia').style.setProperty('--gf', (pe ? (W >= 600 ? 21 : Math.max(16, W * .0445)) : Math.max(15, Math.min(24, w * .0245))) + 'px');
 }
 addEventListener('resize', medir); document.addEventListener('fullscreenchange', medir); new ResizeObserver(medir).observe($('tv'));
 
 /* ---------- Partida ---------- */
-raiz.classList.add('desligada'); chaves(); volume(S.volume, true); medir(); pintar(); document.addEventListener('gesturestart', e => e.preventDefault());
+Legendas.montar(video, falaMudou, S.legendas); document.fonts?.ready.then(() => Legendas.medir()); raiz.classList.add('desligada'); chaves(); volume(S.volume, true); medir(); pintar(); document.addEventListener('gesturestart', e => e.preventDefault());
 if ('serviceWorker' in navigator && isSecureContext && !naJanela && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 window.__tv = { get situacao() { return situacao; }, get canal() { return canal; }, video, LISTA, sintonizar, get filtrados() { return filtrados; } };

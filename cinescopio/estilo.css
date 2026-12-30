@@ -44,11 +44,21 @@ button,input,label{font:inherit;color:inherit;touch-action:manipulation}button,l
 /* Letreiro verde sobre a imagem */
 #osd{position:absolute;right:7%;top:7%;max-width:80%;display:grid;justify-items:end;font:400 clamp(17px,calc(var(--tl)*.034),44px)/1.15 var(--tx);color:var(--fosforo);text-shadow:0 0 8px rgba(40,255,100,.6),2px 2px 0 #000,-1px 1px 0 #000;text-align:right}
 #osd b{font-weight:400;font-size:2.1em;line-height:1}
-#osd span{white-space:nowrap;background:rgba(0,0,0,.66);padding:.06em .4em;margin-right:-.4em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-#osd-info:empty{display:none}#osd-info{font-size:.78em}
+#osd span{white-space:nowrap;background:rgba(0,0,0,.66);padding:.06em .4em;margin-right:-.4em;max-width:calc(100% + .4em);overflow:hidden;text-overflow:ellipsis}
+#osd-info:empty,#osd-fala:empty{display:none}#osd-info,#osd-fala{font-size:.78em}
 #osd-vol{position:absolute;left:8%;bottom:10%;font:400 clamp(16px,calc(var(--tl)*.03),34px)/1 var(--tx);color:var(--fosforo);text-shadow:2px 2px 0 #000;white-space:pre}
 #legenda{position:absolute;left:0;right:0;bottom:13%;text-align:center;font:400 clamp(16px,calc(var(--tl)*.032),38px)/1.3 var(--tx);color:#fff;padding:0 9%}
 #legenda span{background:#000;padding:3px 12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* Legendas da tradução, no molde das legendas do teletexto */
+#lg{position:absolute;left:0;right:0;bottom:5.5%;padding:0 6%;display:flex;flex-direction:column;align-items:center;gap:0;pointer-events:none;font:400 clamp(17px,calc(var(--tl)*.0355),46px)/1.28 var(--tx);color:#fff}
+#lg span{background:#000;padding:.02em .55em;white-space:nowrap}
+.retrato:not(.medio) #lg{bottom:4%;padding:0 3%}
+.so-imagem.mexeu #lg{bottom:calc(70px + env(safe-area-inset-bottom))}
+#leg2{display:none;border:0;border-radius:3px;height:26px;padding:0 9px;font-size:12.5px;font-weight:600;color:#d8d5cc;background:linear-gradient(#4a4c50,#2b2c2f 45%,#1f2022);box-shadow:0 2px 0 #0c0c0d,inset 0 1px 0 rgba(255,255,255,.25);position:relative}
+#leg2::after{content:"";position:absolute;inset:-9px -6px}
+#leg2[aria-pressed=true]{color:#1b1b1b;background:linear-gradient(#ffd67a,#f2b03a);transform:translateY(1px);box-shadow:0 1px 0 #0c0c0d}
+.retrato #leg2{display:block}.retrato #b-leg{display:none}
 
 /* Guia em teletexto */
 #guia{background:#000;color:#fff;font:400 var(--gf,20px)/1 var(--tx);display:flex;flex-direction:column;min-height:0}
@@ -102,12 +112,13 @@ button,input,label{font:inherit;color:inherit;touch-action:manipulation}button,l
 #botoes button:disabled{opacity:.45}
 #botoes #ligar{grid-column:1/-1;height:46px;font-size:16px;color:#fff;background:linear-gradient(#e2503c,#b62c1a 50%,#8c1c0e);box-shadow:0 3px 0 #4d0d05,0 5px 7px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,220,210,.6)}
 #botoes #ligar[aria-pressed=true]{background:linear-gradient(#a52a19,#7d1a0c);box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
-#cheia{grid-column:span 2}#defin[hidden]+#cheia{grid-column:1/-1}
+#defin[hidden]~#cheia{grid-column:span 2}
 #fenda{flex:1;min-height:0;border-radius:3px;background:repeating-linear-gradient(90deg,#101112 0 5px,#8d8b84 5px 6px,#d4d2ca 6px 9px);box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
 @media (max-height:760px){#painel{gap:8px;padding:10px 14px}#led{font-size:32px}#visor{padding:8px 14px}.prog{height:29px;font-size:12px}#botoes button{height:33px}#botoes #ligar{height:38px}#botoes{gap:6px}#friso{height:38px}}
 
 /* Só a imagem, sem o aparelho */
 #toque{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toque [aria-pressed=true]{background:linear-gradient(#ffd67a,#f2b03a)}
 #toque button{padding:0 18px;height:44px;font-size:15px}
 .so-imagem #toque{display:flex!important}.so-imagem.mexeu #toque{opacity:1;pointer-events:auto}
 .so-imagem #bisel,.so-imagem #vidro{display:none}
@@ -119,7 +130,7 @@ button,input,label{font:inherit;color:inherit;touch-action:manipulation}button,l
 .retrato #tv{display:flex;flex-direction:column;padding:calc(9px + env(safe-area-inset-top)) 9px 0;background-size:auto 100%}
 .retrato #frente{flex:none;border-radius:9px;padding:9px 9px 0}
 .retrato #vao{flex:none}
-.retrato #friso{height:38px;gap:11px}.retrato #marca{font-size:13px}.retrato .cores{width:54px;height:7px}.retrato #selo{visibility:hidden}
+.retrato #friso{height:38px;gap:11px}.retrato #marca{font-size:13px}.retrato .cores{width:54px;height:7px}.retrato #selo{visibility:hidden;min-width:0;overflow:hidden}
 .retrato #led2{display:inline-block;font-size:21px}
 .retrato #guia{flex:1;margin-top:10px;border-radius:7px;padding:11px 11px 9px;box-shadow:0 0 0 2px #0b0b0c,0 0 0 3px rgba(255,220,190,.22);order:2;--gl:2.2em}
 .retrato #g-titulo{margin:0}.retrato #g-cores button{padding:.72em .1ch}
@@ -141,4 +152,5 @@ button,input,label{font:inherit;color:inherit;touch-action:manipulation}button,l
 .retrato.medio #programas{display:grid;grid-template-columns:repeat(6,1fr);overflow:visible}
 .retrato #botoes #cheia{grid-column:auto}
 .retrato.medio #botoes{grid-template-columns:repeat(6,1fr)}
+@media (max-width:360px){.retrato .cores{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition:none!important}}
