@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><body><div id="a"></div><script>
+const ids=location.hash.slice(1).split(','); window.res={}; let i=0, p;
+function onYouTubeIframeAPIReady(){ p=new YT.Player('a',{width:480,height:270,playerVars:{playsinline:1,origin:location.origin},events:{onReady:()=>prox(),onStateChange:e=>{(res[ids[i]]??=[]).push('s'+e.data); if(e.data===1){setTimeout(()=>{res[ids[i]].push('t'+p.getCurrentTime().toFixed(1)+' '+(p.getVideoData().title||'').slice(0,30));i++;prox()},3000)}},onError:e=>{(res[ids[i]]??=[]).push('ERRO'+e.data);i++;setTimeout(prox,300)}}})}
+function prox(){ if(i>=ids.length){window.fim=true;return} p.loadVideoById(ids[i]); const meu=i; setTimeout(()=>{if(i===meu&&!window.fim){(res[ids[i]]??=[]).push('tempo');i++;prox()}},12000)}
+</script><script src="https://www.youtube.com/iframe_api"></script>
