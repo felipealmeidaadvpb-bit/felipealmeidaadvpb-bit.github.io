@@ -18,10 +18,11 @@ const junta = (a, b) => { const r = new Float32Array(a.length + b.length); r.set
 const VAZIO = new Float32Array(0);
 
 function carregar(nome, buf) {
-  if (pacotes.has(nome)) return;
-  for (const [n, m] of pacotes) if (pacotes.size > 1 && n !== c?.info?.[0]) { ex.tinyasr_free(m); pacotes.delete(n); postMessage({ t: 'saiu', nome: n }); } // no máximo dois na memória, e nunca sai o que está em uso
+  if (pacotes.has(nome)) return true;
+  const emUso = c?.info?.[0]; if (emUso && emUso !== nome && pacotes.has(emUso)) return false; // chegou atrasado o de outro idioma: o que está em uso fica
+  for (const [n, m] of pacotes) { ex.tinyasr_free(m); pacotes.delete(n); postMessage({ t: 'saiu', nome: n }); } // um só na memória: o anterior sai antes de o novo entrar, e o espaço é reaproveitado
   const a = poe(new Uint8Array(buf)), v = poe(vad), e = ex.tinyasr_alloc(256), m = ex.tinyasr_load(a[0], a[1], v[0], v[1], e, 256), erro = texto(e);
-  solta(a); solta(v); ex.tinyasr_dealloc(e, 256); if (!m) throw new Error(erro || nome); pacotes.set(nome, m);
+  solta(a); solta(v); ex.tinyasr_dealloc(e, 256); if (!m) throw new Error(erro || nome); pacotes.set(nome, m); return true;
 }
 /* Passagem com contexto inteiro sobre um trecho: devolve as palavras com início e fim em segundos */
 function ler(m, cod, x) {
@@ -33,13 +34,18 @@ function ler(m, cod, x) {
 
 /* ---------- Um canal por vez ---------- */
 let c = null;
-const novo = (vez, pista) => ({ vez, pista: pista || '', som: VAZIO, t0: 0, novoSom: 0, voz: VAZIO, ouvida: 0, grau: 0, idi: '', duvida: '', info: null, agora: 0, pediu: '' });
+const novo = (vez, pista) => ({ vez, pista: pista || '', som: VAZIO, t0: 0, novoSom: 0, voz: VAZIO, ouvida: 0, grau: 0, idi: '', duvida: '', info: null, agora: 0, pediu: '', tudo: 0, fala: 0, fase: '' });
 // Quanto de fala basta para decidir, e com que certeza
 const GRAUS = [[1.2, .88], [2, .8], [4, .65], [7, .55], [12, .45]];
 /* O idioma esperado do canal pesa mais; os que não têm legenda, muitas vezes confundidos com um vizinho, pesam menos */
+/* Idiomas que na fala são quase um só: o identificador reparte a certeza entre eles e nenhum alcança o mínimo.
+   A soma do grupo passa a valer para o idioma previsto do canal ou, se nenhum deles é previsto, para o mais provável do grupo */
+const GRUPOS = [['sr', 'hr', 'bs'], ['id', 'ms'], ['hi', 'ur']];
 function pesar(r, esperados, forca) {
-  let tot = 0, m = null; for (const l of new Set(nomes.map(x => x.split('-')[0]))) { if (l === 'other') continue; const p = r.de(l), n = p * (esperados.includes(l) ? forca : 1) * (l === 'pt' || FALA_IDI[l] ? 1 : .3); tot += n; if (!m || n > m.n) m = { l, p, n }; }
-  tot += r.de('other'); return { l: m.l, p: m.p, certeza: m.p < .2 ? 0 : m.n / tot };
+  const prob = new Map(); for (const l of new Set(nomes.map(x => x.split('-')[0]))) if (l !== 'other') prob.set(l, r.de(l));
+  for (const g of GRUPOS) { const tem = g.filter(l => prob.has(l)); if (tem.length < 2) continue; const soma = tem.reduce((s, l) => s + prob.get(l), 0), chefe = esperados.find(l => tem.includes(l)) || tem.reduce((a, b) => prob.get(b) > prob.get(a) ? b : a); for (const l of tem) prob.set(l, l === chefe ? soma : 0); }
+  let tot = 0, m = null; for (const [l, p] of prob) { const n = p * (esperados.includes(l) ? forca : 1) * (l === 'pt' || FALA_IDI[l] ? 1 : .3); tot += n; if (!m || n > m.n) m = { l, p, n }; }
+  tot += r.de('other'); return { l: m.l, p: m.p, certeza: m.p < .2 ? 0 : m.n / tot, de: l => prob.get(l) || 0 };
 }
 function decidir(l, p) {
   if (c.idi === l) return; c.idi = l; c.info = FALA_IDI[l] || null;
@@ -48,11 +54,16 @@ function decidir(l, p) {
 function reconhecer() {
   const s = c.voz.length / HZ, esperados = c.pista.split(' ');
   if (!c.idi) {
+    let ult = null;
     while (c.grau < GRAUS.length && s >= GRAUS[c.grau][0]) {
       const [seg, minimo] = GRAUS[c.grau++], r = idiomaDe(c.voz.slice(-Math.round(Math.min(s, Math.max(seg, 8)) * HZ))); if (!r) continue;
-      const m = pesar(r, esperados, 5); if (m.certeza >= minimo && (esperados.includes(m.l) || seg > 3 || m.p >= .97)) return decidir(m.l, m.p);
+      const m = pesar(r, esperados, 5); if (m.certeza >= minimo && (esperados.includes(m.l) || seg > 3 || m.p >= .97)) return decidir(m.l, m.p); ult = m;
     }
-    if (c.grau >= GRAUS.length) { c.grau = GRAUS.length - 1; c.voz = c.voz.slice(-4 * HZ); } // música ou ruído: segue ouvindo
+    if (c.grau >= GRAUS.length) {
+      // Doze segundos de fala e nenhuma certeza: vale o idioma previsto do canal, e a conferência periódica corrige se outro idioma se firmar
+      if (ult && esperados[0]) return decidir(esperados[0], ult.de(esperados[0]));
+      c.grau = GRAUS.length - 1; c.voz = c.voz.slice(-4 * HZ); // sem idioma previsto: segue ouvindo
+    }
   } else if (c.ouvida >= 6 * HZ) { // o programa pode mudar de idioma: confere de tempos em tempos
     c.ouvida = 0; const r = idiomaDe(c.voz.slice(-8 * HZ)); if (!r) return; const m = pesar(r, [c.idi, ...esperados], 3);
     if (m.l === c.idi || m.certeza < .7) { c.duvida = ''; return; }
@@ -98,6 +109,9 @@ function som(t0, x) {
   else if (Math.abs(t0 - fim) > .4) { if (t0 < fim && t0 + x.length / HZ > fim) x = x.slice(Math.round((fim - t0) * HZ)); else if (t0 < fim) return; else { escrever(true); c.som = VAZIO; c.t0 = t0; } }
   c.som = c.som.length ? junta(c.som, x) : x; c.novoSom += x.length;
   const f = soFala(x); c.ouvida += f.length; c.voz = junta(c.voz, f); if (c.voz.length > 14 * HZ) c.voz = c.voz.slice(-14 * HZ);
+  // Enquanto o idioma não está decidido, conta o que já se sabe: se há fala sendo analisada ou se o canal está sem fala (música, silêncio)
+  c.tudo += x.length; c.fala += f.length;
+  if (!c.idi) { const fase = c.fala >= .5 * HZ && (c.tudo < 20 * HZ || c.voz.length >= HZ) ? 'identificando' : c.tudo >= 8 * HZ ? 'sem-fala' : ''; if (fase && fase !== c.fase) { c.fase = fase; postMessage({ t: 'fase', vez: c.vez, fase }); } }
 }
 onmessage = ({ data: d }) => {
   try {
@@ -106,7 +120,7 @@ onmessage = ({ data: d }) => {
       let a = poe(new Uint8Array(d.lid)); lid = ex.tinylid_load(a[0], a[1]); solta(a); if (!lid) throw new Error('identificador de idioma'); a = poe(vad); ex.tinylid_set_vad(lid, a[0], a[1]); solta(a);
       nl = ex.tinylid_num_languages(lid); nomes = Array.from({ length: nl }, (_, i) => texto(ex.tinylid_language(lid, i))); postMessage({ t: 'pronto' });
     } else if (d.t === 'canal') c = novo(d.vez, d.pista);
-    else if (d.t === 'pacote') { carregar(d.nome, d.buf); postMessage({ t: 'carregado', nome: d.nome }); if (c) { c.pediu = ''; escrever(false); } }
+    else if (d.t === 'pacote') { const entrou = carregar(d.nome, d.buf); try { d.buf.transfer?.(0); } catch (e) { /* navegador sem esse recurso: a memória sai na próxima limpeza */ } d.buf = null; postMessage({ t: entrou ? 'carregado' : 'saiu', nome: d.nome }); if (c && entrou) { c.pediu = ''; escrever(false); } }
     else if (d.t === 'som') { if (!c || d.vez !== c.vez) return; c.agora = d.agora; som(d.t0, d.x); reconhecer(); escrever(false); }
   } catch (e) { postMessage({ t: 'erro', m: String(e && e.message || e) }); }
 };

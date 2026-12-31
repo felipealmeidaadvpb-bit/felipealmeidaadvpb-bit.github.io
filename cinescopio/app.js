@@ -8,7 +8,7 @@ const nomePais = cc => { try { return regioes.of(cc); } catch { return cc; } };
 const num = n => n.toLocaleString('pt-BR');
 const naJanela = /cinescopio-janela/.test(navigator.userAgent) || !!window.cinescopio;
 const noIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const daApple = /Apple/.test(navigator.vendor);
+const daApple = /Apple/.test(navigator.vendor), VERSAO = '1.3.0';
 if (naJanela) raiz.classList.add('janela');
 
 /* ---------- Canais ---------- */
@@ -24,7 +24,7 @@ const video = $('video');
 
 /* ---------- Transmissão ---------- */
 let hls = null, vez = 0, quedas = 0, vigia = 0;
-const hlsPode = window.Hls && Hls.isSupported(), hlsProprio = hlsPode && !daApple;
+const hlsPode = window.Hls && Hls.isSupported(), hlsProprio = hlsPode && !daApple, movel = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600;
 /* No iPhone e no iPad o tocador do aparelho não entrega o som; para legendar, o sinal passa pelo tocador da página */
 const peloHls = c => hlsPode && (!daApple || (S.legendas && Legendas.pista(c).split(' ')[0] !== 'pt'));
 function largar() {
@@ -41,11 +41,12 @@ function tentar(url, minha, comHls = hlsProprio) {
     if (comHls) {
       let refeito = false;
       // Começa supondo boa conexão e nunca limita a definição ao tamanho da janela
-      hls = new Hls({ capLevelToPlayerSize: false, abrEwmaDefaultEstimate: 8e6, abrEwmaDefaultEstimateMax: 2e7, maxBufferLength: 24, backBufferLength: 12, liveSyncDurationCount: S.legendas ? 4 : 3, manifestLoadingMaxRetry: 1, levelLoadingMaxRetry: 2 });
+      // No telefone a imagem acompanha o tamanho da tela (a tecla Máxima libera a mais alta) e parte supondo rede móvel: sobra banda e memória para a legenda
+      hls = new Hls({ capLevelToPlayerSize: movel && !S.maxima, abrEwmaDefaultEstimate: movel ? 3e6 : 8e6, abrEwmaDefaultEstimateMax: 2e7, maxBufferLength: 24, backBufferLength: 12, liveSyncDurationCount: S.legendas ? 4 : 3, manifestLoadingMaxRetry: 1, levelLoadingMaxRetry: 2 });
       hls.on(Hls.Events.ERROR, (_e, x) => {
         if (!x.fatal || minha !== vez) return;
         if (x.type === Hls.ErrorTypes.MEDIA_ERROR && !refeito) { refeito = true; hls.recoverMediaError(); return; }
-        mau(); if (situacao === 'no ar') caiu();
+        motivoHls = `${x.details || x.type}`; mau(); if (situacao === 'no ar') caiu();
       });
       hls.on(Hls.Events.MANIFEST_PARSED, () => { definir(); tocar(); });
       hls.on(Hls.Events.BUFFER_APPENDING, (_e, d) => { if (minha === vez) Legendas.som(d); });
@@ -54,13 +55,13 @@ function tentar(url, minha, comHls = hlsProprio) {
   });
 }
 /* Se nenhum endereço guardado responder, procura outro na lista pública, que é renovada todos os dias */
-let recentes = null;
+let recentes = null, motivoHls = '';
 async function outros(c) {
   recentes ||= fetch('https://iptv-org.github.io/api/streams.json').then(r => r.json()).then(l => { const m = new Map(); for (const s of l) if (s.channel && !s.user_agent && !s.referrer && /^https:.*\.m3u8/.test(s.url)) (m.get(s.channel) || m.set(s.channel, []).get(s.channel)).push(s.url); return m; }).catch(() => { recentes = null; return new Map(); });
   return ((await recentes).get(c.id) || []).filter(u => !c.u.includes(u)).slice(0, 3);
 }
 async function sintonizar(c, dir = 0, saltos = 0, volta = false) {
-  const minha = ++vez; largar(); canal = c; fala = null;
+  const minha = ++vez; largar(); canal = c; fala = null; motivoHls = '';
    S.canal = c.id; gravar(); situacao = 'buscando'; if (!volta) quedas = 0;
   chuvisco(true); $('barras').hidden = true; legenda(''); pintar(); if (!volta) osd(); chiar(volta ? 0 : .5);
   const passa = async lista => { for (const [u, h] of lista.flatMap(u => peloHls(c) && daApple ? [[u, true], [u, false]] : [[u, hlsProprio]])) { try { await tentar(u, minha, h); if (minha !== vez) return 'trocada'; return 'ok'; } catch (x) { if (minha !== vez) return 'trocada'; largar(); if (x.name === 'NotAllowedError') return 'negado'; } } };
@@ -111,16 +112,24 @@ function escolher(c) { if (!ligada) { ligada = true; raiz.classList.remove('desl
 let someOsd = 0;
 function osdInfo() { const a = video.videoHeight; $('osd-info').textContent = situacao === 'no ar' && a ? `${nomePais(canal.cc)}, ${a} linhas${a >= 720 ? ' HD' : ''}` : nomePais(canal.cc); }
 /* O que se sabe do idioma falado e do andamento da legenda */
-let fala = null, faltando = null;
+let fala = null, faltando = null, megas = 0;
 function falaInfo() {
   const e = fala; let t = ''; if (ligada && S.legendas && situacao !== 'sem sinal') {
-    if (e?.l) { const n = Legendas.nome(e.l); t = e.l === 'pt' ? 'Áudio em português' : !e.tem ? `Áudio em ${n}, sem legenda` : e.erro ? `Áudio em ${n}, legenda falhou` : faltando != null ? `Áudio em ${n}, preparando ${faltando}%` : `Áudio em ${n}, legendado`; }
-    else if (e?.erro) t = 'Legendas indisponíveis';
-    else if (situacao === 'no ar' && !hls && daApple && Legendas.pista(canal) && Legendas.pista(canal).split(' ')[0] !== 'pt') t = 'Canal sem legenda';
+    const p = canal && Legendas.pista(canal).split(' ')[0];
+    if (e?.l) { const n = Legendas.nome(e.l); t = e.l === 'pt' ? 'Áudio em português' : !e.tem ? `Áudio em ${n}, sem legenda` : e.erro ? e.motivo === 'memória insuficiente' ? `Áudio em ${n}: falta memória para a legenda` : `Áudio em ${n}: ${e.motivo || 'legenda falhou'}, nova tentativa em instantes` : faltando != null ? `Áudio em ${n}, preparando ${faltando}%${megas ? ` de ${megas} MB` : ''}` : `Áudio em ${n}, legendado`; }
+    else if (e?.erro) t = `Legendas: ${e.motivo || 'indisponíveis'}`;
+    else if (situacao === 'no ar' && !hls && daApple && p && p !== 'pt') t = hlsPode ? 'Canal sem legenda neste aparelho' : 'Legenda pede iOS 17.1 ou mais novo';
+    else if (e?.fase === 'sem-fala') t = 'Sem fala no momento';
+    else if (e?.fase) t = e.pista && e.pista !== 'pt' ? `Idioma previsto: ${Legendas.nome(e.pista)}` : e.fase === 'identificando' ? 'Identificando o idioma' : '';
   }
   $('osd-fala').textContent = t;
 }
-function falaMudou(e, p, novo) { fala = e; faltando = p; falaInfo(); if (novo && ligada) osd(); else if (ligada && p != null && situacao === 'no ar') { $('osd').hidden = false; clearTimeout(someOsd); someOsd = setTimeout(() => { $('osd').hidden = true; }, 5000); } }
+let eraErro = false, eraFase = '';
+function falaMudou(e, p, novo, mb) {
+  fala = e; faltando = p; megas = mb || 0; falaInfo(); const erro = !!e?.erro, fase = e?.l ? '' : e?.fase || '', chama = novo || (erro && !eraErro) || (fase === 'sem-fala' && eraFase !== fase); eraErro = erro; eraFase = fase;
+  if (chama && ligada) osd(); else if (ligada && p != null && situacao === 'no ar') { $('osd').hidden = false; clearTimeout(someOsd); someOsd = setTimeout(() => { $('osd').hidden = true; }, 5000); }
+  if (!$('relato').hidden) relatar();
+}
 function osd() { $('osd-num').textContent = canal.n; $('osd-nome').textContent = canal.nome; osdInfo(); falaInfo(); $('osd').hidden = !ligada; clearTimeout(someOsd); someOsd = setTimeout(() => { if (situacao === 'no ar') $('osd').hidden = true; }, 5000); }
 function legenda(t) { const l = $('legenda'); l.hidden = !t; l.replaceChildren(t ? el('span', '', t) : ''); }
 function pintar() {
@@ -226,7 +235,18 @@ function chaves() { raiz.classList.toggle('zoom', S.zoom); raiz.classList.toggle
 $('zoom').onclick = () => { S.zoom = !S.zoom; chaves(); gravar(); }; $('b-linhas').onclick = () => { S.linhas = !S.linhas; chaves(); gravar(); };
 $('defin').onclick = () => { S.maxima = !S.maxima; chaves(); gravar(); definir(); }; $('defin').hidden = !hlsProprio;
 function legendar() { S.legendas = !S.legendas; chaves(); gravar(); Legendas.ligar(S.legendas); if (ligada && situacao === 'no ar') { if (S.legendas || daApple) sintonizar(canal, 0, 0, true).then(osd); else { fala = null; osd(); } } }
-$('b-leg').onclick = $('leg2').onclick = legendar; $('b-leg').title = 'Legendas automáticas em português quando o canal fala outro idioma';
+/* Conferência das legendas no próprio aparelho: segurar a tecla Legendas por um segundo (ou a letra D) */
+function relatar() {
+  const l = [['Aparelho', naJanela ? 'aplicativo de computador' : `${daApple ? 'iPhone, iPad ou Mac' : 'Android ou computador'}${movel ? ', tela de telefone' : ''}`], ['Leitura do som', hlsPode ? (window.ManagedMediaSource && !window.MediaSource ? 'possível (iOS 17.1 ou mais novo)' : 'possível') : 'impossível neste aparelho'],
+    ['Imagem', situacao + (situacao === 'no ar' ? hls ? ', com leitura do som' : ', pelo tocador do aparelho (sem leitura do som)' : '')], ...(motivoHls && !hls ? [['Motivo', motivoHls]] : []), ...Legendas.relato(), ['Versão', VERSAO]];
+  $('relato-linhas').replaceChildren(...l.flatMap(([a, b]) => [el('dt', '', a), el('dd', '', String(b))]));
+}
+let tRelato = null, segurou = false;
+function abrirRelato(s) { $('relato').hidden = !s; clearInterval(tRelato); if (s) { relatar(); tRelato = setInterval(relatar, 1000); } }
+$('relato-fecha').onclick = () => abrirRelato(false);
+$('relato-copia').onclick = () => { const t = [...$('relato-linhas').children].map((x, i, l) => x.tagName === 'DT' ? `${x.textContent}: ${l[i + 1].textContent}` : '').filter(Boolean).join('\n'); (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => { $('relato-copia').textContent = 'Copiado'; }, () => { $('relato-copia').textContent = 'Não deu para copiar'; }).finally(() => setTimeout(() => { $('relato-copia').textContent = 'Copiar'; }, 1800)); };
+for (const b of [$('b-leg'), $('leg2'), $('leg3')]) { let t = null; const larga = () => clearTimeout(t); b.addEventListener('pointerdown', () => { segurou = false; larga(); t = setTimeout(() => { segurou = true; abrirRelato(true); }, 900); }); for (const k of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(k, larga); b.addEventListener('contextmenu', e => e.preventDefault()); }
+$('b-leg').onclick = $('leg2').onclick = () => { if (segurou) { segurou = false; return; } legendar(); }; $('b-leg').title = 'Legendas automáticas em português quando o canal fala outro idioma';
 $('zoom').title = 'Amplia a imagem até preencher o tubo'; $('b-linhas').title = 'Mostra as linhas de varredura do tubo'; $('defin').title = 'Fixa a definição mais alta do canal, sem ajuste automático'; $('guardar').title = 'Guarda o canal em uma tecla';
 function telaCheia() {
   if (document.fullscreenElement) return document.exitFullscreen();
@@ -236,7 +256,7 @@ $('cheia').onclick = telaCheia; $('tela').ondblclick = e => { if (!e.target.clos
 let parado = 0; const mexer = () => { raiz.classList.add('mexeu'); clearTimeout(parado); parado = setTimeout(() => raiz.classList.remove('mexeu'), 3500); if (raiz.classList.contains('so-imagem')) osd(); };
 $('tela').addEventListener('click', e => { if (e.target.closest('#guia,#toque')) return; if (!ligada) return forca(); if (situacao === 'negado') return sintonizar(canal); mexer(); osd(); });
 $('tela').addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && raiz.classList.contains('so-imagem')) mexer(); });
-$('toque').onclick = e => { const a = e.target.dataset.a; if (a) { mexer(); if (a === 'leg') legendar(); else passar(a === 'mais' ? 1 : -1); } };
+$('toque').onclick = e => { const a = e.target.dataset.a; if (a) { mexer(); if (a === 'leg') { if (segurou) segurou = false; else legendar(); } else passar(a === 'mais' ? 1 : -1); } };
 
 /* ---------- Botões giratórios ---------- */
 const POSES = 8, GOMO = 360 / 40;
@@ -282,7 +302,7 @@ document.addEventListener('keydown', e => {
   if (/^\d$/.test(k)) { digitos = (digitos + k).slice(-4); $('led').textContent = digitos; if (ligada) { $('osd-num').textContent = digitos + '_'; $('osd-nome').textContent = $('osd-info').textContent = $('osd-fala').textContent = ''; $('osd').hidden = false; } clearTimeout(tDig); tDig = setTimeout(() => { const c = LISTA[+digitos - 1]; digitos = ''; if (c) escolher(c); else { pintar(); if (ligada) osd(); } }, 1300); }
   else if (k === 'PageUp' || k === 'ArrowUp' && $('guia').hidden) { e.preventDefault(); $('mais').click(); } else if (k === 'PageDown' || k === 'ArrowDown' && $('guia').hidden) { e.preventDefault(); $('menos').click(); }
   else if (k === 'ArrowRight' || k === '+') volume(S.volume + .05); else if (k === 'ArrowLeft' || k === '-') volume(S.volume - .05);
-  else if (k === 'l' || k === 'L') legendar(); else if (k === 'g' || k === 'G') abrirGuia($('guia').hidden); else if (k === 'f' || k === 'F' || k === 'F11') { e.preventDefault(); telaCheia(); } else if (k === 'Escape' && !$('guia').hidden) abrirGuia(false);
+  else if (k === 'l' || k === 'L') legendar(); else if (k === 'd' || k === 'D') abrirRelato($('relato').hidden); else if (k === 'Escape' && !$('relato').hidden) abrirRelato(false); else if (k === 'g' || k === 'G') abrirGuia($('guia').hidden); else if (k === 'f' || k === 'F' || k === 'F11') { e.preventDefault(); telaCheia(); } else if (k === 'Escape' && !$('guia').hidden) abrirGuia(false);
   else if (k === ' ' && !e.target.matches('button')) { e.preventDefault(); forca(); }
 });
 
@@ -302,5 +322,5 @@ addEventListener('resize', medir); document.addEventListener('fullscreenchange',
 
 /* ---------- Partida ---------- */
 Legendas.montar(video, falaMudou, S.legendas); document.fonts?.ready.then(() => Legendas.medir()); raiz.classList.add('desligada'); chaves(); volume(S.volume, true); medir(); pintar(); document.addEventListener('gesturestart', e => e.preventDefault());
-if ('serviceWorker' in navigator && isSecureContext && !naJanela && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && isSecureContext && !naJanela && location.protocol.startsWith('http')) { const tinha = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinha && !ligada) location.reload(); }); navigator.serviceWorker.register('sw.js').catch(() => {}); }
 window.__tv = { get situacao() { return situacao; }, get canal() { return canal; }, video, LISTA, sintonizar, get filtrados() { return filtrados; } };

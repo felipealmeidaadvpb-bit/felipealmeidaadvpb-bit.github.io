@@ -13,11 +13,10 @@ function iniciar(wasm) {
   });
 }
 const memoria = (b, al) => { const m = new mod.AlignedMemory(b.byteLength, al); m.getByteArrayView().set(new Int8Array(b)); return m; };
-const POUCO = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent)); // no iPhone e no iPad, um idioma por vez na memória
+/* Cada modelo aberto ocupa de 130 a 250 MB de memória, que o motor não devolve: por isso a página mantém aqui só o par do idioma em uso e o do português */
 function carregar(par, [modelo, lex, ...voc]) {
   if (pares.has(par)) return;
-  for (const [k, m] of pares) if (k !== 'en-pt' && par !== 'en-pt' && pares.size > (POUCO ? 1 : 2)) { m.delete(); pares.delete(k); postMessage({ t: 'saiu', par: k }); }
-  const l = new mod.AlignedMemoryList(); const a = memoria(modelo, 256), b = memoria(lex, 64); voc.forEach(v => l.push_back(memoria(v, 64)));
+  const l = new mod.AlignedMemoryList(), a = memoria(modelo, 256), b = memoria(lex, 64); voc.forEach(v => l.push_back(memoria(v, 64)));
   pares.set(par, new mod.TranslationModel(CONF, a, b, l, null)); um([pares.get(par)], '.'); // abre já o modelo, um de cada vez, o que gasta menos memória
 }
 function um(ms, s) {
@@ -43,7 +42,7 @@ const brasil = t => TROCAS.reduce((s, [a, b]) => s.replace(a, b), t).replace(/\s
 onmessage = ({ data: d }) => { vai = vai.then(async () => {
   try {
     if (d.t === 'init') { await iniciar(d.wasm); postMessage({ t: 'pronto' }); }
-    else if (d.t === 'par') { carregar(d.par, d.bufs); postMessage({ t: 'carregado', par: d.par }); }
+    else if (d.t === 'par') { carregar(d.par, d.bufs); for (const b of d.bufs) try { b.transfer?.(0); } catch (e) { /* sem esse recurso, a memória sai na próxima limpeza */ } d.bufs = null; postMessage({ t: 'carregado', par: d.par }); }
     else if (d.t === 'traduz') { if (!pares.has('en-pt') || (d.mt && !pares.has(d.mt))) return postMessage({ t: 'traduzido', id: d.id, falta: true }); postMessage({ t: 'traduzido', id: d.id, pt: brasil(conferir(d.s, traduzir(d.mt, d.s))) }); }
   } catch (e) { postMessage({ t: 'erro', id: d.id, m: String(e && e.message || e) }); }
 }); };
