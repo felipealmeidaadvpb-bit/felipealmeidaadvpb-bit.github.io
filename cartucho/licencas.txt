@@ -1,0 +1,39 @@
+CARTUCHO — LICENÇAS
+
+O Cartucho é um aparelho gratuito, de uso pessoal, sem anúncios e sem venda. Ele reúne programas de código aberto e jogos cujos autores permitem a distribuição gratuita.
+
+JOGOS DA ESTANTE
+Cada jogo traz, na sua ficha, o autor, a licença e o endereço de origem, onde ficam o código-fonte e o texto integral da licença. A relação completa está em jogos.txt.
+Os jogos de CHIP-8 vêm do Chip8 Community Archive (domínio público, CC0 1.0): https://github.com/JohnEarnest/chip8Archive
+Os jogos de WASM-4 vêm do repositório do projeto WASM-4 (licença ISC): https://github.com/aduros/wasm4
+Os demais vêm de repositórios públicos com licença livre declarada (MIT, GPL, BSD, zlib, Creative Commons e semelhantes).
+Nenhum jogo comercial acompanha o aparelho. Os arquivos que a pessoa abre em "Abrir um jogo meu" ficam só no aparelho dela.
+Se você é autor de um jogo e prefere que ele saia da estante, abra um pedido em https://github.com/felipealmeidaadvpb-bit/felipealmeidaadvpb-bit.github.io/issues e ele será retirado.
+
+EMULADORES
+EmulatorJS 4.2.3 — GPL-3.0 — https://github.com/EmulatorJS/EmulatorJS
+RetroArch (libretro) — GPL-3.0 — https://github.com/libretro/RetroArch
+Núcleos, cada um sob a licença do seu repositório:
+  Stella 2014 (Atari 2600) — GPL-2.0 — https://github.com/EmulatorJS/stella2014-libretro
+  ProSystem (Atari 7800) — GPL-2.0 — https://github.com/EmulatorJS/prosystem-libretro
+  Handy (Atari Lynx) — zlib — https://github.com/EmulatorJS/libretro-handy
+  FCEUmm (Nintendo 8 bits) — GPL-2.0 — https://github.com/EmulatorJS/libretro-fceumm
+  Snes9x (Super Nintendo) — licença própria, uso não comercial — https://github.com/EmulatorJS/snes9x
+  Gambatte (Game Boy) — GPL-2.0 — https://github.com/EmulatorJS/gambatte-libretro
+  mGBA (Game Boy Advance) — MPL-2.0 — https://github.com/EmulatorJS/mgba
+  Genesis Plus GX (Master System, Game Gear, Mega Drive) — licença própria, uso não comercial — https://github.com/EmulatorJS/Genesis-Plus-GX
+  Mupen64Plus-Next e ParaLLEl N64 (Nintendo 64) — GPL-2.0 — https://github.com/EmulatorJS/mupen64plus-libretro-nx e https://github.com/EmulatorJS/parallel-n64
+  PCSX ReARMed (PlayStation) — GPL-2.0 — https://github.com/EmulatorJS/pcsx_rearmed
+  Beetle PCE (PC Engine) — GPL-2.0 — https://github.com/EmulatorJS/beetle-pce-libretro
+  Gearcoleco (ColecoVision) — GPL-3.0 — https://github.com/EmulatorJS/Gearcoleco
+Octo (CHIP-8) — MIT — Copyright (c) 2015 John Earnest — https://github.com/JohnEarnest/Octo
+WASM-4 — ISC — Copyright (c) Bruno Garcia — https://github.com/aduros/wasm4
+O PlayStation funciona sem a BIOS original; por isso alguns jogos podem não abrir.
+
+LETRAS
+Chakra Petch e Pixelify Sans — SIL Open Font License 1.1
+
+IMAGENS
+A televisão, o móvel, o console, o controle e o cartucho são desenho próprio deste aparelho. As texturas de madeira vêm do Poly Haven (CC0).
+
+As marcas Atari, Sega, Nintendo, PlayStation e as demais citadas pertencem aos seus donos e aparecem aqui só para indicar com qual aparelho cada jogo é compatível.

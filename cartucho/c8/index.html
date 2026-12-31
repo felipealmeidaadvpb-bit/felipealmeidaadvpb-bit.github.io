@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Cartucho</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; touch-action: none; -webkit-user-select: none; user-select: none; }
+  #game { position: absolute; inset: 0; display: grid; place-items: center; }
+  #target { image-rendering: pixelated; width: min(100vw, 200vh); height: min(50vw, 100vh); }
+  #dica { position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; text-align: center; font: 12px system-ui, sans-serif; color: rgba(255,255,255,.55); pointer-events: none; transition: opacity .6s; }
+</style>
+</head>
+<body>
+<div id="game"><canvas id="target" width="512" height="256"></canvas></div>
+<p id="dica">Setas ou W A S D para mover. E, Q e espaço para agir.</p>
+<script src="emulator.js"></script>
+<script src="shared.js"></script>
+<script src="input.js"></script>
+<script>
+const emulator = new Emulator();
+(async function () {
+  const slug = new URLSearchParams(location.search).get('p');
+  const [progs, rom] = await Promise.all([fetch('programas.json').then((r) => r.json()), fetch('../jogos/c8/' + slug + '.ch8').then((r) => r.arrayBuffer())]);
+  const g = progs[slug] || {};
+  unpackOptions(emulator, g.options || {}); setRenderTarget(4, 'target'); emulator.init({ rom: new Uint8Array(rom) });
+  let reg = null; const chave = 'cartucho.c8.' + slug;
+  emulator.importFlags = () => { try { return JSON.parse(localStorage.getItem(chave)) || reg || [0, 0, 0, 0, 0, 0, 0, 0]; } catch (e) { return reg || [0, 0, 0, 0, 0, 0, 0, 0]; } };
+  emulator.exportFlags = (x) => { reg = x; try { localStorage.setItem(chave, JSON.stringify(x)); } catch (e) {} };
+  emulator.buzzTrigger = (ticks, rest) => playPattern(ticks, emulator.pattern, rest);
+  const kd = (e) => { if (!audio) audioSetup(emulator); if (!(e.key in emulator.keys)) emulator.keys[e.key] = true; if (e.preventDefault && keymapInverse[e.key] !== undefined) e.preventDefault(); };
+  const ku = (e) => { if (e.key in emulator.keys) delete emulator.keys[e.key]; if (!emulator.waiting) return; const k = keymapInverse[e.key]; if (k !== undefined) { emulator.waiting = false; emulator.v[emulator.waitReg] = k; } };
+  addEventListener('keydown', kd, false); addEventListener('keyup', ku, false);
+  const quadro = 1000 / 60; let ultimo = Date.now(), origem = ultimo + quadro / 2;
+  setInterval(() => {
+    ultimo += (Date.now() - ultimo); if (emulator.halted) return;
+    for (let k = 0; origem < ultimo - quadro && k < 2; origem += quadro, k++) {
+      for (let z = 0; z < emulator.tickrate && !emulator.waiting; z++) { if (emulator.vBlankQuirks && ((emulator.m[emulator.pc] & 0xF0) === 0xD0)) z = emulator.tickrate; emulator.tick(); }
+      if (emulator.dt > 0) emulator.dt--; if (emulator.st > 0) emulator.st--;
+      if (typeof XOAudio !== 'undefined' && XOAudio) XOAudio.refresh(quadro / 1000);
+    }
+    renderDisplay(emulator);
+  }, quadro);
+  const toque = matchMedia('(pointer: coarse)').matches; const modo = emulator.touchInputMode && emulator.touchInputMode !== 'none' ? emulator.touchInputMode : (toque ? 'gamepad' : 'none');
+  try { injectAdaptiveControls(modo, document.getElementById('target'), ku, kd); } catch (e) {}
+  if (toque) document.getElementById('dica').remove(); else setTimeout(() => { document.getElementById('dica').style.opacity = 0; }, 6000);
+  window.__c8 = emulator;
+})();
+</script>
+</body>
+</html>

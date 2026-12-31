@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131417">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cartucho">
+<title>Cartucho</title>
+<meta name="description" content="Videogame retrô com jogos livres de vários consoles.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="preload" href="fontes/chakra-petch-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="sala">
+  <section id="palco" aria-label="Televisão e videogame">
+    <div id="conjunto">
+      <img id="foto" src="pecas/conjunto.webp" alt="" width="1600" height="1920" decoding="async">
+      <img id="luz" src="pecas/luz.webp" alt="" aria-hidden="true" decoding="async">
+      <div id="tubo">
+        <iframe id="jogo" title="Jogo em andamento" allow="autoplay; fullscreen; gamepad" hidden></iframe>
+        <div id="risco" aria-hidden="true"></div>
+        <div id="vidro" aria-hidden="true"></div>
+      </div>
+      <div id="cart" aria-hidden="true"><img id="cart-corpo" src="pecas/cartucho.webp" alt=""><img id="cart-rotulo" alt=""></div>
+      <div id="tampa" aria-hidden="true"><img src="pecas/conjunto.webp" alt=""></div>
+      <i id="led" aria-hidden="true"></i><i id="led-tv" aria-hidden="true"></i>
+    </div>
+    <div id="comandos">
+      <p id="agora" aria-live="polite">Escolha um cartucho na estante.</p>
+      <div id="botoes">
+        <button id="b-cheia" type="button" disabled>Tela cheia</button>
+        <button id="b-reinicia" type="button" disabled>Reiniciar</button>
+        <button id="b-tira" type="button" disabled>Tirar o cartucho</button>
+        <button id="b-ajuda" type="button">Como jogar</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="estante" aria-label="Estante de jogos">
+    <header id="topo">
+      <h1>Cartucho</h1>
+      <p id="conta"></p>
+      <button id="b-meu" type="button">Abrir um jogo meu</button>
+    </header>
+    <nav id="abas" aria-label="Consoles"></nav>
+    <label id="busca"><span class="so-leitor">Procurar jogo ou autor</span><input id="q" type="search" placeholder="Procurar jogo ou autor" autocomplete="off" spellcheck="false"></label>
+    <div id="grade" role="list"></div>
+    <p id="vazio" hidden></p>
+  </section>
+</main>
+
+<div id="portatil" hidden>
+  <button id="b-sair" type="button" aria-label="Sair do jogo">Sair</button>
+  <p id="p-nome"></p>
+</div>
+
+<dialog id="ficha" aria-labelledby="f-titulo">
+  <form method="dialog"><button class="fecha" aria-label="Fechar">Fechar</button></form>
+  <div id="f-corpo">
+    <img id="f-capa" alt="">
+    <div>
+      <p id="f-console"></p>
+      <h2 id="f-titulo"></h2>
+      <p id="f-autor"></p>
+      <dl>
+        <dt>Licença</dt><dd id="f-lic"></dd>
+        <dt>Origem</dt><dd><a id="f-fonte" target="_blank" rel="noopener"></a></dd>
+      </dl>
+      <div class="acoes">
+        <button id="f-joga" type="button" class="forte">Jogar</button>
+        <button id="f-guarda" type="button">Guardar</button>
+        <button id="f-apaga" type="button" hidden>Apagar deste aparelho</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="meu" aria-labelledby="m-titulo">
+  <form method="dialog"><button class="fecha" aria-label="Fechar">Fechar</button></form>
+  <h2 id="m-titulo">Abrir um jogo meu</h2>
+  <p>Escolha o arquivo de um jogo que já seja seu. Ele fica guardado só neste aparelho, na aba Meus jogos, e não é enviado para lugar nenhum.</p>
+  <input id="m-arq" type="file" hidden>
+  <button id="m-escolhe" type="button" class="forte">Escolher arquivo</button>
+  <div id="m-qual" hidden>
+    <p id="m-nome"></p>
+    <label for="m-console">De qual console é este jogo?</label>
+    <select id="m-console"></select>
+    <button id="m-ok" type="button" class="forte">Guardar e jogar</button>
+  </div>
+  <p id="m-erro" role="alert" hidden></p>
+</dialog>
+
+<dialog id="ajuda" aria-labelledby="a-titulo">
+  <form method="dialog"><button class="fecha" aria-label="Fechar">Fechar</button></form>
+  <h2 id="a-titulo">Como jogar</h2>
+  <div id="a-corpo">
+    <section>
+      <h3>No teclado</h3>
+      <dl class="teclas">
+        <dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>Direcional</dd>
+        <dt><kbd>Z</kbd> <kbd>X</kbd></dt><dd>Botões principais</dd>
+        <dt><kbd>A</kbd> <kbd>S</kbd></dt><dd>Botões de cima</dd>
+        <dt><kbd>Enter</kbd></dt><dd>Start</dd>
+        <dt><kbd>V</kbd></dt><dd>Select</dd>
+        <dt><kbd>Q</kbd> <kbd>E</kbd></dt><dd>Gatilhos L e R</dd>
+      </dl>
+      <p>Nos jogos de CHIP-8 e de WASM-4, as setas movem e as teclas X, Z, E, Q e espaço agem.</p>
+    </section>
+    <section>
+      <h3>Com controle</h3>
+      <p>Ligue um controle USB ou Bluetooth e aperte qualquer botão. Ele é reconhecido sozinho.</p>
+      <h3>No celular e no tablet</h3>
+      <p>O jogo ocupa a tela inteira e os botões aparecem sobre a imagem. Deitar o aparelho deixa a imagem maior.</p>
+      <h3>Salvar</h3>
+      <p>Passe o mouse ou toque na imagem do jogo. A barra que aparece embaixo tem os botões de salvar e carregar, além do ajuste dos controles.</p>
+    </section>
+  </div>
+  <p class="nota">Os jogos da estante são de autores que permitem a distribuição gratuita. A licença e a origem de cada um aparecem na ficha do jogo. <a href="licencas.txt" target="_blank" rel="noopener">Licenças do aparelho</a></p>
+</dialog>
+
+<p id="aviso" role="status" hidden></p>
+<script src="catalogo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

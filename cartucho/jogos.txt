@@ -1,0 +1,438 @@
+Jogos da estante do Cartucho: título, autor, licença e origem
+
+A-Star | hippopotamus-prime | GPL-3.0 | https://github.com/hippopotamus-prime/astar-free
+Berta and Butterflies | vandalton | MIT | https://github.com/vandalton/BertaAndButterflies
+Bounstryk | egar-garcia | Apache-2.0 | https://github.com/egar-garcia/bounstryk
+Bumper Cars | rgremill | CC-BY-NC-SA-4.0 | https://github.com/rgremill/bumpercars
+C.A.V.E. Apocalypse | Al-Nafuur | GPL-3.0 | https://github.com/Al-Nafuur/C.A.V.E-Apocalypse
+Cloudbase | retroverse-studios | MIT | https://github.com/retroverse-studios/deep-six
+Dot & Dash | retroverse-studios | MIT | https://github.com/retroverse-studios/dot-and-dash
+Happy Bird | steux | GPL-3.0 | https://github.com/steux/happybird
+Kaz's Knickers | michalkolodziejski | GPL-3.0 | https://github.com/michalkolodziejski/verbose-happiness
+Kibalchish | ivanivorontsov-sudo | MIT | https://github.com/ivanivorontsov-sudo/atari-kibalchish
+LEGION: Comet From Hell | OnRail76 | MIT | https://github.com/OnRail76/LEGION-Comet-From-Hell
+Litterbug | revnoah | MIT | https://github.com/revnoah/atari2600-litterbug
+Ms Snake! | mad4j | GPL-3.0 | https://github.com/mad4j/atari-mssnake
+Nim | canisatomicus | GPL-3.0 | https://github.com/canisatomicus/nim2600
+NPCs vs. EMPs | rgremill | CC-BY-NC-SA-4.0 | https://github.com/rgremill/npcsvsemps
+Octo Game | aaronnewcomb | GPL-3.0 | https://github.com/aaronnewcomb/Aarons-Atari-Games
+Perro Peligro | gwannon | GPL-3.0 | https://github.com/gwannon/PerroPeligro
+Pipes 2600 | albf | MIT | https://github.com/albf/pipes-2600
+Piton | retroverse-studios | MIT | https://github.com/retroverse-studios/deep-six
+Sleigh Wars | rgremill | CC-BY-NC-SA-4.0 | https://github.com/rgremill/sleighwars
+Stake & Claim | retroverse-studios | MIT | https://github.com/retroverse-studios/stake-and-claim
+Undercut | retroverse-studios | MIT | https://github.com/retroverse-studios/deep-six
+5 mazes | godai / Gniazdo Światów | CC-BY-SA-4.0 | https://github.com/godai78/5-Mazes
+5 mazes: Master levels | godai / Gniazdo Światów | CC-BY-SA-4.0 | https://github.com/godai78/5-mazes-Master-levels
+5 more mazes | godai / Gniazdo Światów | CC-BY-SA-4.0 | https://github.com/godai78/5-more-mazes
+7heaven | Nikku4211 | MIT | https://github.com/nikku4211/7heaven
+<corrib75> | gearfo | GPL-3.0 | https://github.com/gearoidfox/corrib75
+A Dream I Had | jqrsound | MIT | https://github.com/jqrsound/ADreamIHad
+A Slime Travel | Dribble Studios | Zlib | https://hh.gbdev.io/game/a-slime-travel
+adjustris | Dave VanEe | CC0-1.0 | https://github.com/tbsp/Adjustris
+Aevilia | ISSOtm, Kai, Parzival, Charmy | Apache-2.0 | https://github.com/ISSOtm/Aevilia-GB
+Airaki | furrtek | GPL-3.0 | https://github.com/furrtek/Airaki
+AIRPLANZ | NotImplementedLife | GPL-3.0 | https://github.com/NotImplementedLife/AIRPLANZ
+Alien Invasion | FerrantePescara | GPL-3.0 | https://github.com/NiliusJulius/Alien-Invasion
+BallBall | Rajveer2009 | MIT | https://github.com/Rajveer2009/BallBall
+Big2Small | mdsteele | GPL-3.0 | https://github.com/mdsteele/big2small
+Bit Bang | StudioGuma | GPL-3.0 | https://github.com/StudioGuma/bit_bang
+Breksta's Cat | NotImplementedLife | MIT | https://github.com/NotImplementedLife/brekstascat
+Carazu | Martin Holtkamp | GPL-3.0 | https://github.com/mholtkamp/carazu
+Cookie Hunt | querry43 | MIT | https://github.com/querry43/gb-cookie-hunt
+Crew Flight | tyrannon | MIT | https://github.com/tyrannon/crew-flight
+CrossConnect | quinnp | MIT | https://github.com/QuinnPainter/CrossConnect
+CRUCIBLE.EXE | Ravonus | MIT | https://github.com/Ravonus/crucible.exe
+Crystal Lake | VHVS | Zlib | https://hh.gbdev.io/game/crystal-lake
+Cycle | Owmacohe | MIT | https://github.com/Owmacohe/Cycle
+D&D Character Sheet DEMADE | Psy | MIT | https://github.com/trumanhess27/GB_Character_Sheet
+Dash Duel | GOROman | MIT | https://github.com/GOROman/gameboy-color-kusoge
+Dashy No Witch | voxel | 0BSD | https://hh.gbdev.io/game/dashy-no-witch
+Dawn Will Come | eishiya | MIT | https://github.com/eishiya/DawnWillCome
+Deep Scan for GBC | TeamKNOx | MIT | https://gitlab.com/teamknox/gbcdeepscan
+Dino Run | ThaiDuongVu | MIT | https://github.com/ThaiDuongVu/DinoRun
+Domination | Graham Coulby (IonicLimb) | MIT | https://github.com/gcoulby/Domination
+Dorotea | Pasquale 'Pasqui industry' Pignataro | CC-BY-NC-ND-4.0 | https://hh.gbdev.io/game/dorotea
+Dun Dun Dungeon | splch | GPL-3.0 | https://github.com/splch/dundundungeon
+Dusky Dungeon | invertedHat | MIT | https://github.com/inverted-hat/duskyDungeon
+El Dueloroso | Adrián JG | GPL-3.0 | https://github.com/ajgalan/el-dueloroso
+El Jamon Volador | mateus.digital | GPL-3.0 | https://github.com/mateusdigital/el_jamon_volador
+Escape Obliterizer Deluxe | João Godinho | GPL-3.0 | https://github.com/jcnmsg/escape-obliterizer-gbc
+Escape Obliterizer DX | jcnmsg | GPL-3.0 | https://github.com/jcnmsg/Escape-Obliterizer-GBC
+Europa rescue! | godai / Gniazdo Światów | CC-BY-SA-4.0 | https://github.com/godai78/europa
+Evoland | Fabien LOISON (FLOZz) | BSD-3-Clause | https://github.com/flozz/evoland.gb
+FGB | AbePralle | MIT | https://github.com/AbePralle/FGB
+Flight Arcade | dmfenton | MIT | https://github.com/dmfenton/flight-arcade
+Flooder | Oliver Balfour | MIT | https://github.com/Obalfour/Flooder
+Flying Arrows | StudioLoading | MIT | https://github.com/StudioLoading/FLYING_ARROWS
+Game (Boy) of Life | StudioGuma | GPL-3.0 | https://github.com/StudioGuma/game_boy_of_life
+GB Chess | ncw | MIT | https://github.com/ncw/gbchess
+GB Corp. | Dr. Ludos | MIT | https://github.com/drludos/GBcorp
+GB Stadium | Elvies | CC0-1.0 | https://github.com/ELV13Stm/GBStadium-Public-Project.git
+GB-Wordyl | bbbbbr | GPL-3.0 | https://github.com/bbbbbr/gb-wordle
+GBHack | statico | MIT | https://github.com/statico/gbhack
+Geometrix | AntonioND | GPL-3.0 | https://github.com/AntonioND/geometrix
+Gigant Golf | quinevere | AGPL-3.0 | https://github.com/quinnyo/gbcompo2023
+Glitch Shooter | hylyh | MIT | https://github.com/hylyh/gameboy-glitch-shooter
+Grind Boy | Shellywell123 | GPL-3.0 | https://github.com/Shellywell123/Grind-Boy.gb
+Grub Glide | Ethan Hazel | Zlib | https://github.com/Exetric/GrubGlide
+Helicopter | hylyh | MIT | https://github.com/hylyh/gameboy-helicopter
+Hermano (Game Boy) | Pat Morita Team | AGPL-3.0 | https://github.com/greenwebsevilla/Hermano
+Inquisition | Meta-Ben | MIT | https://github.com/Meta-Ben/Inquisition-Gameboy
+JP | Graham Coulby (IonicLimb) | MIT | https://github.com/gcoulby/JP
+keychan | Arky750 | MIT | https://github.com/djarky/Keychan/
+Labirinth | godai / Gniazdo Światów | CC-BY-SA-4.0 | https://github.com/godai78/labirinth
+Libbet and the Magic Floor | Damian Yerrick | Zlib | https://github.com/pinobatch/libbet
+madpews battlegrounds | madpew | Unlicense | https://github.com/madpew/hello-asm
+Max Pirate | Lemmy Hawkins | MIT | https://github.com/MWehrstedt/MaxPirate
+Max Pirate Extra Boom | Lemmy Hawkins | MIT | https://github.com/MWehrstedt/MaxPirateExtra
+Minesweeper | danirod-live | GPL-3.0 | https://github.com/danirod-live/minesweeper-gb
+Moki, the Monster Kid - GBCompo23 | Sleeping Panda | AGPL-3.0 | https://github.com/sleepingpandagames/moki-the-monster-kid
+Monster Within | joestrong | MIT | https://github.com/joestrong/gameboy-monster-within
+Moonwake | sdiaoune | MIT | https://github.com/sdiaoune/moonwake
+Namihey | TeamKNOx | MIT | https://gitlab.com/teamknox/gbcnamihey
+Nauti Buoy | TypeDefinition | MIT | https://github.com/TypeDefinition/NautiBuoy
+OXO 3D | ncw | MIT | https://github.com/ncw/gameboy-oxo3d
+Pelmanism | TeamKNOx | MIT | https://gitlab.com/teamknox/gbccardgame
+Petris | bbbbbr | CC-BY-NC-SA-4.0 | https://github.com/bbbbbr/Petris
+Pizza Palace | Zone Booth | GPL-3.0 | https://github.com/kinostl/Pizza-Palace
+PlantBoy | exezin | MIT | https://github.com/exezin/PlantBoy
+Pluto's Corner | bbbbbr | CC-BY-NC-SA-4.0 | https://github.com/bbbbbr/plutoscorner
+Pocket Dragster | {"name": "Jaensche", "link": "https://github.com/Jaensche"} | GPL-3.0 | https://github.com/Jaensche/PocketDragster
+Porklike GB | binji | MIT | https://github.com/binji/porklike.gb
+PostBot | Tobias Rojahn | MIT | https://github.com/MasterIV/PostBot
+Postie | invertedHat | MIT | https://github.com/inverted-hat/postie
+Potion Panic (Demo) | DevEd | MIT | https://codeberg.org/DevEd/potion-panic/src/branch/gbcompo25
+qulqy | plyr0 | BSD-3-Clause | https://codeberg.org/plyr0/qulqy
+Rebound | DevEd | MIT | https://github.com/DevEd2/ReboundGB/
+Renegade Rush | quinnp | MIT | https://github.com/QuinnPainter/Renegade-Rush
+Rex Run | el_seyf | GPL-3.0 | https://github.com/elseyf/rex-run-gb
+Rex Runner GB | The Void | MIT | https://github.com/etdv-thevoid/rex-runner-gb
+Rhythm Land | martendo | MIT | https://github.com/sinusoid-studios/rhythm-land
+Roamer | cybardev | GPL-3.0 | https://github.com/cybardev/Roamer
+Scorching Light | Pasquale 'Pasqui industry' Pignataro | CC-BY-NC-ND-4.0 | https://hh.gbdev.io/game/scorching-light
+Shock Lobster | tbsp | Zlib | https://github.com/tbsp/shock-lobster
+Skazka | thebillington | MIT | https://github.com/thebillington/Skazka
+Skeleton Crew | staticlinkage | MIT | https://github.com/chrislewisdev/skeleton-crew
+Slime Trials | Canight | MIT | https://github.com/Canite/SlimeTrials
+Snake | Yvar de Goffau | WTFPL | https://github.com/Yvar-deGoffau/GBSnake
+Spaceflight | mgiaramita | MIT | https://github.com/mgiaramita/gameboy-gbdk-programs
+Spider Solitaire | wojciech-graj | MIT | https://github.com/wojciech-graj/GB-Solitaire
+Square fall | bjorn_nah | MIT | https://github.com/bjorn-nah/square_fall
+Squishy the Turtle | Cppchriscpp | MIT | https://github.com/potatolain/SquishyTheTurtle
+Starfall Salvage | steph4n-gh | MIT | https://github.com/steph4n-gh/starfall-salvage
+Super Connard | furrtek | CC-BY-NC-SA-4.0 | http://furrtek.free.fr/superconnard/source.php
+Sushi Nights | Zalo | MIT | https://github.com/Zal0/SushiNights
+Tobu Tobu Girl | Tangram Games | MIT | https://github.com/SimonLarsen/tobutobugirl
+Tobu Tobu Girl Deluxe | Tangram Games | MIT | https://github.com/SimonLarsen/tobutobugirl-dx
+Toko | demekala | MIT | https://github.com/kopalaGitHub/tokoGame
+Trabant | NotImplementedLife | GPL-3.0 | https://github.com/NotImplementedLife/Trabant
+Tuff | BonsaiDen | MIT | https://github.com/BonsaiDen/Tuff.gb
+Tyro Shaman | Tristan Repolusk | MIT | https://github.com/meteoritenhagel/TyroShaman
+U R 4 GUYS | Wolfman Digital | CC-BY-NC-4.0 | https://hh.gbdev.io/game/ur4guys
+uCity | AntonioND | GPL-3.0-or-later (code); CC-BY-SA-4.0 (media) | https://github.com/AntonioND/ucity
+Unstoppable Knight | Rafagars | MIT | https://github.com/Rafagars/Unstoppable-Knight-GB
+Waternet | [{"name": "Willems Davy", "link": "https://github.com/joyrider3774", "role": "Code, graphics, music"}] | MIT | https://github.com/joyrider3774/waternet
+WYRMHOLE | quinnp | MIT | https://github.com/QuinnPainter/Wyrmhole
+Yet Another Game Boy Snake | michaelmcallister | MIT | https://github.com/michaelmcallister/yagbs
+Zypher | PixelPhobicGames | AGPL-3.0 | https://github.com/PixelPhobicGames/Zypher
+Apotris | akouzoukos | GPL-3.0-only | https://gitea.com/akouzoukos/apotris
+Attack on Voxelburg | nuclear | GPL-3.0 | https://github.com/MutantStargoat/voxelburg
+Blob Goes 3D | MilanFIN | MIT | https://github.com/MilanFIN/blob-goes-3d
+BLOXORZ | Nostabyte Interactive | AGPL-3.0 | https://github.com/jacobcoughenour/bloxorz_gba
+BugTris | NotImplementedLife | AGPL-3.0 | https://github.com/NotImplementedLife/Bugtris
+Butano Fighter | GValiente | Zlib | https://github.com/GValiente/butano/tree/master/games/butano-fighter
+Coquiman | Nikku4211, PMProg | MIT | https://github.com/pmprog/coquiman_jam/
+Drone Delivery | pmprog | MIT | https://github.com/pmprog/dronedelivery.proto
+Dustline | abhuva | CC-BY-SA-4.0 | https://github.com/abhuva/dustline
+Feline | Jono Shields | MIT | https://github.com/foopod/gbaGamejam2021
+Galactic Quest | origamiscienceguy | GPL-3.0 | https://github.com/origamiscienceguy/Galactic_Quest
+GBADEV Containers | BreadMakesYouFull | Zlib | https://github.com/BreadMakesYouFull/gbadev-containers
+GBAtris | [{"name": "John Tsiombikas", "link": "http://nuclear.mutantstargoat.com", "role": "code, graphics"}, {"name": "Greig Stewart", "link": "https://thereminhero.bandcamp.com", "role": "music"}] | GPL-3.0 | https://github.com/jtsiomb/gbatris
+Glacia Dungeon | NotImplementedLife | AGPL-3.0 | https://github.com/NotImplementedLife/GlaciaDungeon
+Luv's Fright Night | luvwrld999 | MIT | https://github.com/luvwrld999/luvs-fright-night
+Meteorain | drludos | MIT | https://github.com/drludos/meteorain-gba
+MeteoRain (GBA Jam 2021) | Dr. Ludos | MIT | https://github.com/drludos/meteorain-gba
+Minicraft for GBA | Vulcalien | GPL-3.0 | https://github.com/Vulcalien/minicraft-gba
+Moku | zachariaellaham | MIT | https://github.com/zachariaellaham/moku-gba
+Music Box House | retroromrunner | MIT | https://github.com/retroromrunner/music-box-house
+piuGBA (demo) | Afska | MIT | https://github.com/afska/piugba
+Solar Guard | Deft Spade | GPL-3.0-only | https://github.com/Deft-Spade/Solar-Guard
+Space Game | EllAyling | MIT | https://github.com/EllAyling/Game-Boy-Advance-Space-Game
+Space Shooter | JeremyNhan | MIT | https://github.com/JeremyNhan/gba-gradius-inspired
+The Axe | maximilian8181 | MIT | https://github.com/maximilian8181/The-Axe-GBA
+The Hat Chooses the Wizard | Corwin Kuiper and Gwilym Kuiper | MPL-2.0 | https://github.com/agbrs/agb/tree/master/examples/the-hat-chooses-the-wizard
+The purple night | Corwin Kuiper and Gwilym Kuiper, with music by Sam Williams | MPL-2.0 | https://github.com/agbrs/agb/tree/master/examples/the-purple-night
+Trogdor for Game Boy Advance | Jeremy Elkayam | MIT | http://github.com/jeremyelkayam/trogba
+uCity Advance | AntonioND | GPL-3.0 | https://github.com/AntonioND/ucity-advance
+Varooom 3D | GValiente, tempest, Kaappis | Zlib | https://github.com/GValiente/butano/tree/master/games/varooom-3d
+Wigly Hunt | rawbits2010 | GPL-3.0 | https://github.com/rawbits2010/Wigly-Hunt
+xniq | exelotl, Rik, Pyro_Pyro | MIT | https://git.sr.ht/~exelotl/xniq
+Batrachomyomachia | ivanivorontsov-sudo | MIT | https://github.com/ivanivorontsov-sudo/batrachomyomachia-md
+Battle 4Tris | monteslu | MIT | https://github.com/monteslu/retro-homebrew-games
+Lunch Break | GoodPraxis | GPL-3.0-only | https://github.com/GoodPraxis/lunch-break
+Minesweeper MD | Nightwolf-47 | MIT | https://github.com/Nightwolf-47/Minesweeper-MD
+Miniplanets | Javier Degirolmo (Sik) | Zlib | https://github.com/sikthehedgehog/miniplanets
+Tapioca Hunter | danilobezerra | CC-BY-NC-SA-4.0 | https://github.com/danilobezerra/tapioca-hunter
+Kumi-Daiko Beatoff 64 | ptimonen | CC0-1.0 | https://github.com/ptimonen/n64-riistahillo
+Minesweeper 64 | vrgl117-games | Unlicense | https://github.com/vrgl117-games/minesweeper-N64
+Platform64 | buu342 | WTFPL | https://github.com/buu342/N64-Platform64
+sBlobber 64 | vrgl117-games | MIT | https://github.com/vrgl117-games/sblobber64
+Wizard of the Board | danbolt | MPL-2.0 | https://github.com/danbolt/WizardOfTheBoard
+Annalog | Matthew Steele | GPL-3.0-or-later | https://github.com/mdsteele/annalog
+Brick Dash | Fynn-3D | MIT | https://github.com/Fynn-3D/entelechy_demo
+Codemaster | DanielVukelich | GPL-3.0 | https://github.com/DanielVukelich/Codemaster-NES-homebrew
+Concentration Room | Damian Yerrick | GPL-3.0 | https://github.com/pinobatch/croom-nes
+Cybercoaster | Fizzer & noby | CC-BY-4.0 | https://hh.gbdev.io/game/cybercoaster
+Dwarves Manager | Khopa | MIT | https://github.com/Khopa/DwarvesManagerNES
+Falling | xram64 | MIT | https://github.com/xram64/falling-nes
+Fast Tanks | JD3 | MIT | https://github.com/JD3/NES_FAST_TANKS
+Galaxy Patrol | rlannon | MIT | https://github.com/rlannon/NES_GalaxyPatrol
+Handwave | fixermark | MIT | https://github.com/fixermark/handwave
+Nova the Squirrel | NovaSquirrel | GPL-3.0-or-later | https://github.com/NovaSquirrel/NovaTheSquirrel
+Petris | fixermark | MIT | https://github.com/fixermark/petris
+Protector | Khopa | MIT | https://github.com/Khopa/protector_ldjam46
+Snake | munshkr | Apache-2.0 | https://github.com/munshkr/nes-snake
+Space Game | haaspt | MIT | https://github.com/haaspt/NES-dev
+Star Patrol | Fynn-3D | MIT | https://github.com/Fynn-3D/entelechy_demo
+Steel Fortress | InfinityFactory | GPL-3.0 | https://github.com/InfinityFactory/nfps
+Sunblade | Fynn-3D | MIT | https://github.com/Fynn-3D/entelechy_demo
+Thwaite | Damian Yerrick | GPL-3.0-or-later | https://github.com/pinobatch/thwaite-nes
+Twin Dragons | Garydos | Zlib | https://github.com/Garydos/twin-dragons-nes
+Where Are My Veggies? | Bsenzio | MIT | https://github.com/Bsenzio/wamg
+The Stacks | rixnobis | MIT | https://github.com/rixnobis/the-stacks
+Yarmico 2 | gwald | Unlicense | https://github.com/gwald/yarmico2
+Bock's Birthday 2004 | maxim-zhao | Unlicense | https://github.com/maxim-zhao/bocks-birthday-2004
+Data Storm | Haroldo-OK | Apache-2.0 | https://github.com/haroldo-ok/datastorm
+Dragon Blaster | haroldo-ok | MIT | https://github.com/haroldo-ok/dragon-blaster
+Duckslayer Adventures | haroldo-ok | Apache-2.0 | https://github.com/haroldo-ok/duckslayer-adventures
+Food Fighter | haroldo-ok | MIT | https://github.com/haroldo-ok/food-fighter
+Rassak's Retribution | haroldo-ok | MIT | https://github.com/haroldo-ok/rassaks-retribution
+SMS Dungeon: The Lost Crown | Haroldo-OK | MIT | https://github.com/haroldo-ok/dungeon-crawler-sms
+SMS Rogue | haroldo-ok | Unlicense | https://github.com/haroldo-ok/sms-rogue
+Couch Kart | DanielErCohen | MIT | https://github.com/DanielErCohen/fun-stuff
+Gothicvania | donth77 | MIT (code); CC0-1.0 (in-game sprites by ansimuz) | https://github.com/donth77/snes-homebrew
+Space Rescue Squad | undisbeliever | Zlib | https://github.com/undisbeliever/space-rescue-squad
+Super Apocalux | DanielTheSilly | GPL-3.0-only | https://github.com/DanielTheSilly/Super-Apocalux
+Super Sudoku | raphnet | MIT | https://github.com/raphnet/super_sudoku
+Wild Wharf: Fists at Dawn | uedayou | MIT | https://github.com/uedayou/wild-wharf
+World Dance Tour | VibezZzCoder | CC-BY-NC-ND-4.0 | https://github.com/VibezZzCoder/World-Dance-Tour-SNES
+Bug Witch | RegionallyFamous | MIT | https://github.com/RegionallyFamous/SwanSong-Originals
+Harpoon Moon | RegionallyFamous | MIT | https://github.com/RegionallyFamous/SwanSong-Originals
+Annoying Robots | Shimon Ulewicz | ISC | https://wasm4.org/play/annoyingrobots
+Antcopter | Eduardo Bart | ISC | https://wasm4.org/play/antcopter
+Apple Game | João Gabriel de Campos Nassar | ISC | https://wasm4.org/play/apple-game
+Assemblio | Philipp Lühmann | ISC | https://wasm4.org/play/assemblio
+Big Space Iron | kzerot | ISC | https://wasm4.org/play/big-space-iron
+Bombfighters | Patbox | ISC | https://wasm4.org/play/bombfighters
+Break-It | douglett | ISC | https://wasm4.org/play/break-it
+Bubblewrap | Henrik Zenkert | ISC | https://wasm4.org/play/bubblewrap
+comic-sans | Eduardo Minholi, Nuno Abilio | ISC | https://wasm4.org/play/comic-sans
+It's Corn! | Sander in 't Veld | ISC | https://wasm4.org/play/corn
+Cosmic Hopper | Bernardo Wilchen de Oliveira | ISC | https://wasm4.org/play/cosmic-hopper
+Cosmic Inw4ders | Pierro | ISC | https://wasm4.org/play/cosmic-inw4ders
+Dashy Dango | samX500 | ISC | https://wasm4.org/play/dashy-dango
+disk-0 MADNESS | Max Curzi | ISC | https://wasm4.org/play/disk-0-madness
+Dodgeball | Sander in 't Veld | ISC | https://wasm4.org/play/dodgeball
+Don't Smash Into Obstacles | Mateusz Czarnecki | ISC | https://wasm4.org/play/dont-smash-into-obstacles
+Dragon Poker Draw | LoneGrayWolf2000 | ISC | https://wasm4.org/play/dragon-poker-draw
+Duck Maze | Julia Marques Sanches | ISC | https://wasm4.org/play/duck-maze
+Earth Invaders | Yara F. Scramin | ISC | https://wasm4.org/play/earth-invaders
+Endless Runner | Richard McCormack | ISC | https://wasm4.org/play/endless-runner
+Escape Guldur | Chris Heyes | ISC | https://wasm4.org/play/escape-guldur
+Explore the Grotto | Donatien Rabiller | ISC | https://wasm4.org/play/explore-the-grotto
+First Flight | bootra | ISC | https://wasm4.org/play/first-flight
+Floppy Fish | Chris Breece | ISC | https://wasm4.org/play/floppy-fish
+Fool's Paradise | Dave Purdum | ISC | https://wasm4.org/play/fools-paradise
+Formula 1 | Davy Willems | ISC | https://wasm4.org/play/formula-1
+FULL STEAM AHEAD TO THE RESCUE | lluq | ISC | https://wasm4.org/play/full-steam-ahead-to-the-rescue
+Future Avoid | Joakim Hentula | ISC | https://wasm4.org/play/future-avoid
+Fuzzy World Cup | Damian Girardi, Sebastian Alvarez | ISC | https://wasm4.org/play/fuzzy-world-cup
+Game of Life: Zig Edition | David Roman | ISC | https://wasm4.org/play/game-of-life-zig-edition
+Game of Life | Claudio Mattera | ISC | https://wasm4.org/play/game-of-life
+Glitch Dungeon | jakeonaut, Wormi | ISC | https://wasm4.org/play/glitch-dungeon
+Glowfish Chess | Analog Hors | ISC | https://wasm4.org/play/glowfish-chess
+HAMMER JOE | MFauzan26 | ISC | https://wasm4.org/play/hammer-joe
+Hills in the Moonlight | Samarth Hattangady | ISC | https://wasm4.org/play/hills-moonlight
+Hero of the Woods v3 | BigRobCoder | ISC | https://wasm4.org/play/hotw
+Image Carousel | pfg | ISC | https://wasm4.org/play/image-carousel
+IOCCC 98 Flight Sim | Jeremy Zeiber | ISC | https://wasm4.org/play/ioccc98flightsim
+IWAS | Mr.Rafael | ISC | https://wasm4.org/play/iwas
+Journey to Entorus | Marcus Ramse | ISC | https://wasm4.org/play/journey-to-entorus
+Journey to the Steam Planet | QuaternionWake | ISC | https://wasm4.org/play/journey-to-the-steam-planet
+Jump 'n' Shoot | Matheus Foltran Consonni | ISC | https://wasm4.org/play/jump-n-shoot
+Kitty Game | Cannon Tuttle | ISC | https://wasm4.org/play/kittygame
+Lad 2024 | YAMAMOTO Takashi | ISC | https://wasm4.org/play/lad2024
+Lake Shooter | Jimmy Cartrette | ISC | https://wasm4.org/play/lakeshooter
+Last Train Home | Reuben Dunnington | ISC | https://wasm4.org/play/last-train-home
+Lava Hop! | Cannon Tuttle | ISC | https://wasm4.org/play/lava-hop
+Lime Volleyball | Bruno Garcia | ISC | https://wasm4.org/play/lime-volleyball
+Lingword | Jonathan Derque | ISC | https://wasm4.org/play/lingword
+Lumber Night | Vitaly | ISC | https://wasm4.org/play/lumber-night
+Mandelbrot | LukeGrahamLandry | ISC | https://wasm4.org/play/mandelbrot
+Match3 | Ben Smith | ISC | https://wasm4.org/play/match3
+Maze Wanderer | Grant Handy | ISC | https://wasm4.org/play/maze-wanderer
+Maze | Ben Smith | ISC | https://wasm4.org/play/maze
+Mazethingie | Davy Willems | ISC | https://wasm4.org/play/mazethingie
+Melancholy: cart 0 | Đe-Alchmst | ISC | https://wasm4.org/play/melancholy-cart-0
+Melancholy: cart 3 | Đe-Alchmst | ISC | https://wasm4.org/play/melancholy-cart-3
+Meteoroids | Jeremy Zeiber | ISC | https://wasm4.org/play/meteoroids
+Micro Quest | André L. Alvares | ISC | https://wasm4.org/play/micro-quest
+MIKU-15 | Mr.Rafael | ISC | https://wasm4.org/play/miku-15
+Mind Palace | Matúš Chovan | ISC | https://wasm4.org/play/mind-palace
+Minesweeper | Claudio Mattera | ISC | https://wasm4.org/play/minesweeper
+Mini Civ | Jeremy Zeiber | ISC | https://wasm4.org/play/miniciv
+Minicraft | TheFloatingPixel | ISC | https://wasm4.org/play/minicraft
+NAIR DEMAKE | MiguelGSS | ISC | https://wasm4.org/play/nairdemake
+Ninja vs Knights | Mr.Rafael | ISC | https://wasm4.org/play/ninja-vs-knights
+Number Slide | Giovana Ferreira Waterkemper, Jamily Goncalves de Sales Souza | ISC | https://wasm4.org/play/number-slide
+Nyan Cat | Jake Ledoux | ISC | https://wasm4.org/play/nyancat
+One Slime Army | Isaiah Billingsley | ISC | https://wasm4.org/play/one-slime-army
+Palette Previewer | David Sims | ISC | https://wasm4.org/play/palette-previewer
+panelpon4 | CanyonTurtle | ISC | https://wasm4.org/play/panelpon4
+Particle Editor v1.0 | Dominik Koperkiewicz | ISC | https://wasm4.org/play/particle-editor
+Pega-Pega: the game | Ana Paula Crippa, Maria Eduarda Policante | ISC | https://wasm4.org/play/pega-pega-the-game
+PHANTOM SHIFT | Sergey Poznyak | ISC | https://wasm4.org/play/phantom-shift
+Piano | pfg | ISC | https://wasm4.org/play/piano
+PID Controller | rezajamesahmed | ISC | https://wasm4.org/play/pid-controller
+PING | Cannon Tuttle | ISC | https://wasm4.org/play/ping
+Pixel vs Zombies | Vitor Lorençone | ISC | https://wasm4.org/play/pixelvszombies
+Plasma Cube | unnick | ISC | https://wasm4.org/play/plasma-cube
+Pl¢tfarmer | pfg | ISC | https://wasm4.org/play/plctfarmer
+Pocket Dust | Colby Hubscher | ISC | https://wasm4.org/play/pocket-dust
+Presents to the Metal | errorStream | ISC | https://wasm4.org/play/presents-to-the-metal
+Punch'Em Up | Louis Pearson | ISC | https://wasm4.org/play/punch-em-up
+Racer | Claudio Mattera | ISC | https://wasm4.org/play/racer
+Rolly Dango | William Guimont-Martin | ISC | https://wasm4.org/play/rolly-dango
+Rubido | Davy Willems | ISC | https://wasm4.org/play/rubido
+Samurai Revenge | Krylan, Dominik Koperkiewicz | ISC | https://wasm4.org/play/samurai-revenge
+Seal Adventure | katspaugh | ISC | https://wasm4.org/play/seal-adventure
+Seed Creator Showcase | huntrss@posteo.me | ISC | https://wasm4.org/play/seed-creator-showcase
+Shieldshooter | Marcus Ramse | ISC | https://wasm4.org/play/shieldshooter
+Simple Rocket | Venkatesh.H | ISC | https://wasm4.org/play/simple-rocket
+Skip Ahead | Dennis Ranke | ISC | https://wasm4.org/play/skipahead
+Smash Sugar Parallelepipeds | Lázaro Albuquerque | ISC | https://wasm4.org/play/smash-sugar-parallelepipeds
+Snake | Tomas Tulka | ISC | https://wasm4.org/play/snake
+Snakery | hahahahaman | ISC | https://wasm4.org/play/snakery
+Sokoban | Lars Hamre | ISC | https://wasm4.org/play/sokoban
+Space Delivery | kirinokirino | ISC | https://wasm4.org/play/space-delivery
+Space Kommand | korhadris | ISC | https://wasm4.org/play/space-kommand
+Spunky | Richard McCormack | ISC | https://wasm4.org/play/spunky
+Starfighter Arena | Jeremy Zeiber | ISC | https://wasm4.org/play/starfighterarena
+Starfighter Ship Creator | Jeremy Zeiber | ISC | https://wasm4.org/play/starfightercreator
+StarShard Scavengers | HitchH1k3r | ISC | https://wasm4.org/play/starshard-scavengers
+Strikeforce | iszn_11 | ISC | https://wasm4.org/play/strikeforce
+Tail Gunner | Dial0 | ISC | https://wasm4.org/play/tail-gunner
+Tank Wars | Shimon Ulewicz | ISC | https://wasm4.org/play/tank-wars
+Tank Battle | Jeremy Zeiber | ISC | https://wasm4.org/play/tankbattle
+Tankle Adventure | Milky Natas | ISC | https://wasm4.org/play/tankle-adventure
+Tankle | Milky Natas | ISC | https://wasm4.org/play/tankle
+Tᴀᴜ Flight Simulator 1.0 | Tau | ISC | https://wasm4.org/play/taufl
+Text Input | Cedric Hutchings | ISC | https://wasm4.org/play/text-input
+The Legend of GEML: Awakening | Robby Zampino, Ethan Hunter | ISC | https://wasm4.org/play/the-legend-of-geml-awakening
+The Romans Are Coming | Sander in 't Veld | ISC | https://wasm4.org/play/the-romans-are-coming
+Tic Tac Toe | Christopher Kleine | ISC | https://wasm4.org/play/tictactoe
+TO THE CORE | Garrett Hale | ISC | https://wasm4.org/play/to-the-core
+Totally not sumo | André L. Alvares | ISC | https://wasm4.org/play/totally-not-sumo
+Train! | Davidian1024 | ISC | https://wasm4.org/play/train
+Trials of the dark sea | ericvilcu | ISC | https://wasm4.org/play/trials-of-the-dark-sea
+UEM Mini Game | Thiago Calvi | ISC | https://wasm4.org/play/uem-mini-game
+Untangle | Mota Link | ISC | https://wasm4.org/play/untangle
+The Royal Game of Ur | Gelatin Studios | ISC | https://wasm4.org/play/ur
+Win 4 Fighter (W4F) | Kris Dabrowski | ISC | https://wasm4.org/play/w4f
+Wasm Wars | Daniel Kiyoshi | ISC | https://wasm4.org/play/wasm-wars
+WASM-4 City | Jeremy Zeiber | ISC | https://wasm4.org/play/wasm4-city
+Wasm4 Gameboy VGM Player | Sine System | ISC | https://wasm4.org/play/wasm4-gbvgm-player
+WASM-4 RPG | Jeremy Zeiber | ISC | https://wasm4.org/play/wasm4-rpg
+wasm4nia | Marcus Ramse | ISC | https://wasm4.org/play/wasm4nia
+WASM Invaders | Lorenzo Henrique Zanetti, Matheus Cenerini Jacomini | ISC | https://wasm4.org/play/wasminvaders
+WASMstein 3D | Jeremy Zeiber | ISC | https://wasm4.org/play/wasmstein3d
+Waternet | Davy Willems | ISC | https://wasm4.org/play/waternet
+Watris | Bruno Garcia | ISC | https://wasm4.org/play/watris
+Wired | Louis Pearson | ISC | https://wasm4.org/play/wired
+WLOKU | 12Boti | ISC | https://wasm4.org/play/wloku
+Wormhole | David Sims | ISC | https://wasm4.org/play/wormhole
+Wumpus Hunt | Troy Wiegand | ISC | https://wasm4.org/play/wumpus-hunt
+You Will Return | Sander in 't Veld | ISC | https://wasm4.org/play/you-will-return
+Zigtris | Toby Jaffey | ISC | https://wasm4.org/play/zigtris
+Zoop Zoop Bee Adventures 7 | Garrett Hale | ISC | https://wasm4.org/play/zoopzoop
+ZxZ | Ścisław Dercz | ISC | https://wasm4.org/play/zxz
+8CE Attourny - Disc 1 | SystemLogoff | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/8ceattourny_d1
+8CE Attourny - Disc 2 | SystemLogoff | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/8ceattourny_d2
+8CE Attourny - Disc 3 | SystemLogoff | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/8ceattourny_d3
+Bad Kaiju Ju | MattBooth | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/BadKaiJuJu
+DVN8 | SystemLogoff | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/DVN8
+Octo Party Mix! | Cratmang | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/OctoPartyMix
+RPS | SystemLogoff | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/RPS
+An Evening to Die For | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/anEveningToDieFor
+Applejak | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/applejak
+The Binding of COSMAC | buffi | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/binding
+Black Rainbow | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/blackrainbow
+Br8kout | SharpenedSpoon | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/br8kout
+Bulb | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/bulb
+Business Is Contagious | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/businessiscontagious
+Carbon8 | Chromatophore | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/carbon8
+Cave Explorer | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/caveexplorer
+Chicken Scratch | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/chickenScratch
+Chipcross | buffi | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/chipcross
+Chipquarium | mattmik | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/chipquarium
+ChipWar | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/chipwar
+Civiliz8n | tann | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/civiliz8n
+Danm8ku | buffi | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/danm8ku
+Dino Run | Andrezinrc | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/dinorun
+Dodge | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/dodge
+down8 | tinaun | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/down8
+Eaty The Alien | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/eaty
+Expedition. | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/expedition
+Flight Runner | TodPunk | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/flightrunner
+Flutter By | TomRintjema | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/flutterby
+Fuse | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/fuse
+Into The GarlicScape | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/garlicscape
+Ghost Escape | TomRintjema | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/ghostEscape
+Glitch Ghost | JackieKircher | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/glitchGhost
+Grad School Simulator 2014 | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/gradsim
+Horse World Online | TomRintjema | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/horseWorldOnline
+Horsey Jump | LarissaR | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/horseyJump
+Knight | simonpacis | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/knight
+Knumber Knower | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/knumberknower
+Masquer8 | Chromatophore | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/masquer8
+Mastermind | WilliamDonnelly | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/mastermind
+Mato8 | nortti | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/mato8
+Mini Lights Out | tobiasvl | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/mini-lights-out
+Mr Worm | rmmh | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/mrworm
+Octo: a Chip 8 Story | SystemLogoff | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/octoachip8story
+Super Octogon | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/octogon
+Octoma | Cratmang | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/octoma
+Octopeg | Chromatophore | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/octopeg
+Octo Rancher | SystemLogoff | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/octorancher
+Octovore | JackieKircher | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/octovore
+Ordinary Idle Garden | Cratmang | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/ordinaryidlegarden
+Outlaw | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/outlaw
+Pet Dog | SystemLogoff | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/petdog
+Piper | Aeris, JordanMecom, LillianWang | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/piper
+Pumpkin "Dreess" Up | SystemLogoff | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/pumpkindressup
+Red October V | Kesha | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/redOctober
+Rockto | SupSuper | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/rockto
+Sens8tion | Chromatophore | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/sens8tion
+SK8 H8 1988 | Willfor | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/sk8
+Skyward | tann, JackieKircher | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/skyward
+Slippery Slope | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/slipperyslope
+Snake | TimoTriisa | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/snake
+Snek | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/snek
+Spacejam! | WilliamDonnelly | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/spacejam
+Space Racer | WilliamDonnelly | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/spaceracer
+Spock Paper Scissors | fontz | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/spockpaperscissors
+Squad | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/squad
+Sub-Terr8nia | your name here | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/sub8
+Super Octo Track XO | TomRintjema | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/superOctoTrackXO
+Super NeatBoy | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/superneatboy
+Super Square | tann | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/supersquare
+Sw8 Copter | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/sweetcopter
+T8NKS | your name here | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/t8nks
+Tank! | Rectus | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/tank
+Tick | StanislavDidus | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/tick
+TOMB STON TIPP | TomRintjema | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/tombstontipp
+Truck Simul8or | buffi | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/trucksimul8or
+Turnover '77 | your name here | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/turnover77
+Ultimate Tic-tac-toe | your name here | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/ultimatetictactoe
+WDL | JohnEarnest | CC0-1.0 | https://github.com/JohnEarnest/chip8Archive/tree/master/src/wdl
