@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Compasso</title>
+<meta name="description" content="Jukebox com 2.000 músicas de rock brasileiro, rock internacional e MPB.">
+<meta name="theme-color" content="#160b07">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Compasso">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="preload" as="image" href="pecas/juke-base.webp">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="barra" hidden>Compasso</div>
+<main id="app">
+  <section id="maquina" aria-label="Jukebox">
+    <div id="caixa">
+      <div id="interior" aria-hidden="true"></div>
+      <canvas id="mecanismo" aria-label="Mecanismo de troca de discos"></canvas>
+      <div id="vidro" aria-hidden="true"></div>
+      <img id="corpo" src="pecas/juke-base.webp" alt="" draggable="false">
+      <img id="luzes" src="pecas/juke-luz.webp" alt="" draggable="false">
+      <div id="ficha" aria-live="polite">
+        <b id="f-num"></b>
+        <span id="f-texto"><strong id="f-tit">Escolha um disco</strong><small id="f-art">Digite o número ou toque numa ficha da estante</small></span>
+        <i id="f-tempo"></i>
+      </div>
+      <div id="teclado" role="group" aria-label="Teclado de seleção"></div>
+    </div>
+  </section>
+  <section id="tela" aria-label="Imagem do YouTube ou do Spotify">
+    <div id="yt"></div>
+    <div id="sp"><div id="sp-dentro"></div></div>
+    <p id="tela-vazia">A imagem da música aparece aqui.</p>
+    <button id="destravar" type="button" hidden>Se a música não começar, toque na imagem</button>
+  </section>
+  <section id="comandos" aria-label="Comandos">
+    <button id="b-discos" type="button">Discos</button>
+    <button id="b-tocar" type="button" aria-pressed="false">Tocar</button>
+    <button id="b-proxima" type="button">Próxima</button>
+    <button id="b-parar" type="button">Parar</button>
+    <button id="b-sortear" type="button" aria-pressed="false" title="Quando a fila acaba, a jukebox escolhe o próximo disco">Sortear</button>
+    <label id="volume"><span>Volume</span><input id="v-som" type="range" min="0" max="100" value="80"></label>
+    <span id="abrir"><a id="a-ytm" target="_blank" rel="noopener" hidden>Abrir no YouTube Music</a><a id="a-sp" target="_blank" rel="noopener" hidden>Abrir no Spotify</a></span>
+  </section>
+  <section id="estante" aria-label="Estante de discos">
+    <div id="abas" role="tablist"></div>
+    <div id="busca"><input id="procurar" type="search" placeholder="Procurar música ou artista" autocomplete="off" aria-label="Procurar música ou artista"><button id="b-fechar" type="button">Fechar</button></div>
+    <form id="colar" hidden>
+      <label for="link">Cole um link do YouTube Music, do YouTube ou do Spotify: música, álbum ou lista.</label>
+      <div><input id="link" type="url" inputmode="url" placeholder="https://" autocomplete="off"><button type="submit">Adicionar</button></div>
+      <p id="colar-nota">Listas do YouTube precisam estar públicas ou não listadas. No Spotify, a música inteira depende da sua conta; sem ela, toca uma amostra.</p>
+    </form>
+    <div id="lista" role="list" tabindex="-1"></div>
+  </section>
+</main>
+<div id="numeros" hidden role="dialog" aria-label="Digitar o número do disco"><div><output id="n-visor">_ _ _ _</output><div id="n-teclas"></div></div></div>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script src="catalogo.js"></script>
+<script src="sons.js"></script>
+<script src="tocador.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

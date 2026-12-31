@@ -1,0 +1,20 @@
+Compasso
+========
+Jukebox para uso pessoal. Nenhuma gravação é guardada no aplicativo: as músicas tocam pelo player oficial
+do YouTube ou do Spotify, nos termos de cada serviço. Os nomes de artistas e músicas pertencem aos seus titulares.
+
+Catálogo
+  Montado a partir do índice LAION-DISCO-12M (licença Apache 2.0), https://huggingface.co/datasets/laion/LAION-DISCO-12M,
+  e de dados do Wikidata (CC0). Cada faixa foi conferida no YouTube antes de entrar.
+
+Desenho do aparelho
+  Peças modeladas e fotografadas no Blender (GPL; as imagens produzidas são livres).
+  Madeiras, tecido e luz de estúdio: Poly Haven, https://polyhaven.com (CC0).
+
+Programas
+  three.js, © 2010-2026 three.js authors, licença MIT.
+  Electron (versão para computador), © OpenJS Foundation e colaboradores, licença MIT.
+
+Fontes
+  Jost, © The Jost Project Authors, SIL Open Font License 1.1.
+  Yesteryear, © Astigmatic, SIL Open Font License 1.1.
