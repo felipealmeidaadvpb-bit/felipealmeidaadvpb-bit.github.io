@@ -172,6 +172,7 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && estado === 'jogando' && !document.querySelector('dialog[open]') && !$('portatil').hidden) tirar(); });
   window.__cartucho = { get estado() { return estado; }, get atual() { return atual; }, JOGOS, jogar, tirar, quadro };
 
+  if (window.cartucho) corpo.classList.add('app');
   (async () => { await lerMeus(); conta(); abas(); listar(); })();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
