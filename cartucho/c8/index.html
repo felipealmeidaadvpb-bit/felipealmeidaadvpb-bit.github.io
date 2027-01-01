@@ -8,12 +8,25 @@
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; touch-action: none; -webkit-user-select: none; user-select: none; }
   #game { position: absolute; inset: 0; display: grid; place-items: center; }
   #target { image-rendering: pixelated; width: min(100vw, 200vh); height: min(50vw, 100vh); }
+  /* Tela de toque: o jogo em cima (ou à esquerda, com o aparelho deitado) e as dezesseis teclas do CHIP-8 sempre à vista */
+  body.toque #game { inset: 0 0 auto 0; height: 44%; }
+  body.toque #target { width: min(100vw, 88vh); height: min(50vw, 44vh); }
+  body.toque .vip-pad { position: absolute; left: 0; right: 0; top: 44%; bottom: max(8px, env(safe-area-inset-bottom)); justify-content: center; gap: 8px; }
+  body.toque .vip-pad .keypad { margin: 0; }
+  body.toque .vip-pad .keypad > div > div { width: min(22vw, 96px); height: min(10.5vh, 64px); margin: 3px; border-radius: 9px; background: #37373c; color: #fff; font: 600 21px system-ui, sans-serif; touch-action: none; box-shadow: inset 0 -3px 0 rgba(0,0,0,.35); }
+  body.toque .vip-pad .keypad > div > div.active { background: #c8452c; }
+  #ajuda { margin: 0; padding: 0 12px; text-align: center; font: 13px/1.3 system-ui, sans-serif; color: rgba(255,255,255,.62); }
+  @media (orientation: landscape) {
+    body.toque #game { inset: 0 50% 0 0; height: auto; } body.toque #target { width: min(50vw, 200vh); height: min(25vw, 100vh); }
+    body.toque .vip-pad { top: 0; left: 50%; bottom: 0; } body.toque .vip-pad .keypad > div > div { width: min(11vw, 96px); height: min(19vh, 64px); }
+  }
   #dica { position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; text-align: center; font: 12px system-ui, sans-serif; color: rgba(255,255,255,.55); pointer-events: none; transition: opacity .6s; }
 </style>
 </head>
 <body>
 <div id="game"><canvas id="target" width="512" height="256"></canvas></div>
 <p id="dica">Setas ou W A S D para mover. E, Q e espaço para agir.</p>
+<script src="../som.js"></script>
 <script src="emulator.js"></script>
 <script src="shared.js"></script>
 <script src="input.js"></script>
@@ -41,9 +54,19 @@ const emulator = new Emulator();
     }
     renderDisplay(emulator);
   }, quadro);
-  const toque = matchMedia('(pointer: coarse)').matches; const modo = emulator.touchInputMode && emulator.touchInputMode !== 'none' ? emulator.touchInputMode : (toque ? 'gamepad' : 'none');
-  try { injectAdaptiveControls(modo, document.getElementById('target'), ku, kd); } catch (e) {}
-  if (toque) document.getElementById('dica').remove(); else setTimeout(() => { document.getElementById('dica').style.opacity = 0; }, 6000);
+  const toque = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches, alvo = document.getElementById('target'), tecla = (k) => Object.keys(keymap[k])[0];
+  if (toque) {
+    // Cada jogo de CHIP-8 usa teclas diferentes do teclado de dezesseis: na tela de toque ele aparece inteiro, desde o início
+    document.body.classList.add('toque'); document.getElementById('dica').remove();
+    try {
+      INPUT_MODULES.vip.install(alvo, (k) => ku({ key: tecla(k), preventDefault() {} }), (k) => kd({ key: tecla(k), preventDefault() {} }), {});
+      const a = document.createElement('p'); a.id = 'ajuda'; a.textContent = 'Teclas do jogo. Para mover, em geral 5, 7, 8 e 9, ou 2, 4, 6 e 8.'; document.querySelector('.vip-pad').prepend(a);
+    } catch (e) { /* sem teclado na tela: fica o teclado físico */ }
+  } else {
+    const modo = emulator.touchInputMode && emulator.touchInputMode !== 'none' ? emulator.touchInputMode : 'none';
+    try { injectAdaptiveControls(modo, alvo, ku, kd); } catch (e) {}
+    setTimeout(() => { document.getElementById('dica').style.opacity = 0; }, 6000);
+  }
   window.__c8 = emulator;
 })();
 </script>

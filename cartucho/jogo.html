@@ -12,12 +12,30 @@
 </head>
 <body>
 <div id="tela"><div id="game"></div></div>
+<script src="som.js"></script>
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
   var avisa = function (tipo, extra) { try { parent.postMessage(Object.assign({ cartucho: tipo }, extra || {}), location.origin); } catch (e) {} };
+  // Tela de toque como entrada principal (iPhone, iPad, Android): os botões na tela são obrigatórios. O emulador só os liga sozinho
+  // quando o navegador se apresenta como telefone, e o iPad se apresenta como computador.
+  var toque = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches;
+  // O emulador consulta o gravador de tela ao montar o menu; onde ele não existe, a falta derrubava a partida do jogo
+  if (!window.MediaRecorder) { window.MediaRecorder = function () { throw new Error('sem gravador'); }; window.MediaRecorder.isTypeSupported = function () { return false; }; }
+  var nucleo = p.get('c'), ext = ((/\.([a-z0-9]+)$/i.exec((p.get('u') || '').split(/[?#]/)[0]) || /\.([a-z0-9]+)$/i.exec(p.get('n') || '') || [0, ''])[1]).toLowerCase();
+  var cruz = { type: 'dpad', id: 'dpad', location: 'left', left: '50%', right: '50%', joystickInput: false, inputValues: [4, 5, 6, 7] };
+  if (nucleo === 'genesis_plus_gx') {
+    // Master System e Game Gear usam o mesmo núcleo, e o desenho padrão dos botões vinha sem Start (a Pausa do console)
+    if (ext === 'gg') window.EJS_controlScheme = 'segaGG';
+    else window.EJS_VirtualGamepadSettings = [{ type: 'button', text: '1', id: 'button_1', location: 'right', left: 10, top: 40, bold: true, input_value: 0 }, { type: 'button', text: '2', id: 'button_2', location: 'right', left: 81, top: 40, bold: true, input_value: 8 }, cruz,
+      { type: 'button', text: 'Start', id: 'start', location: 'center', left: 30, fontSize: 15, block: true, input_value: 3 }];
+  } else if (nucleo === 'atari2600') {
+    // No Atari quem começa o jogo é a chave Reset do console: aqui ela se chama Start
+    window.EJS_VirtualGamepadSettings = [{ type: 'button', text: 'A', id: 'button_1', location: 'right', right: 10, top: 70, bold: true, input_value: 0 }, cruz,
+      { type: 'button', text: 'Start', id: 'reset', location: 'center', left: 60, fontSize: 15, block: true, input_value: 3 }, { type: 'button', text: 'Select', id: 'select', location: 'center', left: -5, fontSize: 15, block: true, input_value: 2 }];
+  }
   window.EJS_player = '#game';
-  window.EJS_core = p.get('c');
+  window.EJS_core = nucleo;
   window.EJS_gameUrl = p.get('u');
   window.EJS_gameName = p.get('n') || 'Jogo';
   window.EJS_gameID = p.get('id') || undefined;
@@ -32,8 +50,14 @@
   window.EJS_volume = Math.max(0, Math.min(1, parseFloat(p.get('v') || '0.8')));
   window.EJS_Buttons = { netplay: false, cacheManager: false, screenRecord: false, contextMenu: false, exitEmulation: false, cheat: false, fullscreen: p.get('tc') !== '0' };
   window.EJS_defaultOptions = p.get('f') === '0' ? { 'save-state-location': 'browser' } : { 'save-state-location': 'browser', shader: 'crt-geom.glslp' };
+  if (toque) window.EJS_defaultOptions['virtual-gamepad'] = 'enabled';
   window.EJS_ready = function () { avisa('pronto'); };
-  window.EJS_onGameStart = function () { avisa('rodando'); };
+  window.EJS_onGameStart = function () {
+    var em = window.EJS_emulator;
+    // Vale também para quem já abriu o jogo antes e ficou com "botões desligados" guardado
+    if (toque && em) { try { em.touch = true; em.changeSettingOption('virtual-gamepad', 'enabled', true); } catch (e) {} try { em.toggleVirtualGamepad(true); } catch (e) {} }
+    avisa('rodando');
+  };
   window.addEventListener('message', function (e) {
     if (e.origin !== location.origin || !e.data || !window.EJS_emulator) return;
     var em = window.EJS_emulator;

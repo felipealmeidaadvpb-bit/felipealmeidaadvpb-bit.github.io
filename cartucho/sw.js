@@ -1,10 +1,10 @@
 // Cartucho: guarda o aparelho para abrir sem internet; cada jogo fica guardado depois da primeira vez que é ligado.
-const VERSAO = 'cartucho-1';
-const CASCO = ['./', 'index.html', 'estilo.css', 'app.js', 'catalogo.js', 'jogo.html', 'manifest.webmanifest', 'licencas.txt',
+const VERSAO = 'cartucho-2';
+const CASCO = ['./', 'index.html', 'estilo.css', 'app.js', 'catalogo.js', 'jogo.html', 'som.js', 'manifest.webmanifest', 'licencas.txt',
   'fontes/chakra-petch-latin-400-normal.woff2', 'fontes/chakra-petch-latin-600-normal.woff2', 'fontes/pixelify-sans-latin-wght-normal.woff2',
   'pecas/conjunto.webp', 'pecas/cartucho.webp', 'pecas/luz.webp', 'pecas/vidro.webp', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/icone-180.png',
   'ejs/loader.js', 'ejs/emulator.min.js', 'ejs/emulator.min.css', 'ejs/localization/pt-BR.json'];
-const FIXO = /\/(jogos|capas|ejs\/cores|ejs\/compression|w4|c8)\//;
+const FIXO = /\/(jogos|capas|ejs\/cores|ejs\/compression)\//; // os tocadores (w4, c8) são programa: vêm da rede primeiro, para receber correções
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(CASCO)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSAO && k !== 'cartucho-jogos').map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

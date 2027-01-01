@@ -29,7 +29,10 @@
   let meus = [];
   let aba = 'todos', termo = '', atual = null, estado = 'parado', vez = 0, mostrados = 0, lista = [];
   const corpo = document.body, quadro = $('jogo');
-  const portatil = () => matchMedia('(pointer: coarse)').matches && (innerWidth <= 860 || innerHeight <= 520);
+  // No iPhone e no iPad a chave de silêncio cala os jogos, a menos que a página se declare um tocador
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* aparelho sem esse ajuste */ }
+  // Em tela de toque (telefone e tablet) o jogo ocupa a tela inteira, com os botões sobre ela; o iPad também, porque nele não há teclado
+  const portatil = () => matchMedia('(pointer: coarse)').matches && (navigator.maxTouchPoints > 0 || innerWidth <= 860 || innerHeight <= 520);
 
   /* ---------- banco local dos jogos do usuário ---------- */
   const banco = () => new Promise((ok, erro) => { const r = indexedDB.open('cartucho', 1); r.onupgradeneeded = () => r.result.createObjectStore('meus', { keyPath: 'k' }); r.onsuccess = () => ok(r.result); r.onerror = () => erro(r.error); });
